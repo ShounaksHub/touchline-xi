@@ -175,7 +175,7 @@ cd touchline-xi
 # 2. Fire up the native static server
 npm start
 
-# 3. Run the full 24-test suite
+# 3. Run the automated test suite
 npm test
 ```
 Visit `http://localhost:4173` in your browser.
