@@ -1596,19 +1596,27 @@ function showPage(pageId){
   const norm=pageId.startsWith('page-')?pageId:`page-${pageId}`;
   const targetPage=$('#'+norm)||$('#page-matchday');
   const previousPage=$('.page.is-active');
-  $$('.page').forEach(p=>p.classList.toggle('is-active',p===targetPage));
   const activeSection=norm.replace('page-','');
-  if (activeSection === 'challenges') challengeControls?.refreshDaily();
-  $$('.nav-link').forEach(btn=>{
-    btn.classList.toggle('is-active',btn.dataset.section===activeSection);
-  });
-  window.scrollTo({top:0,behavior:'instant'});
-  window.dispatchEvent(new CustomEvent('touchline:page',{detail:{section:activeSection,pageId:targetPage.id,previousPageId:previousPage?.id||null}}));
-  try{
-    if(history.replaceState){
-      history.replaceState(null,'','#'+activeSection);
-    }
-  }catch{}
+  const activatePage=()=>{
+    $$('.page').forEach(p=>p.classList.toggle('is-active',p===targetPage));
+    if (activeSection === 'challenges') challengeControls?.refreshDaily();
+    $$('.nav-link').forEach(btn=>{
+      btn.classList.toggle('is-active',btn.dataset.section===activeSection);
+    });
+    window.scrollTo({top:0,behavior:'instant'});
+    window.dispatchEvent(new CustomEvent('touchline:page',{detail:{section:activeSection,pageId:targetPage.id,previousPageId:previousPage?.id||null}}));
+    try{
+      if(history.replaceState){
+        history.replaceState(null,'','#'+activeSection);
+      }
+    }catch{}
+  };
+  if(previousPage && previousPage!==targetPage){
+    const transitionEvent=new CustomEvent('touchline:before-page',{cancelable:true,detail:{section:activeSection,pageId:targetPage.id,previousPageId:previousPage.id,activate:activatePage}});
+    window.dispatchEvent(transitionEvent);
+    if(transitionEvent.defaultPrevented)return;
+  }
+  activatePage();
 }
 function scrollToSection(elemOrId){
   const el=typeof elemOrId==='string'?$(elemOrId.startsWith('#')?elemOrId:'#'+elemOrId):elemOrId;

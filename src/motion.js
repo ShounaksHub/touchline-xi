@@ -40,7 +40,45 @@
     }
   }
 
-  function animatePageChange(event) {
+  function beginPageTransition(event) {
+    if (reducedMotion.matches) return;
+    const { section, pageId, previousPageId, activate } = event.detail || {};
+    if (!pageId || !previousPageId || pageId === previousPageId || typeof activate !== 'function') return;
+
+    const nav = document.querySelector(`.nav-link[data-section="${section}"]`);
+    const label = nav?.textContent?.trim() || section.replace(/-/g, ' ');
+    const curtain = document.querySelector('.txi-transition-curtain');
+    const curtainLabel = curtain?.querySelector('.txi-transition-label');
+    if (!curtain || !curtainLabel) return;
+
+    event.preventDefault();
+    const reverse = transitionCount++ % 2 === 1;
+    if (pageTransition) pageTransition.kill();
+    curtainLabel.textContent = label;
+    const startClip = reverse ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
+    const closedClip = reverse ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+    const ball = curtain.querySelector('.txi-transition-ball');
+    const pitch = curtain.querySelector('.txi-transition-pitch');
+
+    // Start the wipe before the active page changes; reveal the next page only
+    // after the curtain fully covers the outgoing page.
+    gsap.set(curtain, { visibility: 'visible', clipPath: startClip });
+    pageTransition = gsap.timeline({
+      onComplete: () => {
+        gsap.set(curtain, { clearProps: 'clipPath,visibility' });
+        gsap.set([curtainLabel, pitch, ball], { clearProps: 'all' });
+      }
+    });
+    pageTransition
+      .to(curtain, { clipPath: 'inset(0 0 0 0)', duration: .44, ease: 'power2.inOut' })
+      .fromTo(pitch, { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .52, ease: 'power2.out' }, .06)
+      .fromTo(curtainLabel, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .3, ease: 'power2.out' }, .14)
+      .fromTo(ball, { x: reverse ? 200 : -200, rotation: -180 }, { x: 0, rotation: 0, duration: .62, ease: 'power2.out' }, .08)
+      .call(activate, [], .46)
+      .to(curtain, { clipPath: closedClip, duration: .5, ease: 'power2.inOut' }, .66);
+  }
+
+  function animatePageChange() {
     pageContext?.revert();
     const page = document.querySelector('.page.is-active');
     if (!page) return;
@@ -48,41 +86,6 @@
     if (reducedMotion.matches) {
       ScrollTrigger.refresh();
       return;
-    }
-
-    const section = (event instanceof CustomEvent && event.detail?.section)
-      || page.id.replace(/^page-/, '');
-    const nav = document.querySelector(`.nav-link[data-section="${section}"]`);
-    const label = nav?.textContent?.trim() || section.replace(/-/g, ' ');
-    const curtain = document.querySelector('.txi-transition-curtain');
-    const curtainLabel = curtain?.querySelector('.txi-transition-label');
-    const reverse = transitionCount++ % 2 === 1;
-
-    if (pageTransition) pageTransition.kill();
-    const isTabChange = event?.type === 'touchline:page'
-      && event.detail?.previousPageId
-      && event.detail.previousPageId !== page.id;
-
-    if (isTabChange && curtain && curtainLabel) {
-      curtainLabel.textContent = label;
-      const startClip = reverse ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
-      const closedClip = reverse ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
-      const ball = curtain.querySelector('.txi-transition-ball');
-      const pitch = curtain.querySelector('.txi-transition-pitch');
-
-      pageTransition = gsap.timeline({
-        onComplete: () => {
-          gsap.set(curtain, { clearProps: 'clipPath,visibility' });
-          gsap.set([curtainLabel, pitch, ball], { clearProps: 'all' });
-        }
-      });
-      pageTransition
-        .set(curtain, { visibility: 'visible' })
-        .fromTo(curtain, { clipPath: startClip }, { clipPath: 'inset(0 0 0 0)', duration: .44, ease: 'power2.inOut' })
-        .fromTo(pitch, { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .52, ease: 'power2.out' }, .06)
-        .fromTo(curtainLabel, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .3, ease: 'power2.out' }, .14)
-        .fromTo(ball, { x: reverse ? 200 : -200, rotation: -180 }, { x: 0, rotation: 0, duration: .62, ease: 'power2.out' }, .08)
-        .to(curtain, { clipPath: closedClip, duration: .5, ease: 'power2.inOut' }, .68);
     }
 
     pageContext = gsap.context(() => {
@@ -144,6 +147,7 @@
     animatePageChange();
   }
 
+  window.addEventListener('touchline:before-page', beginPageTransition);
   window.addEventListener('touchline:page', animatePageChange);
   window.addEventListener('resize', () => ScrollTrigger.refresh());
   window.addEventListener('pagehide', () => {
