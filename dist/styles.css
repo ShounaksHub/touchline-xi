@@ -792,9 +792,15 @@ select:focus-visible {
 .lineup-player { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:11px; font-weight:700; color:var(--color-text-primary); }
 .lineup-role { color:var(--color-text-muted); font-size:9px; font-weight:700; }
 .lineup-divider { margin:13px 0 7px; color:var(--color-accent-light); font-family:var(--font-display); font-size:10px; font-weight:800; letter-spacing:.12em; }
-.lineup-board-away .lineup-row { grid-template-columns:auto minmax(0,1fr) 22px; text-align:right; }
-.lineup-board-away .lineup-number { order:3; }
-.lineup-board-away .lineup-role { text-align:right; }
+.lineup-board-away .lineup-row { grid-template-columns:22px minmax(0,1fr) auto 42px; text-align:left; }
+.lineup-board-away .lineup-number { order:initial; }
+.lineup-board-away .lineup-role { text-align:left; }
+.lineup-tactics { display:grid; gap:5px; margin:0 0 10px; padding:8px; border:1px solid var(--color-border-subtle); border-radius:6px; background:var(--color-surface-sunken); }
+.lineup-tactics label { display:grid; grid-template-columns:42px minmax(0,1fr); align-items:center; gap:6px; color:var(--color-text-muted); font-size:9px; font-weight:700; }
+.lineup-tactics input[type="range"] { width:100%; min-width:0; accent-color:var(--color-accent); }
+.lineup-mentality { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.lineup-mentality button { min-width:0; padding:4px 2px; border:1px solid var(--color-border-control); border-radius:4px; background:var(--color-surface); color:var(--color-text-muted); font:inherit; font-size:8px; cursor:pointer; }
+.lineup-mentality button.is-active { border-color:var(--color-accent); color:var(--color-accent); background:var(--color-surface-hover); }
 
 .quick-sub-alert { display:none; align-items:center; gap:12px; position:absolute; z-index:8; top:16px; left:50%; transform:translateX(-50%); min-width:310px; padding:10px 12px; border:1px solid #d7ed8d; border-radius:7px; background:#1b3327f2; color:#f4ffd9; box-shadow:0 8px 24px #10221955; }
 .match-stage { position:relative; }
