@@ -248271,6 +248271,7 @@ function frameFromMatch(m) {
     penalties: m.penalties || null,
     knockout: !!m.knockout,
     injuryTime: copy(m.injuryTime || { firstHalf: 2, secondHalf: 4 }),
+    stoppageTime: copy(m.stoppageTime || { firstHalfPlayed: 0, secondHalfPlayed: 0, firstHalfComplete: false, secondHalfComplete: false }),
     bookings: copy(m.bookings || { home: {}, away: {} })
     ,playerStats: copy(m.playerStats || { home: {}, away: {} })
     ,lastShotId: m.lastShotId || null
@@ -248421,6 +248422,7 @@ function createMatch(options = {}) {
     bookings: { home: {}, away: {} },
     playerStats: { home: createPlayerStats(home), away: createPlayerStats(away) },
     injuryTime: { firstHalf: injuryFirstHalf, secondHalf: injurySecondHalf },
+    stoppageTime: { firstHalfPlayed: 0, secondHalfPlayed: 0, firstHalfComplete: false, secondHalfComplete: false },
     formations: { home: homeFormation, away: awayFormation },
     tactics: { home: homeTactics, away: awayTactics },
     events: [{ minute: 0, type: 'kickoff', side: null, text: 'The teams are ready. Awaiting kick-off.' }],
@@ -248529,7 +248531,13 @@ function swapPlayer(m, starterId, benchId, side = 'home') {
 }
 
 function addEvent(m, type, side, text, extra = {}) {
-  const entry = { minute: m.minute, type, side, text, ...extra };
+  const stoppage = m.stoppageTime || {};
+  const clockMinute = m.minute === 45 && stoppage.firstHalfPlayed
+    ? `45+${stoppage.firstHalfPlayed}`
+    : m.minute === 90 && stoppage.secondHalfPlayed
+      ? `90+${stoppage.secondHalfPlayed}`
+      : m.minute;
+  const entry = { minute: m.minute, clockMinute, type, side, text, ...extra };
   m.events.push(entry);
   return entry;
 }
@@ -249242,9 +249250,18 @@ function applyRedCardTactics(m, side) {
 // =========================================================================
 
 function advanceMinute(m) {
-  if (m.phase === 'FULL_TIME' || (!m.knockout && m.minute >= 90) || (m.knockout && m.minute >= 120)) return null;
+  if (m.phase === 'FULL_TIME' || m.phase === 'PENALTIES' || (m.knockout && m.minute >= 120)) return null;
+  const stoppage = m.stoppageTime || (m.stoppageTime = { firstHalfPlayed: 0, secondHalfPlayed: 0 });
+  const extraTimeStarted = m.knockout && (m.phase === 'EXTRA_TIME' || m.minute > 90);
+  const firstHalfStoppage = !stoppage.firstHalfComplete && m.minute === 45 && stoppage.firstHalfPlayed < (m.injuryTime?.firstHalf || 2);
+  const secondHalfStoppage = !extraTimeStarted && !stoppage.secondHalfComplete && m.minute === 90 && stoppage.secondHalfPlayed < (m.injuryTime?.secondHalf || 4);
+  if (!m.knockout && m.minute >= 90 && stoppage.secondHalfComplete) return null;
+  // Preserve the conventional 45/90 elapsed-time clock while counting every
+  // added-time minute as a real simulation step.
+  if (firstHalfStoppage) stoppage.firstHalfPlayed += 1;
+  else if (secondHalfStoppage) stoppage.secondHalfPlayed += 1;
   m.phase = 'LIVE';
-  m.minute += 1;
+  if (!firstHalfStoppage && !secondHalfStoppage) m.minute += 1;
 
   for (const side of ['home', 'away']) {
     for (const player of activePlayers(m, side)) playerStat(m, side, player.id).minutes += 1;
@@ -249285,7 +249302,7 @@ function advanceMinute(m) {
   m.ball = { x: round2(m.ballState.x), y: round2(m.ballState.y) };
 
   // Reactive In-Match AI Decisions at key tactical intervals (Minute 45 and 70)
-  if (m.minute === 45 || m.minute === 70) {
+  if ((m.minute === 45 && !firstHalfStoppage) || m.minute === 70) {
     const goalDiff = m.score.away - m.score.home;
     const awayTeam = getTeam(m.awayId);
     if (goalDiff < 0) {
@@ -249311,7 +249328,8 @@ function advanceMinute(m) {
     addEvent(m, 'tactic', null, `⏱️ 4th Official Board: +${extra} min added injury time in the first half.`);
   }
 
-  if (m.minute === 45) {
+  if (m.minute === 45 && stoppage.firstHalfPlayed >= (m.injuryTime?.firstHalf || 2)) {
+    stoppage.firstHalfComplete = true;
     m.phase = 'HALF_TIME';
     addEvent(m, 'half', null, 'Half-time. The coaches have work to do.');
   }
@@ -249322,12 +249340,14 @@ function advanceMinute(m) {
   }
 
   if (!m.knockout) {
-    if (m.minute >= 90) {
+    if (m.minute >= 90 && stoppage.secondHalfPlayed >= (m.injuryTime?.secondHalf || 4)) {
+      stoppage.secondHalfComplete = true;
       m.phase = 'FULL_TIME';
       addEvent(m, 'full', null, 'Full-time. The final whistle blows.');
     }
   } else {
-    if (m.minute === 90) {
+    if (m.minute === 90 && stoppage.secondHalfPlayed >= (m.injuryTime?.secondHalf || 4)) {
+      stoppage.secondHalfComplete = true;
       if (m.score.home === m.score.away) {
         m.phase = 'EXTRA_TIME';
         addEvent(m, 'half', null, 'Full-time: 90′ level! Moving into Extra Time.');
@@ -249336,7 +249356,7 @@ function advanceMinute(m) {
         m.winner = m.score.home > m.score.away ? 'home' : 'away';
         addEvent(m, 'full', null, `Full-time. ${getTeam(m.winner === 'home' ? m.homeId : m.awayId).name} advances!`);
       }
-    } else if (m.minute === 105) {
+    } else if (m.minute === 105 && !firstHalfStoppage && !secondHalfStoppage) {
       addEvent(m, 'half', null, 'Extra Time Half-time. 15 minutes left to decide the contest.');
     } else if (m.minute >= 120) {
       if (m.score.home === m.score.away) {
@@ -249475,8 +249495,10 @@ function applyTeamTalk(m, talk, side = 'home') {
 }
 
 function playFullMatch(m) {
-  const maxMins = m.knockout ? 120 : 90;
-  while(m.phase !== 'FULL_TIME' && m.minute < maxMins) advanceMinute(m);
+  while (m.phase !== 'FULL_TIME' && m.phase !== 'PENALTIES') {
+    const result = advanceMinute(m);
+    if (result === null && m.phase !== 'FULL_TIME' && m.phase !== 'PENALTIES') break;
+  }
   return m;
 }
 
@@ -249589,8 +249611,40 @@ function saveTournament(tournament) {
   writeStore(STORAGE_KEY, tournament);
 }
 
+function rebuildScorersMap(tournament) {
+  const scorersMap = {};
+  const bracket = tournament?.bracket;
+  const fixtures = [
+    ...(bracket?.qf || []),
+    ...(bracket?.sf || []),
+    ...(bracket?.final ? [bracket.final] : [])
+  ];
+  const countedFixtures = new Set();
+
+  for (const fixture of fixtures) {
+    if (!fixture?.played || !Array.isArray(fixture.scorers)) continue;
+    const fixtureKey = fixture.id || fixture;
+    if (countedFixtures.has(fixtureKey)) continue;
+    countedFixtures.add(fixtureKey);
+
+    for (const scorer of fixture.scorers) {
+      const name = scorer?.name?.trim();
+      if (name) scorersMap[name] = (scorersMap[name] || 0) + 1;
+    }
+  }
+
+  tournament.scorersMap = scorersMap;
+  return scorersMap;
+}
+
 function loadTournament() {
-  return readStore(STORAGE_KEY, null);
+  const tournament = readStore(STORAGE_KEY, null);
+  if (!tournament) return null;
+
+  const previousMap = JSON.stringify(tournament.scorersMap || {});
+  const scorersMap = rebuildScorersMap(tournament);
+  if (JSON.stringify(scorersMap) !== previousMap) saveTournament(tournament);
+  return tournament;
 }
 
 function clearTournament() {
@@ -249621,7 +249675,7 @@ function simulateAIMatch(matchObj, seed = `AI-KNOCKOUT-${matchObj.id}-${matchObj
       name,
       side: e.side,
       teamId: e.side === 'home' ? m.homeId : m.awayId,
-      minute: e.minute
+      minute: e.clockMinute ?? e.minute
     };
   });
 
@@ -249675,14 +249729,9 @@ function recordTournamentResult(tournament, matchId, match) {
       name,
       side: e.side,
       teamId: e.side === 'home' ? target.homeId : target.awayId,
-      minute: e.minute
+      minute: e.clockMinute ?? e.minute
     };
   }) : []);
-
-  // Update top scorers leaderboard
-  for (const s of target.scorers) {
-    tournament.scorersMap[s.name] = (tournament.scorersMap[s.name] || 0) + 1;
-  }
 
   // Auto simulate remaining AI matches in this round if user's fixture was completed
   if (roundType === 'qf') {
@@ -249716,11 +249765,15 @@ function recordTournamentResult(tournament, matchId, match) {
     tournament.stage = 'COMPLETED';
   }
 
+  // Rebuild from played fixtures so user and AI results count once, including
+  // rounds simulated above and results restored from persisted bracket state.
+  rebuildScorersMap(tournament);
   saveTournament(tournament);
 }
 
 function getLeaderboard(tournament) {
-  if (!tournament || !tournament.scorersMap) return [];
+  if (!tournament) return [];
+  rebuildScorersMap(tournament);
   return Object.entries(tournament.scorersMap)
     .map(([name, goals]) => ({ name, goals }))
     .sort((a, b) => b.goals - a.goals)
@@ -250108,7 +250161,7 @@ class MatchEffectsController {
   }
 
   parseEngineEvent(match, ev, isReplay) {
-    const minute = ev.minute ?? match.minute ?? 0;
+    const minute = ev.clockMinute ?? ev.minute ?? match.minute ?? 0;
     const side = ev.side;
     const team = side ? getTeam(side === 'home' ? match.homeId : match.awayId) : null;
     const oppSide = side === 'home' ? 'away' : 'home';
@@ -252470,7 +252523,7 @@ let match=createMatch({
   tactics:savedPrefs.tactics??DEFAULT_TACTICS
 });
 
-let running=false,replay=null,speed=1,accumulator=0,lastRenderAt=0,selectedStarter=null,feedFilter='all',toastTimeout=null,goalTimeout=null;
+let running=false,replay=null,speed=1,accumulator=0,lastRenderAt=0,selectedStarterBySide={home:null,away:null},selectedSquadStarter=null,feedFilter='all',toastTimeout=null,goalTimeout=null;
 let scoutPage = 1;
 let challengeControls;
 const fixtureOpenings = new WeakMap();
@@ -254009,6 +254062,11 @@ let vault=loadVault();
 function loadVault(){const v=readStore(STORAGE,[]);return Array.isArray(v)?v.filter(item=>item?.match?.frames && item?.id).slice(0,12):[]}
 function persistPrefs(){if(replay || match.challenge)return;writeStore(PREFS,{homeId:match.homeId,awayId:match.awayId,seed:match.seed,formation:match.formations.home,tactics:match.tactics.home})}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('visible'),2500)}
+function clearSubstitutionSelection(side){
+  if(side) selectedStarterBySide[side]=null;
+  else selectedStarterBySide={home:null,away:null};
+  selectedSquadStarter=null;
+}
 function commitSubstitution(side,outId,inId,message='Substitution made.'){
   if(replay||match.phase==='FULL_TIME')return false;
   window.dispatchEvent(new CustomEvent('touchline:before-lineup-change',{detail:{side,outId,inId}}));
@@ -254017,7 +254075,7 @@ function commitSubstitution(side,outId,inId,message='Substitution made.'){
     toast('That swap is not valid. Check positions and the five-change limit.');
     return false;
   }
-  selectedStarter=null;
+  clearSubstitutionSelection(side);
   render();
   persistPrefs();
   window.dispatchEvent(new CustomEvent('touchline:after-lineup-change',{detail:{side,outId,inId}}));
@@ -254030,7 +254088,10 @@ function showPage(pageId){
   const previousPage=$('.page.is-active');
   const activeSection=norm.replace('page-','');
   const activatePage=()=>{
+    clearSubstitutionSelection();
     $$('.page').forEach(p=>p.classList.toggle('is-active',p===targetPage));
+    if(activeSection==='matchday') renderLineupBoards();
+    if(activeSection==='squad') renderSquad();
     if (activeSection === 'challenges') challengeControls?.refreshDaily();
     $$('.nav-link').forEach(btn=>{
       btn.classList.toggle('is-active',btn.dataset.section===activeSection);
@@ -254101,7 +254162,7 @@ function renderSelects(){
 }
 
 function startMatch(){
-  stop();replay=null;selectedStarter=null;
+  stop();replay=null;clearSubstitutionSelection();
   activeTournamentMatchId=null;
   hidePauseBanner();
   matchEffects.clear();
@@ -254158,7 +254219,7 @@ function renderScoreboard(){
       else name = e.text.split(' ')[0];
     }
     const pen = e.isPenalty ? ' (P)' : '';
-    return `<div class="scorer-item"><span class="scorer-ball">⚽</span> <span>${escapeHtml(name)}</span><span class="scorer-min">${e.minute}′${pen}</span></div>`;
+    return `<div class="scorer-item"><span class="scorer-ball">⚽</span> <span>${escapeHtml(name)}</span><span class="scorer-min">${escapeHtml(e.clockMinute ?? e.minute)}′${pen}</span></div>`;
   };
 
   const homeScorersEl = $('#homeScorers');
@@ -254173,16 +254234,13 @@ function renderScoreboard(){
   // Display clock minute with added injury time indicator if stoppage is active
   let minuteDisplay = String(match.minute).padStart(2,'0');
   let clockHalfText = match.minute<46?'FIRST HALF':match.minute<91?'SECOND HALF':match.minute<=105?'ET 1ST HALF':'ET 2ND HALF';
-
-  const extra1 = match.injuryTime?.firstHalf || 2;
-  const extra2 = match.injuryTime?.secondHalf || 4;
-
-  if (match.minute === 44 || match.minute === 45) {
-    minuteDisplay = `45+${match.minute === 44 ? 1 : extra1}`;
-    clockHalfText = `1ST HALF (+${extra1}′ ET)`;
-  } else if (match.minute >= 89 && match.minute <= 90 && !match.knockout) {
-    minuteDisplay = `90+${match.minute === 89 ? 1 : extra2}`;
-    clockHalfText = `2ND HALF (+${extra2}′ ET)`;
+  const stoppage = match.stoppageTime || {};
+  if (match.minute === 45 && stoppage.firstHalfPlayed > 0) {
+    minuteDisplay = `45+${stoppage.firstHalfPlayed}`;
+    clockHalfText = `1ST HALF (+${match.injuryTime?.firstHalf || 2}′ ADDED)`;
+  } else if (match.minute === 90 && stoppage.secondHalfPlayed > 0) {
+    minuteDisplay = `90+${stoppage.secondHalfPlayed}`;
+    clockHalfText = `2ND HALF (+${match.injuryTime?.secondHalf || 4}′ ADDED)`;
   }
 
   $('#matchMinute').textContent=minuteDisplay;
@@ -254196,16 +254254,19 @@ function renderScoreboard(){
   if(pitchSummary) pitchSummary.textContent=`${home.name} ${match.score.home}, ${away.name} ${match.score.away}. Minute ${match.minute}. ${(getTeam(match.possession==='home'?match.homeId:match.awayId).name || 'The team')} in possession. ${match.events.at(-1)?.text || 'Kick-off awaits.'}`;
 
   const notable=[...match.events].reverse().find(e=>['goal','save','shot','card','sub','tactic','talk'].includes(e.type));
-  let scoreNoteText = match.phase==='FULL_TIME'?`${resultLabel(match).toUpperCase()} / FINAL WHISTLE`:notable?`${notable.minute}' ${notable.text.toUpperCase().slice(0,55)}`:'READY FOR KICK-OFF';
+  let scoreNoteText = match.phase==='FULL_TIME'?`${resultLabel(match).toUpperCase()} / FINAL WHISTLE`:notable?`${notable.clockMinute ?? notable.minute}' ${notable.text.toUpperCase().slice(0,55)}`:'READY FOR KICK-OFF';
   if (match.penalties) {
     scoreNoteText += ` (Penalties: ${match.penalties.home}-${match.penalties.away})`;
   }
   $('#scoreNote').textContent = scoreNoteText;
 
-  const maxMins = match.knockout ? 120 : 90;
-  $('#timelineFill').style.width=`${Math.min(100, (match.minute/maxMins)*100)}%`;
-  $('#timelineTrack').setAttribute('aria-valuenow',String(match.minute));
-  $('#timelineStart').textContent=`${String(match.minute).padStart(2,'0')}:00`;
+  const addedMinutes = match.stoppageTime ? (match.injuryTime?.firstHalf || 2) + (match.injuryTime?.secondHalf || 4) : 0;
+  const maxMins = (match.knockout ? 120 : 90) + addedMinutes;
+  const elapsedMins = match.minute + (stoppage.firstHalfPlayed || 0) + (stoppage.secondHalfPlayed || 0);
+  $('#timelineFill').style.width=`${Math.min(100, (elapsedMins/maxMins)*100)}%`;
+  $('#timelineTrack').setAttribute('aria-valuemax',String(maxMins));
+  $('#timelineTrack').setAttribute('aria-valuenow',String(elapsedMins));
+  $('#timelineStart').textContent=`${String(elapsedMins).padStart(2,'0')}:00`;
   $('#timelineEnd').textContent=`${maxMins}:00`;
 
   $('#statsHomeLabel').textContent=home.short;
@@ -254331,7 +254392,7 @@ function renderFeed(){
   const cleanText = text => String(text || '').replace(/^[^\p{L}\p{N}]+/u, '').replace(/[⚽🧤🎯🔴🟨⏱️📢🔥]/gu, '').replace(/\s{2,}/g, ' ').trim();
   $('#eventFeed').innerHTML=events.map(e=>`
     <div class="feed-item ${escapeHtml(e.type)}">
-      <div class="feed-time">${String(e.minute).padStart(2,'0')}′</div>
+      <div class="feed-time">${escapeHtml(e.clockMinute ?? String(e.minute).padStart(2,'0'))}′</div>
       <div class="feed-copy">
         <b>${escapeHtml((typeLabels[e.type] || (() => 'Open play'))(e))}${e.side?' · '+escapeHtml(getTeam(e.side==='home'?match.homeId:match.awayId).short):''}</b>
         <span>${escapeHtml(cleanText(e.text))}</span>
@@ -254391,7 +254452,7 @@ function renderSquad(){
     const stamClass = stam > 65 ? '' : stam > 40 ? 'warn' : 'danger';
     const cardBadge = p.card ? `<span class="player-card-badge" title="${escapeHtml(p.card)}">${escapeHtml(p.card)}</span>` : '';
     return `
-      <button class="player-item ${selectedStarter===id?'is-selected':''}" data-starter="${id}" data-side="home" data-drag-out="${id}" data-flip-id="home-${id}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>
+      <button class="player-item ${selectedSquadStarter===id?'is-selected':''}" data-starter="${id}" data-side="home" data-drag-out="${id}" data-flip-id="home-${id}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>
         <span class="shirt-number">${p.number || (i+1)}</span>
         <span class="player-main">
           <strong>${escapeHtml(p.name)}</strong>
@@ -254431,8 +254492,9 @@ function renderFlow(){
   $('#homeLegendDot').style.background='var(--color-accent)';$('#homeLegendDot').style.border='none';
   $('#awayLegendDot').style.background='#92C8F0';$('#awayLegendDot').style.border='none';
   $('#flowHomeName').textContent=(home.name || '').toUpperCase();$('#flowAwayName').textContent=(away.name || '').toUpperCase();
-  const maxMins = (match.knockout || (replay && replay.source.knockout)) ? 120 : 90;
-  const frames=match.frames.slice(0,match.minute+1);const w=640,h=139,x0=43,y0=17;
+  const maxMins = ((match.knockout || (replay && replay.source.knockout)) ? 120 : 90)
+    + (match.stoppageTime ? (match.injuryTime?.firstHalf || 2) + (match.injuryTime?.secondHalf || 4) : 0);
+  const frames=match.frames.slice(0,replay?replay.index+1:match.frames.length);const w=640,h=139,x0=43,y0=17;
   const mx=Math.max(1,...frames.flatMap(f=>[f.stats.home.xg,f.stats.away.xg]));const yMax=Math.ceil(mx*2)/2;
   const px=m=>x0+(m/maxMins)*w,py=v=>y0+h-(v/yMax)*h;
   let svg='';
@@ -254440,9 +254502,9 @@ function renderFlow(){
   const step = maxMins > 90 ? 20 : 15;
   for(let i=0;i<=maxMins;i+=step){svg+=`<text x="${px(i)}" y="179" text-anchor="middle" fill="var(--color-text-muted)" font-family="var(--font-interface)" font-size="9" font-weight="700">${i}′</text>`;}
   for(const [side,color] of [['home','var(--color-accent)'],['away','#92C8F0']]){
-    const pts=frames.map(f=>`${px(f.minute)},${py(f.stats[side].xg)}`).join(' ');
+    const pts=frames.map((f,index)=>`${px(index)},${py(f.stats[side].xg)}`).join(' ');
     svg+=`<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
-    const last=frames.at(-1);if(last)svg+=`<circle cx="${px(last.minute)}" cy="${py(last.stats[side].xg)}" r="4" fill="${color}" stroke="var(--color-bg)" stroke-width="2"/>`;
+    const last=frames.at(-1);if(last)svg+=`<circle cx="${px(frames.length-1)}" cy="${py(last.stats[side].xg)}" r="4" fill="${color}" stroke="var(--color-bg)" stroke-width="2"/>`;
   }
   $('#flowChart').innerHTML=svg;
   const moment=[...match.events].reverse().find(e=>['goal','save','shot','card','shootout'].includes(e.type));
@@ -254485,14 +254547,17 @@ function renderLineupBoards(){
       const p=getPlayer(team,id); if(!p)return '';
       const stamina=Math.round(match.stamina?.[id] ?? 100);
       const action = isInteractive ? `<button type="button" class="lineup-action" data-quick-out="${escapeHtml(id)}" aria-label="Choose a substitute for ${escapeHtml(p.name)}">Sub</button>` : '';
-      return `<div class="lineup-row${stamina <= 42 ? ' is-tired' : ''}${selectedStarter === id ? ' is-selected' : ''}" data-side="${side}" data-drag-out="${escapeHtml(id)}" data-drag-locked="${replay || match.phase==='FULL_TIME'}" data-flip-id="${side}-${escapeHtml(id)}"><span class="lineup-number">${p.number || i+1}</span><span class="lineup-player" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span><span class="lineup-role">${escapeHtml(p.role || '')} · ${stamina}%</span>${action}</div>`;
+      return `<div class="lineup-row${stamina <= 42 ? ' is-tired' : ''}${selectedStarterBySide[side] === id ? ' is-selected' : ''}" data-side="${side}" data-drag-out="${escapeHtml(id)}" data-drag-locked="${replay || match.phase==='FULL_TIME'}" data-flip-id="${side}-${escapeHtml(id)}"><span class="lineup-number">${p.number || i+1}</span><span class="lineup-player" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span><span class="lineup-role">${escapeHtml(p.role || '')} · ${stamina}%</span>${action}</div>`;
     }).join('');
     const bench=(team.players||[]).filter(p=>!lineup.includes(p.id)).slice(0,5).map((p,i)=>{
       const action = isInteractive ? `<button type="button" class="lineup-action lineup-action--in" data-quick-in="${escapeHtml(p.id)}" aria-label="Use ${escapeHtml(p.name)} as a substitute">Use</button>` : '';
       return `<div class="lineup-row is-bench" data-side="${side}" data-drag-in="${escapeHtml(p.id)}" data-drag-locked="${replay || match.phase==='FULL_TIME'}" data-flip-id="${side}-${escapeHtml(p.id)}"><span class="lineup-number">${p.number || i+12}</span><span class="lineup-player" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span><span class="lineup-role">${escapeHtml(p.role || '')}</span>${action}</div>`;
     }).join('');
     const used = match.substitutionsUsedBySide?.[side] ?? (side === 'home' ? match.substitutionsUsed || 0 : 0);
-    return `<div class="lineup-board-head"><div><div class="lineup-board-kicker">${side==='home'?'USER 1 XI':'USER 2 XI'}</div><h3>${escapeHtml(team.name)}</h3></div><span class="lineup-board-meta">${match.formations?.[side] || 'XI'}</span></div>${tacticControls}<div class="lineup-list">${starterRows}</div><div class="lineup-divider">SUBSTITUTES · ${Math.max(0,5-used)} CHANGES LEFT</div><div class="lineup-list">${bench}</div>`;
+    const pending=selectedStarterBySide[side];
+    const pendingPlayer=pending?getPlayer(team,pending):null;
+    const selectionHint=pendingPlayer?`Selected to leave: ${escapeHtml(pendingPlayer.name)}. Choose Use on this panel or select them again to cancel.`:'Select Sub, then Use on this same panel.';
+    return `<div class="lineup-board-head"><div><div class="lineup-board-kicker">${side==='home'?'USER 1 XI':'USER 2 XI'}</div><h3>${escapeHtml(team.name)}</h3></div><span class="lineup-board-meta">${match.formations?.[side] || 'XI'}</span></div>${tacticControls}<div class="lineup-sub-hint" aria-live="polite">${selectionHint}</div><div class="lineup-list">${starterRows}</div><div class="lineup-divider">SUBSTITUTES · ${Math.max(0,5-used)} CHANGES LEFT</div><div class="lineup-list">${bench}</div>`;
   };
   const homeBoard=$('#homeLineupBoard'),awayBoard=$('#awayLineupBoard');
   if(homeBoard)homeBoard.innerHTML=board('home');
@@ -254529,7 +254594,7 @@ function launchFixture(next) {
   matchEffects.clear();
   matchEffects.resetSeen();
   replay=null;
-  selectedStarter=null;
+  clearSubstitutionSelection();
   duelRunning=false;
   activeTournamentMatchId=null;
   match=next;
@@ -254671,7 +254736,7 @@ function startReplay(item){
   matchEffects.resetSeen();
   replay={source:item.match,index:0};
   match=matchFromFrame(item.match,0);
-  selectedStarter=null;
+  clearSubstitutionSelection();
   showPage('matchday');
   renderSelects();
   render();
@@ -254739,37 +254804,26 @@ function bind(){
     toast('Choose Sub beside a tired player, then Use beside a compatible substitute.');
   });
 
-  $('#homeLineupBoard')?.addEventListener('click', e => {
-    const out = e.target.closest('[data-quick-out]');
-    const incoming = e.target.closest('[data-quick-in]');
-    if (!out && !incoming) return;
-    if (replay || match.phase === 'FULL_TIME' || match.minute === 0) return;
-    if (out) {
-      selectedStarter = selectedStarter === out.dataset.quickOut ? null : out.dataset.quickOut;
-      renderLineupBoards();
-      toast(selectedStarter ? 'Now choose Use beside a compatible substitute.' : 'Substitution cancelled.');
-      return;
-    }
-    if (!selectedStarter) {
-      toast('Choose Sub beside a starter first.');
-      return;
-    }
-    const side = incoming.closest('[id$="LineupBoard"]')?.id.startsWith('away') ? 'away' : 'home';
-    commitSubstitution(side,selectedStarter,incoming.dataset.quickIn,side==='home'?'User 1 substitution made.':'User 2 substitution made.');
-  });
-
-  $('#awayLineupBoard')?.addEventListener('click', e => {
-    const out = e.target.closest('[data-quick-out]');
-    const incoming = e.target.closest('[data-quick-in]');
-    if (!out && !incoming) return;
-    if (replay || match.phase === 'FULL_TIME' || match.minute === 0) return;
-    if (out) {
-      selectedStarter = selectedStarter === out.dataset.quickOut ? null : out.dataset.quickOut;
-      renderLineupBoards();
-      return;
-    }
-    if (!selectedStarter) { toast('Choose Sub beside a starter first.'); return; }
-    commitSubstitution('away',selectedStarter,incoming.dataset.quickIn,'User 2 substitution made.');
+  ['home','away'].forEach(side => {
+    $(`#${side}LineupBoard`)?.addEventListener('click', e => {
+      const out = e.target.closest('[data-quick-out]');
+      const incoming = e.target.closest('[data-quick-in]');
+      if (!out && !incoming) return;
+      if (replay || match.phase === 'FULL_TIME' || match.minute === 0) return;
+      const boardSide = side === 'home' ? 'home' : 'away';
+      if (out) {
+        selectedStarterBySide[boardSide] = selectedStarterBySide[boardSide] === out.dataset.quickOut ? null : out.dataset.quickOut;
+        renderLineupBoards();
+        toast(selectedStarterBySide[boardSide] ? `User ${boardSide === 'home' ? '1' : '2'}: choose Use on this panel to complete the substitution.` : 'Substitution cancelled.');
+        return;
+      }
+      const outgoing = selectedStarterBySide[boardSide];
+      if (!outgoing) {
+        toast(`User ${boardSide === 'home' ? '1' : '2'}: choose Sub beside one of your starters first.`);
+        return;
+      }
+      commitSubstitution(boardSide,outgoing,incoming.dataset.quickIn,`User ${boardSide === 'home' ? '1' : '2'} substitution made.`);
+    });
   });
 
   window.addEventListener('touchline:request-substitution',e=>{
@@ -254835,8 +254889,8 @@ function bind(){
     matchEffects.clear();
     const rect = $('#timelineTrack').getBoundingClientRect();
     const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const maxMins = (match.knockout || (replay && replay.source.knockout)) ? 120 : 90;
-    const targetMin = Math.round(pct * maxMins);
+    const sourceFrames = replay ? replay.source.frames : match.frames;
+    const targetMin = Math.round(pct * Math.max(0, sourceFrames.length - 1));
     if (replay) {
       replay.index = Math.min(targetMin, replay.source.frames.length - 1);
       match = matchFromFrame(replay.source, replay.index);
@@ -254920,25 +254974,25 @@ function bind(){
   $('#squadList').addEventListener('click',e=>{
     const b=e.target.closest('[data-starter]');
     if(!b||replay) return;
-    selectedStarter=selectedStarter===b.dataset.starter?null:b.dataset.starter;
+    selectedSquadStarter=selectedSquadStarter===b.dataset.starter?null:b.dataset.starter;
     renderSquad();
   });
 
   $('#benchList').addEventListener('click',e=>{
     const b=e.target.closest('[data-bench]');
     if(!b||replay) return;
-    if(!selectedStarter){
+    if(!selectedSquadStarter){
       toast('Choose a starting player first, then select a substitute.');
       return;
     }
     const incoming=getPlayer(getTeam(match.homeId),b.dataset.bench);
-    commitSubstitution('home',selectedStarter,b.dataset.bench,`Substitution: ${incoming ? incoming.name : 'Substitute'} enters the pitch!`);
+    commitSubstitution('home',selectedSquadStarter,b.dataset.bench,`Substitution: ${incoming ? incoming.name : 'Substitute'} enters the pitch!`);
   });
 
   $('#resetLineupBtn').addEventListener('click',()=>{
     if(replay||match.minute>0) return;
     resetStartingXI(match);
-    selectedStarter=null;
+    clearSubstitutionSelection();
     renderSquad();
     toast('Original starting eleven restored.');
   });

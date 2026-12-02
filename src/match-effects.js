@@ -117,7 +117,7 @@ export class MatchEffectsController {
   }
 
   parseEngineEvent(match, ev, isReplay) {
-    const minute = ev.minute ?? match.minute ?? 0;
+    const minute = ev.clockMinute ?? ev.minute ?? match.minute ?? 0;
     const side = ev.side;
     const team = side ? getTeam(side === 'home' ? match.homeId : match.awayId) : null;
     const oppSide = side === 'home' ? 'away' : 'home';

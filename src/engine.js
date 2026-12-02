@@ -181,6 +181,7 @@ function frameFromMatch(m) {
     penalties: m.penalties || null,
     knockout: !!m.knockout,
     injuryTime: copy(m.injuryTime || { firstHalf: 2, secondHalf: 4 }),
+    stoppageTime: copy(m.stoppageTime || { firstHalfPlayed: 0, secondHalfPlayed: 0, firstHalfComplete: false, secondHalfComplete: false }),
     bookings: copy(m.bookings || { home: {}, away: {} })
     ,playerStats: copy(m.playerStats || { home: {}, away: {} })
     ,lastShotId: m.lastShotId || null
@@ -331,6 +332,7 @@ export function createMatch(options = {}) {
     bookings: { home: {}, away: {} },
     playerStats: { home: createPlayerStats(home), away: createPlayerStats(away) },
     injuryTime: { firstHalf: injuryFirstHalf, secondHalf: injurySecondHalf },
+    stoppageTime: { firstHalfPlayed: 0, secondHalfPlayed: 0, firstHalfComplete: false, secondHalfComplete: false },
     formations: { home: homeFormation, away: awayFormation },
     tactics: { home: homeTactics, away: awayTactics },
     events: [{ minute: 0, type: 'kickoff', side: null, text: 'The teams are ready. Awaiting kick-off.' }],
@@ -439,7 +441,13 @@ export function swapPlayer(m, starterId, benchId, side = 'home') {
 }
 
 function addEvent(m, type, side, text, extra = {}) {
-  const entry = { minute: m.minute, type, side, text, ...extra };
+  const stoppage = m.stoppageTime || {};
+  const clockMinute = m.minute === 45 && stoppage.firstHalfPlayed
+    ? `45+${stoppage.firstHalfPlayed}`
+    : m.minute === 90 && stoppage.secondHalfPlayed
+      ? `90+${stoppage.secondHalfPlayed}`
+      : m.minute;
+  const entry = { minute: m.minute, clockMinute, type, side, text, ...extra };
   m.events.push(entry);
   return entry;
 }
@@ -1152,9 +1160,18 @@ function applyRedCardTactics(m, side) {
 // =========================================================================
 
 export function advanceMinute(m) {
-  if (m.phase === 'FULL_TIME' || (!m.knockout && m.minute >= 90) || (m.knockout && m.minute >= 120)) return null;
+  if (m.phase === 'FULL_TIME' || m.phase === 'PENALTIES' || (m.knockout && m.minute >= 120)) return null;
+  const stoppage = m.stoppageTime || (m.stoppageTime = { firstHalfPlayed: 0, secondHalfPlayed: 0 });
+  const extraTimeStarted = m.knockout && (m.phase === 'EXTRA_TIME' || m.minute > 90);
+  const firstHalfStoppage = !stoppage.firstHalfComplete && m.minute === 45 && stoppage.firstHalfPlayed < (m.injuryTime?.firstHalf || 2);
+  const secondHalfStoppage = !extraTimeStarted && !stoppage.secondHalfComplete && m.minute === 90 && stoppage.secondHalfPlayed < (m.injuryTime?.secondHalf || 4);
+  if (!m.knockout && m.minute >= 90 && stoppage.secondHalfComplete) return null;
+  // Preserve the conventional 45/90 elapsed-time clock while counting every
+  // added-time minute as a real simulation step.
+  if (firstHalfStoppage) stoppage.firstHalfPlayed += 1;
+  else if (secondHalfStoppage) stoppage.secondHalfPlayed += 1;
   m.phase = 'LIVE';
-  m.minute += 1;
+  if (!firstHalfStoppage && !secondHalfStoppage) m.minute += 1;
 
   for (const side of ['home', 'away']) {
     for (const player of activePlayers(m, side)) playerStat(m, side, player.id).minutes += 1;
@@ -1195,7 +1212,7 @@ export function advanceMinute(m) {
   m.ball = { x: round2(m.ballState.x), y: round2(m.ballState.y) };
 
   // Reactive In-Match AI Decisions at key tactical intervals (Minute 45 and 70)
-  if (m.minute === 45 || m.minute === 70) {
+  if ((m.minute === 45 && !firstHalfStoppage) || m.minute === 70) {
     const goalDiff = m.score.away - m.score.home;
     const awayTeam = getTeam(m.awayId);
     if (goalDiff < 0) {
@@ -1221,7 +1238,8 @@ export function advanceMinute(m) {
     addEvent(m, 'tactic', null, `⏱️ 4th Official Board: +${extra} min added injury time in the first half.`);
   }
 
-  if (m.minute === 45) {
+  if (m.minute === 45 && stoppage.firstHalfPlayed >= (m.injuryTime?.firstHalf || 2)) {
+    stoppage.firstHalfComplete = true;
     m.phase = 'HALF_TIME';
     addEvent(m, 'half', null, 'Half-time. The coaches have work to do.');
   }
@@ -1232,12 +1250,14 @@ export function advanceMinute(m) {
   }
 
   if (!m.knockout) {
-    if (m.minute >= 90) {
+    if (m.minute >= 90 && stoppage.secondHalfPlayed >= (m.injuryTime?.secondHalf || 4)) {
+      stoppage.secondHalfComplete = true;
       m.phase = 'FULL_TIME';
       addEvent(m, 'full', null, 'Full-time. The final whistle blows.');
     }
   } else {
-    if (m.minute === 90) {
+    if (m.minute === 90 && stoppage.secondHalfPlayed >= (m.injuryTime?.secondHalf || 4)) {
+      stoppage.secondHalfComplete = true;
       if (m.score.home === m.score.away) {
         m.phase = 'EXTRA_TIME';
         addEvent(m, 'half', null, 'Full-time: 90′ level! Moving into Extra Time.');
@@ -1246,7 +1266,7 @@ export function advanceMinute(m) {
         m.winner = m.score.home > m.score.away ? 'home' : 'away';
         addEvent(m, 'full', null, `Full-time. ${getTeam(m.winner === 'home' ? m.homeId : m.awayId).name} advances!`);
       }
-    } else if (m.minute === 105) {
+    } else if (m.minute === 105 && !firstHalfStoppage && !secondHalfStoppage) {
       addEvent(m, 'half', null, 'Extra Time Half-time. 15 minutes left to decide the contest.');
     } else if (m.minute >= 120) {
       if (m.score.home === m.score.away) {
@@ -1385,8 +1405,10 @@ export function applyTeamTalk(m, talk, side = 'home') {
 }
 
 export function playFullMatch(m) {
-  const maxMins = m.knockout ? 120 : 90;
-  while(m.phase !== 'FULL_TIME' && m.minute < maxMins) advanceMinute(m);
+  while (m.phase !== 'FULL_TIME' && m.phase !== 'PENALTIES') {
+    const result = advanceMinute(m);
+    if (result === null && m.phase !== 'FULL_TIME' && m.phase !== 'PENALTIES') break;
+  }
   return m;
 }
 

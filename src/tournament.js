@@ -84,8 +84,40 @@ export function saveTournament(tournament) {
   writeStore(STORAGE_KEY, tournament);
 }
 
+function rebuildScorersMap(tournament) {
+  const scorersMap = {};
+  const bracket = tournament?.bracket;
+  const fixtures = [
+    ...(bracket?.qf || []),
+    ...(bracket?.sf || []),
+    ...(bracket?.final ? [bracket.final] : [])
+  ];
+  const countedFixtures = new Set();
+
+  for (const fixture of fixtures) {
+    if (!fixture?.played || !Array.isArray(fixture.scorers)) continue;
+    const fixtureKey = fixture.id || fixture;
+    if (countedFixtures.has(fixtureKey)) continue;
+    countedFixtures.add(fixtureKey);
+
+    for (const scorer of fixture.scorers) {
+      const name = scorer?.name?.trim();
+      if (name) scorersMap[name] = (scorersMap[name] || 0) + 1;
+    }
+  }
+
+  tournament.scorersMap = scorersMap;
+  return scorersMap;
+}
+
 export function loadTournament() {
-  return readStore(STORAGE_KEY, null);
+  const tournament = readStore(STORAGE_KEY, null);
+  if (!tournament) return null;
+
+  const previousMap = JSON.stringify(tournament.scorersMap || {});
+  const scorersMap = rebuildScorersMap(tournament);
+  if (JSON.stringify(scorersMap) !== previousMap) saveTournament(tournament);
+  return tournament;
 }
 
 export function clearTournament() {
@@ -116,7 +148,7 @@ export function simulateAIMatch(matchObj, seed = `AI-KNOCKOUT-${matchObj.id}-${m
       name,
       side: e.side,
       teamId: e.side === 'home' ? m.homeId : m.awayId,
-      minute: e.minute
+      minute: e.clockMinute ?? e.minute
     };
   });
 
@@ -170,14 +202,9 @@ export function recordTournamentResult(tournament, matchId, match) {
       name,
       side: e.side,
       teamId: e.side === 'home' ? target.homeId : target.awayId,
-      minute: e.minute
+      minute: e.clockMinute ?? e.minute
     };
   }) : []);
-
-  // Update top scorers leaderboard
-  for (const s of target.scorers) {
-    tournament.scorersMap[s.name] = (tournament.scorersMap[s.name] || 0) + 1;
-  }
 
   // Auto simulate remaining AI matches in this round if user's fixture was completed
   if (roundType === 'qf') {
@@ -211,11 +238,15 @@ export function recordTournamentResult(tournament, matchId, match) {
     tournament.stage = 'COMPLETED';
   }
 
+  // Rebuild from played fixtures so user and AI results count once, including
+  // rounds simulated above and results restored from persisted bracket state.
+  rebuildScorersMap(tournament);
   saveTournament(tournament);
 }
 
 export function getLeaderboard(tournament) {
-  if (!tournament || !tournament.scorersMap) return [];
+  if (!tournament) return [];
+  rebuildScorersMap(tournament);
   return Object.entries(tournament.scorersMap)
     .map(([name, goals]) => ({ name, goals }))
     .sort((a, b) => b.goals - a.goals)
