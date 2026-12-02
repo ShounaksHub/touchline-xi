@@ -304,7 +304,7 @@ function buildTeamOptionsHtml(selectedId, includeAllOption = false, filterQuery 
 // 1. Dream Team Studio
 // ==========================================
 function renderDreamStudio() {
-  $('#dreamFormationButtons').innerHTML = Object.keys(FORMATIONS).map(f => `
+  $('#dreamFormationButtons').innerHTML = getAvailableFormations(11).map(f => `
     <button class="formation-button ${f === dreamConfig.formation ? 'is-active' : ''}" data-dream-formation="${f}">${f}</button>
   `).join('');
 
@@ -313,10 +313,10 @@ function renderDreamStudio() {
   `).join('');
 
   $('#dreamStyleCards').innerHTML = Object.entries(PLAY_STYLES).map(([name, s]) => `
-    <div class="style-card ${name === dreamConfig.style ? 'is-active' : ''}" data-dream-style="${name}">
+    <button type="button" class="style-card ${name === dreamConfig.style ? 'is-active' : ''}" data-dream-style="${name}" aria-pressed="${name === dreamConfig.style}">
       <strong>${escapeHtml(name)}</strong>
       <p>${escapeHtml(s.description)}</p>
-    </div>
+    </button>
   `).join('');
 
   const currentStyle = PLAY_STYLES[dreamConfig.style] || PLAY_STYLES['Tiki-Taka'];
@@ -620,7 +620,10 @@ function deployDreamTeamAndPlay() {
       pressing: chosenStyle.pressing,
       tempo: chosenStyle.tempo,
       width: chosenStyle.width,
-      mentality: chosenStyle.mentality
+      mentality: chosenStyle.mentality,
+      playStyle: dreamConfig.style,
+      directness: chosenStyle.directness,
+      targetFocus: chosenStyle.targetFocus
     },
     homeLineup: dreamTeamObj.starting
   });
@@ -1012,7 +1015,7 @@ let draftState = {
 };
 
 function getAvailableFormations(size) {
-  return size === 5 ? ['1-2-1', '2-1-1', '1-1-2'] : ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2', '3-4-3'];
+  return Object.entries(FORMATIONS).filter(([, slots]) => slots.length === size).map(([name]) => name);
 }
 
 function resetTeamVsTeamDraft(mode = '5aside') {
@@ -1938,8 +1941,9 @@ function renderFeed(){
 
 function renderFormation(){
   const formation=match.formations.home;
+  const formations=getAvailableFormations(match.lineups.home.length);
   $('#formationReadout').textContent=formation;
-  $('#formationButtons').innerHTML=Object.keys(FORMATIONS).map(name=>`
+  $('#formationButtons').innerHTML=formations.map(name=>`
     <button class="formation-button ${name===formation?'is-active':''}" data-formation="${name}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>${name}</button>
   `).join('');
   $('#formationDots').innerHTML=(FORMATIONS[formation]||FORMATIONS['4-3-3']).map(([role,x,y])=>`
@@ -1959,6 +1963,13 @@ function renderTactics(){
     b.classList.toggle('is-active',b.dataset.mentality===match.tactics.home.mentality);
     b.disabled=!!replay||match.phase==='FULL_TIME';
   });
+  const playStyle = $('#playStyleSelect');
+  if (playStyle) {
+    playStyle.innerHTML = Object.keys(PLAY_STYLES).map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+    playStyle.value = match.tactics.home.playStyle || 'Balanced';
+    playStyle.disabled = !!replay || match.phase === 'FULL_TIME';
+    $('#playStyleDescription').textContent = PLAY_STYLES[playStyle.value]?.description || '';
+  }
 }
 
 function renderSquad(){
@@ -2061,6 +2072,7 @@ function renderLineupBoards(){
     const isInteractive = !replay && match.phase !== 'FULL_TIME' && match.minute > 0;
     const sideTactics = match.tactics?.[side] || {};
     const tacticControls = `<div class="lineup-tactics" aria-label="${side === 'home' ? 'User' : 'User 2'} tactics">
+      <label>Play style <select data-side-play-style="${side}" aria-label="${side === 'home' ? 'User 1' : 'User 2'} play style" ${!isInteractive ? 'disabled' : ''}>${Object.keys(PLAY_STYLES).map(name => `<option value="${escapeHtml(name)}" ${sideTactics.playStyle === name ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}</select></label>
       <label>Press <input type="range" min="0" max="100" value="${sideTactics.pressing ?? 50}" data-side-tactic="${side}" data-tactic-key="pressing" aria-label="${side} pressing"></label>
       <label>Tempo <input type="range" min="0" max="100" value="${sideTactics.tempo ?? 50}" data-side-tactic="${side}" data-tactic-key="tempo" aria-label="${side} tempo"></label>
       <label>Width <input type="range" min="0" max="100" value="${sideTactics.width ?? 50}" data-side-tactic="${side}" data-tactic-key="width" aria-label="${side} width"></label>
@@ -2364,6 +2376,14 @@ function bind(){
   });
 
   ['home', 'away'].forEach(side => {
+    $(`#${side}LineupBoard`)?.addEventListener('change', e => {
+      const select = e.target.closest('[data-side-play-style]');
+      if (!select || replay || match.phase === 'FULL_TIME') return;
+      applyTactic(match, 'playStyle', select.value, side);
+      renderLineupBoards();
+      persistPrefs();
+      toast(`${side === 'home' ? 'User 1' : 'User 2'} play style: ${select.value}.`);
+    });
     $(`#${side}LineupBoard`)?.addEventListener('input', e => {
       const input = e.target.closest('[data-side-tactic]');
       if (!input || replay || match.phase === 'FULL_TIME') return;
@@ -2483,6 +2503,15 @@ function bind(){
     applyTactic(match,'mentality',b.dataset.mentality);
     renderTactics();
     persistPrefs();
+  });
+
+  $('#playStyleSelect').addEventListener('change', e => {
+    if (replay) return;
+    applyTactic(match, 'playStyle', e.target.value);
+    renderTactics();
+    renderLineupBoards();
+    persistPrefs();
+    toast(`Play style set to ${e.target.value}.`);
   });
 
   $('#squadList').addEventListener('click',e=>{

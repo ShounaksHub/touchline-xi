@@ -943,6 +943,7 @@ select:focus-visible {
 .lineup-tactics { display:grid; gap:5px; margin:0 0 10px; padding:8px; border:1px solid var(--color-border-subtle); border-radius:6px; background:var(--color-surface-sunken); }
 .lineup-tactics label { display:grid; grid-template-columns:42px minmax(0,1fr); align-items:center; gap:6px; color:var(--color-text-muted); font-size:9px; font-weight:700; }
 .lineup-tactics input[type="range"] { width:100%; min-width:0; accent-color:var(--color-accent); }
+.lineup-tactics select { width:100%; min-width:0; padding:4px 6px; border:1px solid var(--color-border-control); border-radius:4px; background:var(--color-surface); color:var(--color-text-primary); font:inherit; font-size:9px; }
 .lineup-mentality { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
 .lineup-mentality button { min-width:0; padding:4px 2px; border:1px solid var(--color-border-control); border-radius:4px; background:var(--color-surface); color:var(--color-text-muted); font:inherit; font-size:8px; cursor:pointer; }
 .lineup-mentality button.is-active { border-color:var(--color-accent); color:var(--color-accent); background:var(--color-surface-hover); }
@@ -3480,11 +3481,14 @@ footer {
 }
 
 .style-card {
+  width: 100%;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 6px;
   padding: 10px;
   text-align: left;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
   transition: border-color .15s, background .15s;
 }
@@ -7444,6 +7448,7 @@ h1, h2, h3, h4,
                 <div class="tactic-row"><div class="tactic-label"><label for="widthRange">Attacking width</label><b id="widthValue">58</b></div><input id="widthRange" type="range" min="0" max="100" value="58"/><div class="range-ends"><span>NARROW</span><span>WIDE</span></div></div>
                 <div class="mentality-label">TEAM MENTALITY</div>
                 <div class="mentality-buttons" id="mentalityButtons"><button data-mentality="Defensive">Defensive</button><button data-mentality="Balanced" class="is-active">Balanced</button><button data-mentality="Attacking">Attacking</button></div>
+                <div class="tactic-row play-style-row"><div class="tactic-label"><label for="playStyleSelect">Play style</label></div><div class="select-wrap"><select id="playStyleSelect" aria-describedby="playStyleDescription"></select></div><p id="playStyleDescription" class="field-hint">Choose how your team moves and progresses the ball.</p></div>
               </section>
             </div>
 
@@ -247677,6 +247682,53 @@ const FORMATIONS = {
     ['LM',48,14], ['CM',46,38], ['CM',46,62], ['RM',48,86],
     ['LW',72,18], ['ST',78,50], ['RW',72,82]
   ],
+  '4-1-4-1': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',39,50], ['LM',53,14], ['CM',50,38], ['CM',50,62], ['RM',53,86], ['ST',77,50]
+  ],
+  '4-1-2-1-2': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',40,50], ['CM',51,34], ['CM',51,66], ['CAM',64,50], ['ST',79,37], ['ST',79,63]
+  ],
+  '4-3-2-1': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',42,50], ['CM',51,30], ['CM',51,70], ['CAM',66,36], ['CAM',66,64], ['ST',80,50]
+  ],
+  '4-5-1': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['LM',49,12], ['CM',45,32], ['CM',45,50], ['CM',45,68], ['RM',49,88], ['ST',77,50]
+  ],
+  '5-4-1': [
+    ['GK',7,50], ['LWB',30,10], ['CB',23,30], ['CB',21,50], ['CB',23,70], ['RWB',30,90],
+    ['LM',49,15], ['CM',45,38], ['CM',45,62], ['RM',49,85], ['ST',77,50]
+  ],
+  '5-2-3': [
+    ['GK',7,50], ['LWB',30,10], ['CB',23,30], ['CB',21,50], ['CB',23,70], ['RWB',30,90],
+    ['CM',49,37], ['CM',49,63], ['LW',72,18], ['ST',79,50], ['RW',72,82]
+  ],
+  '3-4-1-2': [
+    ['GK',7,50], ['CB',24,22], ['CB',21,50], ['CB',24,78],
+    ['LWB',46,12], ['CM',46,38], ['CM',46,62], ['RWB',46,88],
+    ['CAM',65,50], ['ST',79,37], ['ST',79,63]
+  ],
+  '3-4-2-1': [
+    ['GK',7,50], ['CB',24,22], ['CB',21,50], ['CB',24,78],
+    ['LM',47,12], ['CM',45,38], ['CM',45,62], ['RM',47,88],
+    ['CAM',66,35], ['CAM',66,65], ['ST',80,50]
+  ],
+  '4-2-2-2': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',41,38], ['CDM',41,62], ['CAM',62,30], ['CAM',62,70], ['ST',79,37], ['ST',79,63]
+  ],
+  '4-2-4': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CM',43,40], ['CM',43,60], ['LW',70,14], ['ST',76,39], ['ST',76,61], ['RW',70,86]
+  ],
+  '3-3-1-3': [
+    ['GK',7,50], ['CB',24,22], ['CB',21,50], ['CB',24,78],
+    ['CM',45,20], ['CDM',41,50], ['CM',45,80], ['CAM',62,50],
+    ['LW',75,18], ['ST',80,50], ['RW',75,82]
+  ],
   // 5-a-side Formations
   '1-2-1': [
     ['GK',7,50], ['CB',28,32], ['CB',28,68], ['CM',54,50], ['ST',78,50]
@@ -247690,15 +247742,21 @@ const FORMATIONS = {
 };
 
 const PLAY_STYLES = {
-  'Tiki-Taka': { pressing: 65, tempo: 42, width: 62, mentality: 'Attacking', description: 'Patient possession, short sharp passing, high defensive line.' },
-  'Gegenpress': { pressing: 92, tempo: 82, width: 68, mentality: 'Attacking', description: 'Relentless high pressure upon losing possession and lightning transitions.' },
-  'Counter-Attack': { pressing: 32, tempo: 88, width: 75, mentality: 'Defensive', description: 'Compact low block, soaking pressure and breaking with blistering pace.' },
-  'Total Football': { pressing: 78, tempo: 68, width: 70, mentality: 'Attacking', description: 'Fluid spatial awareness, all-out attack, and dynamic player interchanging.' },
-  'Park the Bus': { pressing: 20, tempo: 35, width: 40, mentality: 'Defensive', description: 'Ultra-disciplined defensive fortress prioritizing clean sheets above all.' },
-  'Balanced': { pressing: 52, tempo: 55, width: 58, mentality: 'Balanced', description: 'Pragmatic structure with adaptable tempo based on game state.' }
+  'Tiki-Taka': { pressing: 65, tempo: 42, width: 62, mentality: 'Attacking', directness: 0.22, targetFocus: 'possession', description: 'Short combinations and patient circulation pull opponents out of shape.' },
+  'Gegenpress': { pressing: 92, tempo: 82, width: 68, mentality: 'Attacking', directness: 0.62, targetFocus: 'forward', description: 'Hunt the ball immediately after losing it, then attack before the defence resets.' },
+  'Counter-Attack': { pressing: 32, tempo: 88, width: 75, mentality: 'Defensive', directness: 0.86, targetFocus: 'forward', description: 'Stay compact, win it, and send runners into space at pace.' },
+  'Total Football': { pressing: 78, tempo: 68, width: 70, mentality: 'Attacking', directness: 0.48, targetFocus: 'balanced', description: 'Keep the ball moving through every line and attack from changing positions.' },
+  'Park the Bus': { pressing: 20, tempo: 35, width: 40, mentality: 'Defensive', directness: 0.72, targetFocus: 'target-man', description: 'Protect the middle with a deep block and clear danger toward a forward.' },
+  'Balanced': { pressing: 52, tempo: 55, width: 58, mentality: 'Balanced', directness: 0.48, targetFocus: 'balanced', description: 'A flexible mix of measured possession and forward passes.' },
+  'Haramball': { pressing: 68, tempo: 88, width: 86, mentality: 'Attacking', directness: 0.96, targetFocus: 'target-man', description: 'Go early, go long, flood the box, and attack the second ball.' },
+  'Feed the Striker': { pressing: 56, tempo: 72, width: 58, mentality: 'Attacking', directness: 0.68, targetFocus: 'striker', description: 'Prioritise passes into the No. 9 and build attacks around their movement.' },
+  'Wing Play': { pressing: 58, tempo: 70, width: 94, mentality: 'Attacking', directness: 0.62, targetFocus: 'wide', description: 'Stretch the pitch, find wide runners, and deliver toward the forwards.' },
+  'Long Ball': { pressing: 40, tempo: 82, width: 72, mentality: 'Balanced', directness: 0.98, targetFocus: 'target-man', description: 'Skip crowded midfield areas and look for a forward or a runner beyond.' },
+  'Possession Control': { pressing: 60, tempo: 36, width: 54, mentality: 'Balanced', directness: 0.14, targetFocus: 'possession', description: 'Keep the ball, favour nearby support, and wait for a clean opening.' },
+  'Vertical Press': { pressing: 86, tempo: 84, width: 64, mentality: 'Attacking', directness: 0.78, targetFocus: 'forward', description: 'Press high and move the ball forward quickly through the central lanes.' }
 };
 
-const DEFAULT_TACTICS = {pressing: 52, tempo: 55, width: 58, mentality: 'Balanced'};
+const DEFAULT_TACTICS = {pressing: 52, tempo: 55, width: 58, mentality: 'Balanced', playStyle: 'Balanced', directness: 0.48, targetFocus: 'balanced'};
 const CUSTOM_TEAMS_MAP = new Map();
 const registerCustomTeam = (team) => {
   if (team && team.id) {
@@ -248031,7 +248089,7 @@ const sound = new SoundFX();
   return { sound };
 })();
 
-const Engine = (({ getTeam, getPlayer, DEFAULT_TACTICS, FORMATIONS, TEAMS, registerCustomTeam }) => {
+const Engine = (({ getTeam, getPlayer, DEFAULT_TACTICS, FORMATIONS, PLAY_STYLES, TEAMS, registerCustomTeam }) => {
   const clamp = (v,a,b) => Math.max(a, Math.min(b,v));
 const round2 = n => Math.round(n * 100)/100;
 const copy = o => JSON.parse(JSON.stringify(o));
@@ -248238,6 +248296,11 @@ function getInitialPlayerStates(team, lineup, side, formationKey, tactics) {
     if (idx !== 0) {
       if (tactics.mentality === 'Defensive') bx = Math.max(12, bx - 8);
       else if (tactics.mentality === 'Attacking') bx = Math.min(88, bx + 7);
+      if ((tactics.directness ?? 0.48) >= 0.82 && idx >= 7) bx = Math.min(91, bx + 3);
+      if ((tactics.directness ?? 0.48) <= 0.25 && idx >= 7) bx = Math.max(55, bx - 2);
+      if (tactics.targetFocus === 'wide' && ['LW','RW','LM','RM','LWB','RWB'].includes(role)) {
+        by = 50 + (by - 50) * 1.08;
+      }
     }
 
     const x = side === 'home' ? bx : 100 - bx;
@@ -248246,7 +248309,7 @@ function getInitialPlayerStates(team, lineup, side, formationKey, tactics) {
     return {
       id: p.id,
       name: p.name,
-      role: p.role || role,
+      role,
       side,
       number: p.number || (idx === 0 ? 1 : idx + 1),
       x: round2(x),
@@ -248301,8 +248364,9 @@ function createMatch(options = {}) {
   const injuryFirstHalf = 1 + (seedToState(`${seed}-inj1`) % 4);
   const injurySecondHalf = 2 + (seedToState(`${seed}-inj2`) % 5);
 
-  const homeFormation = options.formation && FORMATIONS[options.formation] ? options.formation : (lineups.home.length === 5 ? '1-2-1' : '4-3-3');
-  const awayFormation = options.awayFormation && FORMATIONS[options.awayFormation] ? options.awayFormation : (lineups.away.length === 5 ? '1-2-1' : '4-3-3');
+  const defaultFormation = size => Object.entries(FORMATIONS).find(([, slots]) => slots.length === size)?.[0] || '4-3-3';
+  const homeFormation = options.formation && FORMATIONS[options.formation]?.length === lineups.home.length ? options.formation : defaultFormation(lineups.home.length);
+  const awayFormation = options.awayFormation && FORMATIONS[options.awayFormation]?.length === lineups.away.length ? options.awayFormation : defaultFormation(lineups.away.length);
 
   const homeTactics = { ...DEFAULT_TACTICS, ...(options.tactics ?? {}) };
   const awayTactics = {
@@ -248374,7 +248438,19 @@ function updateCurrentFrame(m) {
 function applyTactic(m, key, value, side = 'home') {
   if (m.phase === 'FULL_TIME') return;
   if (!['home', 'away'].includes(side)) return;
-  if (key === 'mentality') {
+  if (key === 'playStyle') {
+    const style = PLAY_STYLES[value];
+    if (!style) return;
+    Object.assign(m.tactics[side], {
+      playStyle: value,
+      pressing: style.pressing,
+      tempo: style.tempo,
+      width: style.width,
+      mentality: style.mentality,
+      directness: style.directness,
+      targetFocus: style.targetFocus
+    });
+  } else if (key === 'mentality') {
     if (['Defensive','Balanced','Attacking'].includes(value)) m.tactics[side].mentality = value;
   } else if (['pressing','tempo','width'].includes(key) && Number.isFinite(Number(value))) {
     m.tactics[side][key] = clamp(Number(value), 0, 100);
@@ -248385,7 +248461,11 @@ function applyTactic(m, key, value, side = 'home') {
 function changeFormation(m, formation, side = 'home') {
   if (m.phase === 'FULL_TIME' || !FORMATIONS[formation]) return false;
   if (!['home', 'away'].includes(side)) return false;
+  if (FORMATIONS[formation].length !== m.lineups[side].length) return false;
   m.formations[side] = formation;
+  m.playerStates[side]?.forEach((player, index) => {
+    player.role = FORMATIONS[formation][index]?.[0] || player.role;
+  });
   if (m.minute > 0) addEvent(m, 'tactic', side, `Shape adjusted to ${formation}.`);
   updateCurrentFrame(m);
   return true;
@@ -248424,7 +248504,7 @@ function swapPlayer(m, starterId, benchId, side = 'home') {
       ...oldP,
       id: incoming.id,
       name: incoming.name,
-      role: incoming.role || oldP.role,
+      role: FORMATIONS[m.formations[side]]?.[idx]?.[0] || incoming.role || oldP.role,
       number: incoming.number || 20,
       stamina: m.stamina?.[incoming.id] ?? 100,
       pace: incoming.pace || 75,
@@ -248495,8 +248575,10 @@ function updateTacticalTargets(m) {
       return;
     }
     const formPos = homeFormation[idx] || ['CM', 50, 50];
-    const bx = clamp(formPos[1] + homeDepthOffset + homeBallDrift, 8, 92);
-    const by = clamp(50 + (formPos[2] - 50) * homeWidth + (ball.y - 50) * 0.12, 6, 94);
+    const forwardShift = idx >= 7 ? ((homeTactics.directness ?? 0.48) >= 0.82 ? 3 : (homeTactics.directness ?? 0.48) <= 0.25 ? -2 : 0) : 0;
+    const widthBias = homeTactics.targetFocus === 'wide' && ['LW','RW','LM','RM','LWB','RWB'].includes(formPos[0]) ? 1.08 : 1;
+    const bx = clamp(formPos[1] + homeDepthOffset + homeBallDrift + forwardShift, 8, 92);
+    const by = clamp(50 + (formPos[2] - 50) * homeWidth * widthBias + (ball.y - 50) * 0.12, 6, 94);
     p.targetX = bx;
     p.targetY = by;
   });
@@ -248509,8 +248591,10 @@ function updateTacticalTargets(m) {
       return;
     }
     const formPos = awayFormation[idx] || ['CM', 50, 50];
-    const bx = clamp(100 - formPos[1] + awayDepthOffset + awayBallDrift, 8, 92);
-    const by = clamp(50 + (formPos[2] - 50) * awayWidth + (ball.y - 50) * 0.12, 6, 94);
+    const forwardShift = idx >= 7 ? ((awayTactics.directness ?? 0.48) >= 0.82 ? -3 : (awayTactics.directness ?? 0.48) <= 0.25 ? 2 : 0) : 0;
+    const widthBias = awayTactics.targetFocus === 'wide' && ['LW','RW','LM','RM','LWB','RWB'].includes(formPos[0]) ? 1.08 : 1;
+    const bx = clamp(100 - formPos[1] + awayDepthOffset + awayBallDrift + forwardShift, 8, 92);
+    const by = clamp(50 + (formPos[2] - 50) * awayWidth * widthBias + (ball.y - 50) * 0.12, 6, 94);
     p.targetX = bx;
     p.targetY = by;
   });
@@ -248653,6 +248737,8 @@ function simulateMinutePhases(m) {
       shootUtil = (34 - goalDist) * 1.6 + (carrier.shooting - 65) * 0.85 - (pressure * 6) + (m.tactics[side].mentality === 'Attacking' ? 8 : -6);
       if (carrier.role === 'ST' || carrier.role === 'CF') shootUtil += 4;
       else if (carrier.role === 'LW' || carrier.role === 'RW' || carrier.role === 'CAM') shootUtil += 3;
+      if (m.tactics[side].targetFocus === 'striker' && !['ST','CF'].includes(carrier.role)) shootUtil -= 3;
+      if (m.tactics[side].targetFocus === 'wide' && ['LW','RW','LM','RM'].includes(carrier.role)) shootUtil += 4;
       if (m.minute <= (m.shootUntilBySide?.[side] ?? (side === 'home' ? m.shootUntil : -1) ?? -1)) shootUtil += 24;
       if (m.lastShotId === carrier.id) {
         shootUtil -= 22 + Math.min(16, m.shotStreak * 6);
@@ -248676,10 +248762,12 @@ function simulateMinutePhases(m) {
     });
 
     if (isOpponentHighLine && highLineSpace > 18 && forwardTeammates.length > 0) {
-      throughUtil = 22 + (carrier.passing - 65) * 0.75 + (highLineSpace * 0.5) - (pressure * 4);
+      throughUtil = 22 + (carrier.passing - 65) * 0.75 + (highLineSpace * 0.5) - (pressure * 4)
+        + ((m.tactics[side].directness ?? 0.48) - 0.48) * 16;
     }
 
     passUtil = 15 + (carrier.passing - 65) * 0.4;
+    if (m.tactics[side].targetFocus === 'possession') passUtil += 3;
 
     // Keep match shot volume in a believable range. Without this soft cap,
     // repeated attacking possessions could turn a 90-minute match into a
@@ -248945,6 +249033,8 @@ function resolveThroughBall(m, side, opponent, carrier, forwardTeammates, deepes
 // Normal passing and midfield retention
 function resolvePass(m, side, opponent, carrier) {
   const teammates = activePlayers(m, side).filter(p => p.id !== carrier.id);
+  const tactics = m.tactics[side];
+  const directness = clamp(tactics.directness ?? 0.48, 0, 1);
   // Pick teammate with clearest passing lane
   const oppPlayers = activePlayers(m, opponent);
 
@@ -248955,7 +249045,17 @@ function resolvePass(m, side, opponent, carrier) {
       if (d < minOppDist) minOppDist = d;
     }
     const isForward = side === 'home' ? tm.x > carrier.x : tm.x < carrier.x;
-    return { tm, laneClearance: minOppDist + (isForward ? 4 : 0) };
+    const role = tm.role;
+    let styleFit = 0;
+    if (tactics.targetFocus === 'striker') styleFit += ['ST','CF'].includes(role) ? 18 : ['CAM','LW','RW'].includes(role) ? 2 : -3;
+    else if (tactics.targetFocus === 'target-man') styleFit += ['ST','CF'].includes(role) ? 12 + tm.physical * 0.045 : -1;
+    else if (tactics.targetFocus === 'wide') styleFit += ['LW','RW','LM','RM','LWB','RWB'].includes(role) ? 10 : -1;
+    else if (tactics.targetFocus === 'possession') {
+      styleFit += ['CDM','CM','CAM'].includes(role) ? 5 : 0;
+      styleFit -= Math.max(0, distM(carrier.x, carrier.y, tm.x, tm.y) - 10) * 0.16;
+    }
+    const forwardBonus = isForward ? 4 + directness * 6 : (1 - directness) * 2;
+    return { tm, laneClearance: minOppDist + forwardBonus + styleFit };
   }).sort((a, b) => b.laneClearance - a.laneClearance);
 
   // Pick among top 3 clearest forward-weighted passing lanes
@@ -248971,7 +249071,8 @@ function resolvePass(m, side, opponent, carrier) {
 
   const pressAgainst = m.tactics[opponent].pressing;
   const homePassBonus = side === 'home' ? 0.045 : -0.045;
-  const passAccuracy = clamp(0.72 + (carrier.passing - 68) * 0.006 - (pressAgainst - 50) * 0.0015 + homePassBonus, 0.48, 0.95);
+  const passLengthPenalty = Math.max(0, distM(carrier.x, carrier.y, target.x, target.y) - 12) * directness * 0.0016;
+  const passAccuracy = clamp(0.72 + (carrier.passing - 68) * 0.006 - (pressAgainst - 50) * 0.0015 + homePassBonus - passLengthPenalty, 0.42, 0.95);
 
   if (chance(m, passAccuracy)) {
     // Completed pass
@@ -251547,7 +251648,7 @@ const TUTORIAL_STEPS = [
     mode: TUTORIAL_MODES.SQUAD,
     section: 'squad',
     title: 'Choose Tactical Formation',
-    description: 'Switch between 4-3-3, 4-2-3-1, 4-4-2, 3-5-2, 5-3-2, or 3-4-3. Watch the tactical coordinate board reposition immediately.',
+    description: 'Choose from the full set of eleven-a-side shapes, from 4-3-3 and 4-2-3-1 to 3-4-2-1, 5-2-3, and more. The pitch preview shows each shape before kickoff.',
     target: '#formationButtons',
     placement: 'right'
   },
@@ -251556,7 +251657,7 @@ const TUTORIAL_STEPS = [
     mode: TUTORIAL_MODES.SQUAD,
     section: 'squad',
     title: 'Configure Tactical Identity',
-    description: 'Fine-tune pressing intensity, passing tempo, pitch width, and overall team mentality (Defensive, Balanced, Attacking).',
+    description: 'Set pressing, tempo, width, mentality, and a play style such as Haramball, Feed the Striker, Wing Play, Tiki-Taka, or Counter-Attack. Styles influence passing targets and forward movement.',
     target: '#pressingRange',
     placement: 'right'
   },
@@ -252606,7 +252707,7 @@ function buildTeamOptionsHtml(selectedId, includeAllOption = false, filterQuery 
 // 1. Dream Team Studio
 // ==========================================
 function renderDreamStudio() {
-  $('#dreamFormationButtons').innerHTML = Object.keys(FORMATIONS).map(f => `
+  $('#dreamFormationButtons').innerHTML = getAvailableFormations(11).map(f => `
     <button class="formation-button ${f === dreamConfig.formation ? 'is-active' : ''}" data-dream-formation="${f}">${f}</button>
   `).join('');
 
@@ -252615,10 +252716,10 @@ function renderDreamStudio() {
   `).join('');
 
   $('#dreamStyleCards').innerHTML = Object.entries(PLAY_STYLES).map(([name, s]) => `
-    <div class="style-card ${name === dreamConfig.style ? 'is-active' : ''}" data-dream-style="${name}">
+    <button type="button" class="style-card ${name === dreamConfig.style ? 'is-active' : ''}" data-dream-style="${name}" aria-pressed="${name === dreamConfig.style}">
       <strong>${escapeHtml(name)}</strong>
       <p>${escapeHtml(s.description)}</p>
-    </div>
+    </button>
   `).join('');
 
   const currentStyle = PLAY_STYLES[dreamConfig.style] || PLAY_STYLES['Tiki-Taka'];
@@ -252922,7 +253023,10 @@ function deployDreamTeamAndPlay() {
       pressing: chosenStyle.pressing,
       tempo: chosenStyle.tempo,
       width: chosenStyle.width,
-      mentality: chosenStyle.mentality
+      mentality: chosenStyle.mentality,
+      playStyle: dreamConfig.style,
+      directness: chosenStyle.directness,
+      targetFocus: chosenStyle.targetFocus
     },
     homeLineup: dreamTeamObj.starting
   });
@@ -253314,7 +253418,7 @@ let draftState = {
 };
 
 function getAvailableFormations(size) {
-  return size === 5 ? ['1-2-1', '2-1-1', '1-1-2'] : ['4-3-3', '4-2-3-1', '4-4-2', '3-5-2', '5-3-2', '3-4-3'];
+  return Object.entries(FORMATIONS).filter(([, slots]) => slots.length === size).map(([name]) => name);
 }
 
 function resetTeamVsTeamDraft(mode = '5aside') {
@@ -254240,8 +254344,9 @@ function renderFeed(){
 
 function renderFormation(){
   const formation=match.formations.home;
+  const formations=getAvailableFormations(match.lineups.home.length);
   $('#formationReadout').textContent=formation;
-  $('#formationButtons').innerHTML=Object.keys(FORMATIONS).map(name=>`
+  $('#formationButtons').innerHTML=formations.map(name=>`
     <button class="formation-button ${name===formation?'is-active':''}" data-formation="${name}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>${name}</button>
   `).join('');
   $('#formationDots').innerHTML=(FORMATIONS[formation]||FORMATIONS['4-3-3']).map(([role,x,y])=>`
@@ -254261,6 +254366,13 @@ function renderTactics(){
     b.classList.toggle('is-active',b.dataset.mentality===match.tactics.home.mentality);
     b.disabled=!!replay||match.phase==='FULL_TIME';
   });
+  const playStyle = $('#playStyleSelect');
+  if (playStyle) {
+    playStyle.innerHTML = Object.keys(PLAY_STYLES).map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+    playStyle.value = match.tactics.home.playStyle || 'Balanced';
+    playStyle.disabled = !!replay || match.phase === 'FULL_TIME';
+    $('#playStyleDescription').textContent = PLAY_STYLES[playStyle.value]?.description || '';
+  }
 }
 
 function renderSquad(){
@@ -254363,6 +254475,7 @@ function renderLineupBoards(){
     const isInteractive = !replay && match.phase !== 'FULL_TIME' && match.minute > 0;
     const sideTactics = match.tactics?.[side] || {};
     const tacticControls = `<div class="lineup-tactics" aria-label="${side === 'home' ? 'User' : 'User 2'} tactics">
+      <label>Play style <select data-side-play-style="${side}" aria-label="${side === 'home' ? 'User 1' : 'User 2'} play style" ${!isInteractive ? 'disabled' : ''}>${Object.keys(PLAY_STYLES).map(name => `<option value="${escapeHtml(name)}" ${sideTactics.playStyle === name ? 'selected' : ''}>${escapeHtml(name)}</option>`).join('')}</select></label>
       <label>Press <input type="range" min="0" max="100" value="${sideTactics.pressing ?? 50}" data-side-tactic="${side}" data-tactic-key="pressing" aria-label="${side} pressing"></label>
       <label>Tempo <input type="range" min="0" max="100" value="${sideTactics.tempo ?? 50}" data-side-tactic="${side}" data-tactic-key="tempo" aria-label="${side} tempo"></label>
       <label>Width <input type="range" min="0" max="100" value="${sideTactics.width ?? 50}" data-side-tactic="${side}" data-tactic-key="width" aria-label="${side} width"></label>
@@ -254666,6 +254779,14 @@ function bind(){
   });
 
   ['home', 'away'].forEach(side => {
+    $(`#${side}LineupBoard`)?.addEventListener('change', e => {
+      const select = e.target.closest('[data-side-play-style]');
+      if (!select || replay || match.phase === 'FULL_TIME') return;
+      applyTactic(match, 'playStyle', select.value, side);
+      renderLineupBoards();
+      persistPrefs();
+      toast(`${side === 'home' ? 'User 1' : 'User 2'} play style: ${select.value}.`);
+    });
     $(`#${side}LineupBoard`)?.addEventListener('input', e => {
       const input = e.target.closest('[data-side-tactic]');
       if (!input || replay || match.phase === 'FULL_TIME') return;
@@ -254785,6 +254906,15 @@ function bind(){
     applyTactic(match,'mentality',b.dataset.mentality);
     renderTactics();
     persistPrefs();
+  });
+
+  $('#playStyleSelect').addEventListener('change', e => {
+    if (replay) return;
+    applyTactic(match, 'playStyle', e.target.value);
+    renderTactics();
+    renderLineupBoards();
+    persistPrefs();
+    toast(`Play style set to ${e.target.value}.`);
   });
 
   $('#squadList').addEventListener('click',e=>{

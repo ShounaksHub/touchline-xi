@@ -45,7 +45,7 @@ const Sound = (() => {
   return { sound };
 })();
 
-const Engine = (({ getTeam, getPlayer, DEFAULT_TACTICS, FORMATIONS, TEAMS, registerCustomTeam }) => {
+const Engine = (({ getTeam, getPlayer, DEFAULT_TACTICS, FORMATIONS, PLAY_STYLES, TEAMS, registerCustomTeam }) => {
   ${engineModule}
   return {
     createMatch, advanceMinute, playFullMatch, matchFromFrame, seedToState, updateCurrentFrame,

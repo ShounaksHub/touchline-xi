@@ -105,6 +105,53 @@ export const FORMATIONS = {
     ['LM',48,14], ['CM',46,38], ['CM',46,62], ['RM',48,86],
     ['LW',72,18], ['ST',78,50], ['RW',72,82]
   ],
+  '4-1-4-1': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',39,50], ['LM',53,14], ['CM',50,38], ['CM',50,62], ['RM',53,86], ['ST',77,50]
+  ],
+  '4-1-2-1-2': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',40,50], ['CM',51,34], ['CM',51,66], ['CAM',64,50], ['ST',79,37], ['ST',79,63]
+  ],
+  '4-3-2-1': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',42,50], ['CM',51,30], ['CM',51,70], ['CAM',66,36], ['CAM',66,64], ['ST',80,50]
+  ],
+  '4-5-1': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['LM',49,12], ['CM',45,32], ['CM',45,50], ['CM',45,68], ['RM',49,88], ['ST',77,50]
+  ],
+  '5-4-1': [
+    ['GK',7,50], ['LWB',30,10], ['CB',23,30], ['CB',21,50], ['CB',23,70], ['RWB',30,90],
+    ['LM',49,15], ['CM',45,38], ['CM',45,62], ['RM',49,85], ['ST',77,50]
+  ],
+  '5-2-3': [
+    ['GK',7,50], ['LWB',30,10], ['CB',23,30], ['CB',21,50], ['CB',23,70], ['RWB',30,90],
+    ['CM',49,37], ['CM',49,63], ['LW',72,18], ['ST',79,50], ['RW',72,82]
+  ],
+  '3-4-1-2': [
+    ['GK',7,50], ['CB',24,22], ['CB',21,50], ['CB',24,78],
+    ['LWB',46,12], ['CM',46,38], ['CM',46,62], ['RWB',46,88],
+    ['CAM',65,50], ['ST',79,37], ['ST',79,63]
+  ],
+  '3-4-2-1': [
+    ['GK',7,50], ['CB',24,22], ['CB',21,50], ['CB',24,78],
+    ['LM',47,12], ['CM',45,38], ['CM',45,62], ['RM',47,88],
+    ['CAM',66,35], ['CAM',66,65], ['ST',80,50]
+  ],
+  '4-2-2-2': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CDM',41,38], ['CDM',41,62], ['CAM',62,30], ['CAM',62,70], ['ST',79,37], ['ST',79,63]
+  ],
+  '4-2-4': [
+    ['GK',7,50], ['LB',27,13], ['CB',24,38], ['CB',24,62], ['RB',27,87],
+    ['CM',43,40], ['CM',43,60], ['LW',70,14], ['ST',76,39], ['ST',76,61], ['RW',70,86]
+  ],
+  '3-3-1-3': [
+    ['GK',7,50], ['CB',24,22], ['CB',21,50], ['CB',24,78],
+    ['CM',45,20], ['CDM',41,50], ['CM',45,80], ['CAM',62,50],
+    ['LW',75,18], ['ST',80,50], ['RW',75,82]
+  ],
   // 5-a-side Formations
   '1-2-1': [
     ['GK',7,50], ['CB',28,32], ['CB',28,68], ['CM',54,50], ['ST',78,50]
@@ -118,15 +165,21 @@ export const FORMATIONS = {
 };
 
 export const PLAY_STYLES = {
-  'Tiki-Taka': { pressing: 65, tempo: 42, width: 62, mentality: 'Attacking', description: 'Patient possession, short sharp passing, high defensive line.' },
-  'Gegenpress': { pressing: 92, tempo: 82, width: 68, mentality: 'Attacking', description: 'Relentless high pressure upon losing possession and lightning transitions.' },
-  'Counter-Attack': { pressing: 32, tempo: 88, width: 75, mentality: 'Defensive', description: 'Compact low block, soaking pressure and breaking with blistering pace.' },
-  'Total Football': { pressing: 78, tempo: 68, width: 70, mentality: 'Attacking', description: 'Fluid spatial awareness, all-out attack, and dynamic player interchanging.' },
-  'Park the Bus': { pressing: 20, tempo: 35, width: 40, mentality: 'Defensive', description: 'Ultra-disciplined defensive fortress prioritizing clean sheets above all.' },
-  'Balanced': { pressing: 52, tempo: 55, width: 58, mentality: 'Balanced', description: 'Pragmatic structure with adaptable tempo based on game state.' }
+  'Tiki-Taka': { pressing: 65, tempo: 42, width: 62, mentality: 'Attacking', directness: 0.22, targetFocus: 'possession', description: 'Short combinations and patient circulation pull opponents out of shape.' },
+  'Gegenpress': { pressing: 92, tempo: 82, width: 68, mentality: 'Attacking', directness: 0.62, targetFocus: 'forward', description: 'Hunt the ball immediately after losing it, then attack before the defence resets.' },
+  'Counter-Attack': { pressing: 32, tempo: 88, width: 75, mentality: 'Defensive', directness: 0.86, targetFocus: 'forward', description: 'Stay compact, win it, and send runners into space at pace.' },
+  'Total Football': { pressing: 78, tempo: 68, width: 70, mentality: 'Attacking', directness: 0.48, targetFocus: 'balanced', description: 'Keep the ball moving through every line and attack from changing positions.' },
+  'Park the Bus': { pressing: 20, tempo: 35, width: 40, mentality: 'Defensive', directness: 0.72, targetFocus: 'target-man', description: 'Protect the middle with a deep block and clear danger toward a forward.' },
+  'Balanced': { pressing: 52, tempo: 55, width: 58, mentality: 'Balanced', directness: 0.48, targetFocus: 'balanced', description: 'A flexible mix of measured possession and forward passes.' },
+  'Haramball': { pressing: 68, tempo: 88, width: 86, mentality: 'Attacking', directness: 0.96, targetFocus: 'target-man', description: 'Go early, go long, flood the box, and attack the second ball.' },
+  'Feed the Striker': { pressing: 56, tempo: 72, width: 58, mentality: 'Attacking', directness: 0.68, targetFocus: 'striker', description: 'Prioritise passes into the No. 9 and build attacks around their movement.' },
+  'Wing Play': { pressing: 58, tempo: 70, width: 94, mentality: 'Attacking', directness: 0.62, targetFocus: 'wide', description: 'Stretch the pitch, find wide runners, and deliver toward the forwards.' },
+  'Long Ball': { pressing: 40, tempo: 82, width: 72, mentality: 'Balanced', directness: 0.98, targetFocus: 'target-man', description: 'Skip crowded midfield areas and look for a forward or a runner beyond.' },
+  'Possession Control': { pressing: 60, tempo: 36, width: 54, mentality: 'Balanced', directness: 0.14, targetFocus: 'possession', description: 'Keep the ball, favour nearby support, and wait for a clean opening.' },
+  'Vertical Press': { pressing: 86, tempo: 84, width: 64, mentality: 'Attacking', directness: 0.78, targetFocus: 'forward', description: 'Press high and move the ball forward quickly through the central lanes.' }
 };
 
-export const DEFAULT_TACTICS = {pressing: 52, tempo: 55, width: 58, mentality: 'Balanced'};
+export const DEFAULT_TACTICS = {pressing: 52, tempo: 55, width: 58, mentality: 'Balanced', playStyle: 'Balanced', directness: 0.48, targetFocus: 'balanced'};
 const CUSTOM_TEAMS_MAP = new Map();
 export const registerCustomTeam = (team) => {
   if (team && team.id) {

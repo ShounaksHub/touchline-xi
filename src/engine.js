@@ -1,4 +1,4 @@
-import {TEAMS, getTeam, getPlayer, DEFAULT_TACTICS, FORMATIONS, registerCustomTeam} from './data.js';
+import {TEAMS, getTeam, getPlayer, DEFAULT_TACTICS, FORMATIONS, PLAY_STYLES, registerCustomTeam} from './data.js';
 
 const clamp = (v,a,b) => Math.max(a, Math.min(b,v));
 const round2 = n => Math.round(n * 100)/100;
@@ -206,6 +206,11 @@ function getInitialPlayerStates(team, lineup, side, formationKey, tactics) {
     if (idx !== 0) {
       if (tactics.mentality === 'Defensive') bx = Math.max(12, bx - 8);
       else if (tactics.mentality === 'Attacking') bx = Math.min(88, bx + 7);
+      if ((tactics.directness ?? 0.48) >= 0.82 && idx >= 7) bx = Math.min(91, bx + 3);
+      if ((tactics.directness ?? 0.48) <= 0.25 && idx >= 7) bx = Math.max(55, bx - 2);
+      if (tactics.targetFocus === 'wide' && ['LW','RW','LM','RM','LWB','RWB'].includes(role)) {
+        by = 50 + (by - 50) * 1.08;
+      }
     }
 
     const x = side === 'home' ? bx : 100 - bx;
@@ -214,7 +219,7 @@ function getInitialPlayerStates(team, lineup, side, formationKey, tactics) {
     return {
       id: p.id,
       name: p.name,
-      role: p.role || role,
+      role,
       side,
       number: p.number || (idx === 0 ? 1 : idx + 1),
       x: round2(x),
@@ -269,8 +274,9 @@ export function createMatch(options = {}) {
   const injuryFirstHalf = 1 + (seedToState(`${seed}-inj1`) % 4);
   const injurySecondHalf = 2 + (seedToState(`${seed}-inj2`) % 5);
 
-  const homeFormation = options.formation && FORMATIONS[options.formation] ? options.formation : (lineups.home.length === 5 ? '1-2-1' : '4-3-3');
-  const awayFormation = options.awayFormation && FORMATIONS[options.awayFormation] ? options.awayFormation : (lineups.away.length === 5 ? '1-2-1' : '4-3-3');
+  const defaultFormation = size => Object.entries(FORMATIONS).find(([, slots]) => slots.length === size)?.[0] || '4-3-3';
+  const homeFormation = options.formation && FORMATIONS[options.formation]?.length === lineups.home.length ? options.formation : defaultFormation(lineups.home.length);
+  const awayFormation = options.awayFormation && FORMATIONS[options.awayFormation]?.length === lineups.away.length ? options.awayFormation : defaultFormation(lineups.away.length);
 
   const homeTactics = { ...DEFAULT_TACTICS, ...(options.tactics ?? {}) };
   const awayTactics = {
@@ -342,7 +348,19 @@ export function updateCurrentFrame(m) {
 export function applyTactic(m, key, value, side = 'home') {
   if (m.phase === 'FULL_TIME') return;
   if (!['home', 'away'].includes(side)) return;
-  if (key === 'mentality') {
+  if (key === 'playStyle') {
+    const style = PLAY_STYLES[value];
+    if (!style) return;
+    Object.assign(m.tactics[side], {
+      playStyle: value,
+      pressing: style.pressing,
+      tempo: style.tempo,
+      width: style.width,
+      mentality: style.mentality,
+      directness: style.directness,
+      targetFocus: style.targetFocus
+    });
+  } else if (key === 'mentality') {
     if (['Defensive','Balanced','Attacking'].includes(value)) m.tactics[side].mentality = value;
   } else if (['pressing','tempo','width'].includes(key) && Number.isFinite(Number(value))) {
     m.tactics[side][key] = clamp(Number(value), 0, 100);
@@ -353,7 +371,11 @@ export function applyTactic(m, key, value, side = 'home') {
 export function changeFormation(m, formation, side = 'home') {
   if (m.phase === 'FULL_TIME' || !FORMATIONS[formation]) return false;
   if (!['home', 'away'].includes(side)) return false;
+  if (FORMATIONS[formation].length !== m.lineups[side].length) return false;
   m.formations[side] = formation;
+  m.playerStates[side]?.forEach((player, index) => {
+    player.role = FORMATIONS[formation][index]?.[0] || player.role;
+  });
   if (m.minute > 0) addEvent(m, 'tactic', side, `Shape adjusted to ${formation}.`);
   updateCurrentFrame(m);
   return true;
@@ -392,7 +414,7 @@ export function swapPlayer(m, starterId, benchId, side = 'home') {
       ...oldP,
       id: incoming.id,
       name: incoming.name,
-      role: incoming.role || oldP.role,
+      role: FORMATIONS[m.formations[side]]?.[idx]?.[0] || incoming.role || oldP.role,
       number: incoming.number || 20,
       stamina: m.stamina?.[incoming.id] ?? 100,
       pace: incoming.pace || 75,
@@ -463,8 +485,10 @@ function updateTacticalTargets(m) {
       return;
     }
     const formPos = homeFormation[idx] || ['CM', 50, 50];
-    const bx = clamp(formPos[1] + homeDepthOffset + homeBallDrift, 8, 92);
-    const by = clamp(50 + (formPos[2] - 50) * homeWidth + (ball.y - 50) * 0.12, 6, 94);
+    const forwardShift = idx >= 7 ? ((homeTactics.directness ?? 0.48) >= 0.82 ? 3 : (homeTactics.directness ?? 0.48) <= 0.25 ? -2 : 0) : 0;
+    const widthBias = homeTactics.targetFocus === 'wide' && ['LW','RW','LM','RM','LWB','RWB'].includes(formPos[0]) ? 1.08 : 1;
+    const bx = clamp(formPos[1] + homeDepthOffset + homeBallDrift + forwardShift, 8, 92);
+    const by = clamp(50 + (formPos[2] - 50) * homeWidth * widthBias + (ball.y - 50) * 0.12, 6, 94);
     p.targetX = bx;
     p.targetY = by;
   });
@@ -477,8 +501,10 @@ function updateTacticalTargets(m) {
       return;
     }
     const formPos = awayFormation[idx] || ['CM', 50, 50];
-    const bx = clamp(100 - formPos[1] + awayDepthOffset + awayBallDrift, 8, 92);
-    const by = clamp(50 + (formPos[2] - 50) * awayWidth + (ball.y - 50) * 0.12, 6, 94);
+    const forwardShift = idx >= 7 ? ((awayTactics.directness ?? 0.48) >= 0.82 ? -3 : (awayTactics.directness ?? 0.48) <= 0.25 ? 2 : 0) : 0;
+    const widthBias = awayTactics.targetFocus === 'wide' && ['LW','RW','LM','RM','LWB','RWB'].includes(formPos[0]) ? 1.08 : 1;
+    const bx = clamp(100 - formPos[1] + awayDepthOffset + awayBallDrift + forwardShift, 8, 92);
+    const by = clamp(50 + (formPos[2] - 50) * awayWidth * widthBias + (ball.y - 50) * 0.12, 6, 94);
     p.targetX = bx;
     p.targetY = by;
   });
@@ -621,6 +647,8 @@ function simulateMinutePhases(m) {
       shootUtil = (34 - goalDist) * 1.6 + (carrier.shooting - 65) * 0.85 - (pressure * 6) + (m.tactics[side].mentality === 'Attacking' ? 8 : -6);
       if (carrier.role === 'ST' || carrier.role === 'CF') shootUtil += 4;
       else if (carrier.role === 'LW' || carrier.role === 'RW' || carrier.role === 'CAM') shootUtil += 3;
+      if (m.tactics[side].targetFocus === 'striker' && !['ST','CF'].includes(carrier.role)) shootUtil -= 3;
+      if (m.tactics[side].targetFocus === 'wide' && ['LW','RW','LM','RM'].includes(carrier.role)) shootUtil += 4;
       if (m.minute <= (m.shootUntilBySide?.[side] ?? (side === 'home' ? m.shootUntil : -1) ?? -1)) shootUtil += 24;
       if (m.lastShotId === carrier.id) {
         shootUtil -= 22 + Math.min(16, m.shotStreak * 6);
@@ -644,10 +672,12 @@ function simulateMinutePhases(m) {
     });
 
     if (isOpponentHighLine && highLineSpace > 18 && forwardTeammates.length > 0) {
-      throughUtil = 22 + (carrier.passing - 65) * 0.75 + (highLineSpace * 0.5) - (pressure * 4);
+      throughUtil = 22 + (carrier.passing - 65) * 0.75 + (highLineSpace * 0.5) - (pressure * 4)
+        + ((m.tactics[side].directness ?? 0.48) - 0.48) * 16;
     }
 
     passUtil = 15 + (carrier.passing - 65) * 0.4;
+    if (m.tactics[side].targetFocus === 'possession') passUtil += 3;
 
     // Keep match shot volume in a believable range. Without this soft cap,
     // repeated attacking possessions could turn a 90-minute match into a
@@ -913,6 +943,8 @@ function resolveThroughBall(m, side, opponent, carrier, forwardTeammates, deepes
 // Normal passing and midfield retention
 function resolvePass(m, side, opponent, carrier) {
   const teammates = activePlayers(m, side).filter(p => p.id !== carrier.id);
+  const tactics = m.tactics[side];
+  const directness = clamp(tactics.directness ?? 0.48, 0, 1);
   // Pick teammate with clearest passing lane
   const oppPlayers = activePlayers(m, opponent);
 
@@ -923,7 +955,17 @@ function resolvePass(m, side, opponent, carrier) {
       if (d < minOppDist) minOppDist = d;
     }
     const isForward = side === 'home' ? tm.x > carrier.x : tm.x < carrier.x;
-    return { tm, laneClearance: minOppDist + (isForward ? 4 : 0) };
+    const role = tm.role;
+    let styleFit = 0;
+    if (tactics.targetFocus === 'striker') styleFit += ['ST','CF'].includes(role) ? 18 : ['CAM','LW','RW'].includes(role) ? 2 : -3;
+    else if (tactics.targetFocus === 'target-man') styleFit += ['ST','CF'].includes(role) ? 12 + tm.physical * 0.045 : -1;
+    else if (tactics.targetFocus === 'wide') styleFit += ['LW','RW','LM','RM','LWB','RWB'].includes(role) ? 10 : -1;
+    else if (tactics.targetFocus === 'possession') {
+      styleFit += ['CDM','CM','CAM'].includes(role) ? 5 : 0;
+      styleFit -= Math.max(0, distM(carrier.x, carrier.y, tm.x, tm.y) - 10) * 0.16;
+    }
+    const forwardBonus = isForward ? 4 + directness * 6 : (1 - directness) * 2;
+    return { tm, laneClearance: minOppDist + forwardBonus + styleFit };
   }).sort((a, b) => b.laneClearance - a.laneClearance);
 
   // Pick among top 3 clearest forward-weighted passing lanes
@@ -939,7 +981,8 @@ function resolvePass(m, side, opponent, carrier) {
 
   const pressAgainst = m.tactics[opponent].pressing;
   const homePassBonus = side === 'home' ? 0.045 : -0.045;
-  const passAccuracy = clamp(0.72 + (carrier.passing - 68) * 0.006 - (pressAgainst - 50) * 0.0015 + homePassBonus, 0.48, 0.95);
+  const passLengthPenalty = Math.max(0, distM(carrier.x, carrier.y, target.x, target.y) - 12) * directness * 0.0016;
+  const passAccuracy = clamp(0.72 + (carrier.passing - 68) * 0.006 - (pressAgainst - 50) * 0.0015 + homePassBonus - passLengthPenalty, 0.42, 0.95);
 
   if (chance(m, passAccuracy)) {
     // Completed pass

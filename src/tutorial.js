@@ -109,7 +109,7 @@ export const TUTORIAL_STEPS = [
     mode: TUTORIAL_MODES.SQUAD,
     section: 'squad',
     title: 'Choose Tactical Formation',
-    description: 'Switch between 4-3-3, 4-2-3-1, 4-4-2, 3-5-2, 5-3-2, or 3-4-3. Watch the tactical coordinate board reposition immediately.',
+    description: 'Choose from the full set of eleven-a-side shapes, from 4-3-3 and 4-2-3-1 to 3-4-2-1, 5-2-3, and more. The pitch preview shows each shape before kickoff.',
     target: '#formationButtons',
     placement: 'right'
   },
@@ -118,7 +118,7 @@ export const TUTORIAL_STEPS = [
     mode: TUTORIAL_MODES.SQUAD,
     section: 'squad',
     title: 'Configure Tactical Identity',
-    description: 'Fine-tune pressing intensity, passing tempo, pitch width, and overall team mentality (Defensive, Balanced, Attacking).',
+    description: 'Set pressing, tempo, width, mentality, and a play style such as Haramball, Feed the Striker, Wing Play, Tiki-Taka, or Counter-Attack. Styles influence passing targets and forward movement.',
     target: '#pressingRange',
     placement: 'right'
   },
