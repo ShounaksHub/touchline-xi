@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1920,height=1080">
+  <title>Touchline XI — Match Night</title>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/music/audio-data.js"></script>
+  <style>
+    @font-face{font-family:TXI;src:url('assets/fonts/barlow-condensed-800.woff2') format('woff2');font-weight:800;font-display:block}
+    @font-face{font-family:TXI-Inter;src:url('assets/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+    :root{--ground:#0E1014;--panel:#171B21;--ink:#F4F2EC;--muted:#A9ACB5;--gold:#D4B77B;--gold-light:#E4CA97;--pitch:#162E22;--pitch-stripe:#193326;--mint:#77D9B2;--font-display:TXI,'Arial Narrow',sans-serif;--font-body:TXI-Inter,Arial,sans-serif}
+    *{box-sizing:border-box}
+    html,body{width:1920px;height:1080px;margin:0;overflow:hidden;background:var(--ground);color:var(--ink);font-family:var(--font-body)}
+    #root{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+    .clip{position:absolute;inset:0;overflow:hidden}
+  </style>
+</head>
+<body>
+  <main id="root" data-composition-id="main" data-start="0" data-duration="22" data-width="1920" data-height="1080" data-motion-blur="on" data-motion-blur-shutter="160">
+    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="2.88" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="lineup" class="clip" data-composition-id="lineup" data-composition-src="compositions/lineup.html" data-start="2.88" data-duration="4.15" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="duel" class="clip" data-composition-id="duel" data-composition-src="compositions/duel.html" data-start="7.03" data-duration="5.24" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="commands" class="clip" data-composition-id="commands" data-composition-src="compositions/commands.html" data-start="12.27" data-duration="4.67" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <div id="endcard" class="clip" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="16.94" data-duration="5.06" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+    <audio id="music-bed" class="clip" src="assets/music/dreamers.mp3" data-start="0" data-duration="22" data-media-start="10.285" data-track-index="10" data-volume="0.4" data-fade-in="0.3" data-fade-out="1.1"></audio>
+    <audio id="kickoff-impact" class="clip" src="assets/sfx/kickoff.ogg" data-start="0.04" data-duration="0.8" data-track-index="11" data-volume="0.68"></audio>
+    <audio id="command-click" class="clip" src="assets/sfx/command-click.ogg" data-start="12.48" data-duration="0.55" data-track-index="12" data-volume="0.48"></audio>
+    <audio id="final-hit" class="clip" src="assets/sfx/final-whistle-hit.ogg" data-start="17.04" data-duration="1.2" data-track-index="13" data-volume="0.42"></audio>
+  </main>
+  <script>
+    window.__timelines=window.__timelines||{};
+    window.__timelines.main=gsap.timeline({paused:true});
+  </script>
+</body>
+</html>

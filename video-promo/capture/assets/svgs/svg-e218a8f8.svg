@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" width="66" height="71">
+      <defs><linearGradient id="mcGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd54f"></stop><stop offset="100%" stop-color="#ffb300"></stop></linearGradient></defs>
+      <circle cx="50" cy="55" r="46" fill="#001838" stroke="#6cabdd" stroke-width="4"></circle>
+      <circle cx="50" cy="55" r="41" fill="#6cabdd" stroke="#ffffff" stroke-width="1.5"></circle>
+      <circle cx="50" cy="55" r="32" fill="#001838"></circle>
+      <path d="M 34 38 L 66 38 L 66 56 Q 66 72 50 80 Q 34 72 34 56 Z" fill="url(#mcGold)" stroke="#001838" stroke-width="1.5"></path>
+      <path d="M 38 48 Q 50 42 62 48 L 59 53 Q 50 50 41 53 Z" fill="#001838"></path><polygon points="50,40 50,48 57,45" fill="#001838"></polygon>
+      <circle cx="50" cy="65" r="5" fill="#d32f2f"></circle><circle cx="50" cy="65" r="2" fill="#ffd54f"></circle>
+      <text x="50" y="27" font-family="sans-serif" font-size="9" font-weight="900" fill="#ffffff" text-anchor="middle">MANCHESTER</text>
+      <text x="50" y="93" font-family="sans-serif" font-size="9" font-weight="900" fill="#ffffff" text-anchor="middle">CITY</text>
+    </svg>

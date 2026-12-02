@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face{font-family:TXI;src:url('assets/fonts/barlow-condensed-800.woff2') format('woff2');font-weight:800;font-display:block}
+    @font-face{font-family:TXI-Inter;src:url('assets/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+    #root{position:absolute;inset:0;overflow:hidden;background:#0E1014;color:#F4F2EC;font-family:TXI-Inter,Arial,sans-serif}
+    .pitch-stripe{position:absolute;left:-220px;top:0;width:260px;height:1080px;background:#193326;border-right:4px solid rgba(212,183,123,.7);transform:skewX(-14deg);opacity:.72}
+    .crest-stage{position:absolute;left:calc(50% - 112px);top:170px;width:224px;height:224px;border:1px solid rgba(212,183,123,.55);border-radius:50%;display:grid;place-items:center;opacity:0}
+    .crest{width:128px;height:128px;object-fit:contain;opacity:0}
+    .tagline{position:absolute;left:140px;right:140px;top:468px;margin:0;text-align:center;color:#F4F2EC;font:800 76px/.98 TXI,'Arial Narrow',sans-serif;letter-spacing:-.02em;opacity:0}
+    .tagline em{font-style:normal;color:#D4B77B}
+    .cta{position:absolute;left:0;right:0;top:612px;margin:0;text-align:center;color:#D4B77B;font:800 46px/1 TXI,'Arial Narrow',sans-serif;letter-spacing:.04em;opacity:0}
+    .site{position:absolute;left:0;right:0;top:695px;margin:0;text-align:center;color:#A9ACB5;font:600 20px TXI-Inter,Arial,sans-serif;letter-spacing:.1em;opacity:0}
+    .local-first{position:absolute;left:0;right:0;bottom:66px;text-align:center;color:rgba(244,242,236,.52);font:700 15px TXI-Inter,Arial,sans-serif;letter-spacing:.19em;opacity:0}
+    .halo{position:absolute;left:calc(50% - 290px);top:110px;width:580px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(212,183,123,.12),rgba(212,183,123,0) 68%);opacity:0}
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
+    <div id="end-halo" class="halo"></div>
+    <div id="end-stripe" class="pitch-stripe"></div>
+    <div id="crest-stage" class="crest-stage"><img id="end-crest" class="crest" src="assets/logo.svg" alt="Touchline XI crest"></div>
+    <h1 id="end-tagline" class="tagline">BUILD THE XI. READ THE MATCH.<br><em>OWN THE TOUCHLINE.</em></h1>
+    <p id="end-cta" class="cta">ENTER THE FIELD <span aria-hidden="true">↗</span></p>
+    <p id="end-site" class="site">TOUCHLINE-XI-FAWN.VERCEL.APP</p>
+    <p id="end-local" class="local-first">OPEN SOURCE · LOCAL FIRST</p>
+  </div>
+  <script>
+    window.__timelines=window.__timelines||{};
+    const tl=gsap.timeline({paused:true});
+    tl.fromTo('#end-stripe',{x:0,opacity:0},{x:430,opacity:.72,duration:.52,ease:'power3.inOut'},0);
+    tl.fromTo('#crest-stage',{opacity:0,scale:.72,rotation:-12},{opacity:1,scale:1,rotation:0,duration:.56,ease:'power3.out'},.16);
+    tl.fromTo('#end-crest',{opacity:0,scale:.74},{opacity:1,scale:1,duration:.38,ease:'power3.out'},.42);
+    tl.fromTo('#end-halo',{opacity:0},{opacity:.88,duration:.5,ease:'power2.out'},.3);
+    tl.fromTo('#end-tagline',{opacity:0,y:32},{opacity:1,y:0,duration:.42,ease:'power4.out'},.74);
+    tl.fromTo('#end-cta',{opacity:0,y:20},{opacity:1,y:0,duration:.32,ease:'power3.out'},1.72);
+    tl.fromTo('#end-site',{opacity:0},{opacity:1,duration:.3,ease:'none'},2.1);
+    tl.fromTo('#end-local',{opacity:0},{opacity:1,duration:.28,ease:'none'},2.45);
+    const audio=window.__TXI_AUDIO?.frames||[];
+    for(let t=.35;t<4.9;t+=.4){const f=audio[Math.min(audio.length-1,Math.round((16.94+t)*30))];const bass=Math.max(0,Math.min(1,((f?.bands?.[0]||0)+(f?.bands?.[1]||0))*.5));tl.to('#end-halo',{opacity:.74+bass*.14,scale:1+bass*.024,duration:.4,ease:'none'},t);}
+    window.__timelines.endcard=tl;
+  </script>
+</template>

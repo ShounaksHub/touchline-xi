@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="favDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E232B" />
+      <stop offset="100%" stop-color="#0E1014" />
+    </linearGradient>
+    <linearGradient id="favGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2E3C6" />
+      <stop offset="50%" stop-color="#D4B77B" />
+      <stop offset="100%" stop-color="#9C7C40" />
+    </linearGradient>
+  </defs>
+  <!-- Shield outline -->
+  <path d="M32 3 L56 10 C56 31 46 50 32 61 C18 50 8 31 8 10 Z"
+        fill="url(#favDark)"
+        stroke="url(#favGold)"
+        stroke-width="2.5"
+        stroke-linejoin="round" />
+  <!-- XI Monogram -->
+  <!-- X -->
+  <path d="M17 19 L23 19 L28 28 L33 19 L39 19 L31 31 L40 45 L34 45 L28 34 L22 45 L16 45 L25 31 Z"
+        fill="url(#favGold)" />
+  <!-- I -->
+  <path d="M42 19 L48 19 L48 23 L46.5 23 L46.5 41 L48 41 L48 45 L42 45 L42 41 L43.5 41 L43.5 23 L42 23 Z"
+        fill="url(#favGold)" />
+</svg>

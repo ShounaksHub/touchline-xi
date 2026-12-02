@@ -1,0 +1,60 @@
+<template>
+  <style>
+    @font-face{font-family:TXI;src:url('assets/fonts/barlow-condensed-800.woff2') format('woff2');font-weight:800;font-display:block}
+    @font-face{font-family:TXI-Inter;src:url('assets/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+    #root{position:absolute;inset:0;overflow:hidden;background:#0E1014;color:#F4F2EC;font-family:TXI-Inter,Arial,sans-serif}
+    .wash{position:absolute;inset:0;background:radial-gradient(ellipse at 52% 48%,rgba(25,51,38,.72),rgba(14,16,20,.98) 68%)}
+    .field{position:absolute;width:1500px;height:940px;left:210px;top:60px;opacity:.8}
+    .field-line{fill:none;stroke:rgba(244,242,236,.62);stroke-width:3;stroke-dasharray:2100;stroke-dashoffset:2100}
+    .field-accent{fill:none;stroke:#D4B77B;stroke-width:2;opacity:.65}
+    .crest{position:absolute;left:92px;top:76px;width:66px;height:66px;object-fit:contain;opacity:0}
+    .intro-kicker{position:absolute;left:92px;top:185px;color:#D4B77B;font-size:20px;font-weight:750;letter-spacing:.18em;opacity:0}
+    .hook{position:absolute;left:84px;top:280px;margin:0;color:#F4F2EC;font:800 164px/.88 TXI,'Arial Narrow',sans-serif;letter-spacing:-.035em;white-space:nowrap}
+    .hook-line{display:block;opacity:0}
+    .hook-line em{color:#D4B77B;font-style:normal}
+    .ball-halo{position:absolute;left:calc(50% - 115px);top:calc(50% - 115px);width:230px;height:230px;border:1px solid rgba(212,183,123,.3);border-radius:50%;opacity:0;transform:scale(.9)}
+    .ball{position:absolute;left:calc(50% - 31px);top:calc(50% - 31px);width:62px;height:62px;opacity:0}
+    .field-index{position:absolute;right:94px;bottom:84px;color:rgba(244,242,236,.5);font:700 18px TXI-Inter,Arial,sans-serif;letter-spacing:.2em;opacity:0}
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div id="intro-wash" class="wash"></div>
+    <svg class="field" viewBox="0 0 1500 940" aria-hidden="true">
+      <g id="intro-field-lines" class="field-line">
+        <rect x="40" y="40" width="1420" height="860" rx="2"/>
+        <line x1="750" y1="40" x2="750" y2="900"/>
+        <circle cx="750" cy="470" r="128"/>
+        <circle cx="750" cy="470" r="4" fill="#F4F2EC" stroke="none"/>
+        <rect x="40" y="240" width="190" height="460"/>
+        <rect x="1270" y="240" width="190" height="460"/>
+        <rect x="40" y="340" width="80" height="260"/>
+        <rect x="1380" y="340" width="80" height="260"/>
+        <path d="M230 340 A150 150 0 0 1 230 600 M1270 340 A150 150 0 0 0 1270 600"/>
+      </g>
+      <path class="field-accent" d="M56 76h160m1068 712h160"/>
+    </svg>
+    <img id="intro-crest" class="crest" src="assets/logo.svg" alt="Touchline XI crest">
+    <p id="intro-kicker" class="intro-kicker">MATCH NIGHT · TOUCHLINE XI</p>
+    <h1 class="hook"><span id="hook-one" class="hook-line">YOUR <em>XI.</em></span><span id="hook-two" class="hook-line">YOUR <em>CALL.</em></span></h1>
+    <div id="ball-halo" class="ball-halo"></div>
+    <svg id="intro-ball" class="ball" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" fill="#F4F2EC" stroke="#D4B77B" stroke-width="3"/>
+      <path d="m32 17 10 7-4 12H26l-4-12 10-7Zm-10 7-9-3m25 3 9-3M26 36l-5 11m17-11 5 11M21 47l11 6 11-6" fill="#171B21" stroke="#171B21" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <span id="field-index" class="field-index">KICK-OFF · 00′</span>
+  </div>
+  <script>
+    window.__timelines=window.__timelines||{};
+    const tl=gsap.timeline({paused:true});
+    tl.to('#intro-field-lines',{strokeDashoffset:0,duration:1.12,ease:'power1.out'},0.06);
+    tl.fromTo('#intro-crest',{opacity:0,y:-10},{opacity:1,y:0,duration:.32,ease:'power3.out'},.16);
+    tl.fromTo('#intro-kicker',{opacity:0,x:-18},{opacity:1,x:0,duration:.34,ease:'power3.out'},.22);
+    tl.fromTo('#hook-one',{opacity:0,x:-78},{opacity:1,x:0,duration:.36,ease:'power4.out'},.45);
+    tl.fromTo('#hook-two',{opacity:0,x:-78},{opacity:1,x:0,duration:.38,ease:'power4.out'},1.16);
+    tl.fromTo('#ball-halo',{opacity:0,scale:.72},{opacity:.35,scale:1,duration:.48,ease:'power2.out'},.48);
+    tl.fromTo('#intro-ball',{opacity:0,x:-190,y:130,rotation:-320,scale:.72},{opacity:1,x:0,y:0,rotation:0,scale:1,duration:.72,ease:'power3.out'},.92);
+    tl.fromTo('#field-index',{opacity:0,y:12},{opacity:1,y:0,duration:.28,ease:'power2.out'},1.82);
+    const audio=window.__TXI_AUDIO?.frames||[];
+    for(let t=.2;t<2.75;t+=.4){const f=audio[Math.min(audio.length-1,Math.round(t*30))];const bass=Math.max(0,Math.min(1,((f?.bands?.[0]||0)+(f?.bands?.[1]||0))*.5));tl.to('#ball-halo',{opacity:.27+bass*.12,scale:1+bass*.028,duration:.4,ease:'none'},t);}
+    window.__timelines.intro=tl;
+  </script>
+</template>

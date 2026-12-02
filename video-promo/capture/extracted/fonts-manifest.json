@@ -1,0 +1,87 @@
+{
+  "files": [
+    {
+      "file": "barlow-condensed-600.woff2",
+      "family": "Barlow Condensed",
+      "rawFamily": "Barlow Condensed SemiBold",
+      "subfamily": "Regular",
+      "postscript": "BarlowCondensed-SemiBold",
+      "weight": 600,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "barlow-condensed-700.woff2",
+      "family": "Barlow Condensed",
+      "rawFamily": "Barlow Condensed",
+      "subfamily": "Bold",
+      "postscript": "BarlowCondensed-Bold",
+      "weight": 700,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "barlow-condensed-800.woff2",
+      "family": "Barlow Condensed",
+      "rawFamily": "Barlow Condensed ExtraBold",
+      "subfamily": "Regular",
+      "postscript": "BarlowCondensed-ExtraBold",
+      "weight": 800,
+      "style": "normal",
+      "variationAxes": [],
+      "identified": true,
+      "isIcon": false
+    },
+    {
+      "file": "inter-variable.woff2",
+      "family": "Inter",
+      "rawFamily": "Inter",
+      "subfamily": "Regular",
+      "postscript": "Inter-Regular",
+      "weight": 400,
+      "style": "normal",
+      "variationAxes": [
+        "wght"
+      ],
+      "identified": true,
+      "isIcon": false
+    }
+  ],
+  "families": [
+    {
+      "family": "Barlow Condensed",
+      "weights": [
+        600,
+        700,
+        800
+      ],
+      "variable": false,
+      "fileCount": 3,
+      "files": [
+        "barlow-condensed-600.woff2",
+        "barlow-condensed-700.woff2",
+        "barlow-condensed-800.woff2"
+      ]
+    },
+    {
+      "family": "Inter",
+      "weights": [
+        400
+      ],
+      "variable": true,
+      "fileCount": 1,
+      "files": [
+        "inter-variable.woff2"
+      ]
+    }
+  ],
+  "unidentified": [],
+  "meta": {
+    "generatedAt": "2026-12-01T09:54:02.493Z",
+    "tool": "fontkit"
+  }
+}

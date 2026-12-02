@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "webAnimations": 1,
+    "cssDeclarations": 159,
+    "scrollTargets": 0,
+    "cdpAnimations": 4,
+    "canvases": 2
+  },
+  "namedAnimations": [
+    "pageIn",
+    "pauseBannerPop",
+    "pulseTalk",
+    "trophyFloat"
+  ],
+  "scrollTriggeredElements": 0,
+  "representativeAnimations": [
+    {
+      "type": "CSSAnimation",
+      "playState": "running",
+      "animationName": "footer-orbit-drift",
+      "targetSelector": "div.footer-orbit",
+      "targetRect": {
+        "x": 1336.9161376953125,
+        "y": 3925.495849609375,
+        "width": 317.952880859375,
+        "height": 317.952880859375,
+        "top": 3925.495849609375,
+        "right": 1654.8690185546875,
+        "bottom": 4243.44873046875,
+        "left": 1336.9161376953125
+      },
+      "keyframes": [
+        {
+          "offset": 0,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translate3d(0px, 0px, 0px) rotate(0deg)",
+          "computedOffset": 0
+        },
+        {
+          "offset": 0.5,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translate3d(-12px, 10px, 0px) rotate(8deg)",
+          "computedOffset": 0.5
+        },
+        {
+          "offset": 1,
+          "easing": "ease-in-out",
+          "composite": "auto",
+          "transform": "translate3d(0px, 0px, 0px) rotate(0deg)",
+          "computedOffset": 1
+        }
+      ],
+      "timing": {
+        "duration": 12000,
+        "delay": 0,
+        "iterations": null,
+        "easing": "linear",
+        "direction": "normal"
+      }
+    }
+  ]
+}

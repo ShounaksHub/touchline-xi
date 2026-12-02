@@ -1,0 +1,1014 @@
+{
+  "version": 1,
+  "historyId": "fb92c822-96b8-42d9-850c-a11129aa7641",
+  "currentRevision": "5767bda2-4791-4ebe-98de-f675761a22d7",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "assets/logo.svg": {
+      "hash": "97a33c85b3ea3a55ded429bda59720e1a6ddffc6de72f176a7aa2cde12e9431f",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\97\\97a33c85b3ea3a55ded429bda59720e1a6ddffc6de72f176a7aa2cde12e9431f"
+    },
+    "assets/scroll-000.png": {
+      "hash": "118868a4e4a3a3dbe32deb2eb64e85bcf62778de8944a035e3e67346a66c2608",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\11\\118868a4e4a3a3dbe32deb2eb64e85bcf62778de8944a035e3e67346a66c2608"
+    },
+    "assets/scroll-023.png": {
+      "hash": "af1fdd621e7ac7dc3c2571e9f354f52b2a805201258af8480a049080fefef34d",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\af\\af1fdd621e7ac7dc3c2571e9f354f52b2a805201258af8480a049080fefef34d"
+    },
+    "assets/scroll-070.png": {
+      "hash": "b39a4a243055a1f62a36da4949c9bf39e86e24c5eee1b95ac1b17603b21e8b98",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\b3\\b39a4a243055a1f62a36da4949c9bf39e86e24c5eee1b95ac1b17603b21e8b98"
+    },
+    "assets/scroll-094.png": {
+      "hash": "a11f75b013816b6175a12d3b9c8f2bbd1f052f6cbe8a1607df16d78648b398cf",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\a1\\a11f75b013816b6175a12d3b9c8f2bbd1f052f6cbe8a1607df16d78648b398cf"
+    },
+    "assets/scroll-100.png": {
+      "hash": "5c6ecae9c1c84487cefb3067a353ab4131784449bf620a99308a78aa8a214908",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\5c\\5c6ecae9c1c84487cefb3067a353ab4131784449bf620a99308a78aa8a214908"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "d6024f2089e95641bc73bfe1e476fbecd5f1397a3f6a4a396d1ed85217bf5801",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\d6\\d6024f2089e95641bc73bfe1e476fbecd5f1397a3f6a4a396d1ed85217bf5801"
+    },
+    "meta.json": {
+      "hash": "7592b484a076335c853dcaf577437c9bfed7e2e4cde71697bb0381b8bede0cf3",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\75\\7592b484a076335c853dcaf577437c9bfed7e2e4cde71697bb0381b8bede0cf3"
+    },
+    "package.json": {
+      "hash": "a762dbe27dd77f42edf881e4815a9eb5bc607bfcdf2d0a8d7f3cdcb2f8c663cb",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\a7\\a762dbe27dd77f42edf881e4815a9eb5bc607bfcdf2d0a8d7f3cdcb2f8c663cb"
+    },
+    "assets/dreamers.mp3": {
+      "hash": "49f98f03a59ed36385bcb8cba1823fabca00c624e02f2ed4f503d74ce6456fc8",
+      "content": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\49\\49f98f03a59ed36385bcb8cba1823fabca00c624e02f2ed4f503d74ce6456fc8"
+    }
+  },
+  "revisions": {
+    "5ba71568-2ef9-4d17-acd4-8c1a69561511": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796193693421,
+      "endedAt": 1796193693548,
+      "files": {
+        "assets/dreamers.mp3": {
+          "before": null,
+          "after": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\49\\49f98f03a59ed36385bcb8cba1823fabca00c624e02f2ed4f503d74ce6456fc8"
+        },
+        "index.html": {
+          "before": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\ab\\ab85ea0425be3cfb77e4d2a03e822e4c24cbaf60dba06cb0258f3bd1e052bf1e",
+          "after": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\ac\\ac5d37752b72d1f27ec7e848513aa3fa2111c074574cf420e725b414f6efc403"
+        }
+      }
+    },
+    "5767bda2-4791-4ebe-98de-f675761a22d7": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796193827722,
+      "endedAt": 1796193827727,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\ac\\ac5d37752b72d1f27ec7e848513aa3fa2111c074574cf420e725b414f6efc403",
+          "after": "C:\\Users\\shoun\\.cache\\hyperframes\\history\\fb92c822-96b8-42d9-850c-a11129aa7641\\blobs\\d6\\d6024f2089e95641bc73bfe1e476fbecd5f1397a3f6a4a396d1ed85217bf5801"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+      "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-36"
+    },
+    "revisions": {
+      "5ba71568-2ef9-4d17-acd4-8c1a69561511": [
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-0",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-01-at-0.3s.png",
+          "time": 0.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771763,
+          "contentHash": "cb1470b2d58e5c0af35f94becb814453f337f1f0f89f82f22ce990969b54f9b9",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-1",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-02-at-2s.png",
+          "time": 2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s1 mid"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771763,
+          "contentHash": "359391b1d1fd70c879faa0aea46f1dedf6bbfaef28c4d3ec1af91529c829034b",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-2",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-03-at-4.3s.png",
+          "time": 4.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771764,
+          "contentHash": "cb5269e039baa4065ff114b6cf9eb96099949e3010b855cd0687473ed9dfdc7f",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-3",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-04-at-6.5s.png",
+          "time": 6.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s2 mid"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771765,
+          "contentHash": "95d4c65b61cb74a30471aa5f16a2365bf8a5dd8d3a0e3de2a7b01a092496b499",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-4",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-05-at-9.3s.png",
+          "time": 9.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s3"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771766,
+          "contentHash": "c43eb748ad091e1f98f98b0f9aef82a20b08280c2a32db2f37dc2cfef9d3f7c3",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-5",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-06-at-12s.png",
+          "time": 12,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s3 mid"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771767,
+          "contentHash": "df0ba368b5ed86567d3e1f281a9f77691bb901cf2840858a40a0ef93220297a0",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-6",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-07-at-15.3s.png",
+          "time": 15.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s4"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771769,
+          "contentHash": "bbc1d630456177db4150c54617b5b0b6642c29086ea8ce49aa6690a80e3dda98",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-7",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-08-at-18s.png",
+          "time": 18,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s4 mid"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771771,
+          "contentHash": "eb7ef11ae8662fdb6f42ff5ad9ba531d018e1d85e39806fa9c54d7df850d912a",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-8",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-09-at-21.3s.png",
+          "time": 21.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s5"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771773,
+          "contentHash": "36f7afb3d1511117c8ed4538e769db988ef88bc33c29ba64c34c05fc2286b4d4",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-9",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-10-at-23.5s.png",
+          "time": 23.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s5 mid"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771775,
+          "contentHash": "0b48ba1ab65794e02b829312eea181af12cf722f1fe986f96ec839ba0ce1ac3e",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-10",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-11-at-26.3s.png",
+          "time": 26.3,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s6"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771777,
+          "contentHash": "725bb36673d74ca4359c433b174004ab7f56f610423edb40f53a5d031fd5ee14",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-11",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\beat-12-at-28s.png",
+          "time": 28,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "beat",
+              "label": "s6 mid"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771779,
+          "contentHash": "7429f1344bf50c932d0414ba6bb6c1f64dae9f28afd75c559d6b1c0fa388bab0",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-12",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-01-1-at-3.8s.png",
+          "time": 3.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut -0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771781,
+          "contentHash": "359391b1d1fd70c879faa0aea46f1dedf6bbfaef28c4d3ec1af91529c829034b",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-13",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-01-2-at-3.9s.png",
+          "time": 3.9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "-0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771785,
+          "contentHash": "359391b1d1fd70c879faa0aea46f1dedf6bbfaef28c4d3ec1af91529c829034b",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-14",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-01-3-at-4s.png",
+          "time": 4,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut s1 -> s2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771788,
+          "contentHash": "0a1a99df1541515052d7bf3474847abf283f11572e9069f29486b26b12fd7462",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-15",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-01-4-at-4.1s.png",
+          "time": 4.1,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771792,
+          "contentHash": "ac5f098f525f74e863a2f3e47687cfd54fd3692afda6356af8c6072b88b86444",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-16",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-01-5-at-4.2s.png",
+          "time": 4.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771795,
+          "contentHash": "b06962b72c66635a145e1bf588ba95084dae3eebb852e19183562dc123de1566",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-17",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-02-1-at-8.8s.png",
+          "time": 8.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut -0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771799,
+          "contentHash": "95d4c65b61cb74a30471aa5f16a2365bf8a5dd8d3a0e3de2a7b01a092496b499",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-18",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-02-2-at-8.9s.png",
+          "time": 8.9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "-0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771804,
+          "contentHash": "95d4c65b61cb74a30471aa5f16a2365bf8a5dd8d3a0e3de2a7b01a092496b499",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-19",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-02-3-at-9s.png",
+          "time": 9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut s2 -> s3"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771808,
+          "contentHash": "0a1a99df1541515052d7bf3474847abf283f11572e9069f29486b26b12fd7462",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-20",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-02-4-at-9.1s.png",
+          "time": 9.1,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771813,
+          "contentHash": "f16b4edb929e2e0423d77611366fc6d89ac0f413ce7d1e27f43df193ddce0de1",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-21",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-02-5-at-9.2s.png",
+          "time": 9.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771818,
+          "contentHash": "f668c319fecfe41498b8f3b9be5b4a8ceddcc2ddcddeab84b10c00cc39af42c8",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-22",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-03-1-at-14.8s.png",
+          "time": 14.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut -0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771824,
+          "contentHash": "df0ba368b5ed86567d3e1f281a9f77691bb901cf2840858a40a0ef93220297a0",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-23",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-03-2-at-14.9s.png",
+          "time": 14.9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "-0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771829,
+          "contentHash": "df0ba368b5ed86567d3e1f281a9f77691bb901cf2840858a40a0ef93220297a0",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-24",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-03-3-at-15s.png",
+          "time": 15,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut s3 -> s4"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771836,
+          "contentHash": "0a1a99df1541515052d7bf3474847abf283f11572e9069f29486b26b12fd7462",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-25",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-03-4-at-15.1s.png",
+          "time": 15.1,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771842,
+          "contentHash": "d09bc3d350b6c7516f90c9af8239b1fae942234f85d902a094683798b18076b2",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-26",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-03-5-at-15.2s.png",
+          "time": 15.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771847,
+          "contentHash": "310a173dfafb21104c50a27fe5bf3e435139abdd5242678f3cd84fdd2f5c4a48",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-27",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-04-1-at-20.8s.png",
+          "time": 20.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut -0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771854,
+          "contentHash": "eb7ef11ae8662fdb6f42ff5ad9ba531d018e1d85e39806fa9c54d7df850d912a",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-28",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-04-2-at-20.9s.png",
+          "time": 20.9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "-0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771860,
+          "contentHash": "eb7ef11ae8662fdb6f42ff5ad9ba531d018e1d85e39806fa9c54d7df850d912a",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-29",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-04-3-at-21s.png",
+          "time": 21,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut s4 -> s5"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771866,
+          "contentHash": "0a1a99df1541515052d7bf3474847abf283f11572e9069f29486b26b12fd7462",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-30",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-04-4-at-21.1s.png",
+          "time": 21.1,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771873,
+          "contentHash": "95e1fc4ac4c50ce25f4b0fde15837dc995f33dadc689a7aaffdbbf7b80e8b229",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-31",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-04-5-at-21.2s.png",
+          "time": 21.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771880,
+          "contentHash": "07b6560c176dff3fd92331ebd0a13d37a364622bb85f08413367a8a31937fdc0",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-32",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-05-1-at-25.8s.png",
+          "time": 25.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut -0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771887,
+          "contentHash": "0b48ba1ab65794e02b829312eea181af12cf722f1fe986f96ec839ba0ce1ac3e",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-33",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-05-2-at-25.9s.png",
+          "time": 25.9,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "-0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771896,
+          "contentHash": "0b48ba1ab65794e02b829312eea181af12cf722f1fe986f96ec839ba0ce1ac3e",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-34",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-05-3-at-26s.png",
+          "time": 26,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "cut s5 -> s6"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771904,
+          "contentHash": "0a1a99df1541515052d7bf3474847abf283f11572e9069f29486b26b12fd7462",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-35",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-05-4-at-26.1s.png",
+          "time": 26.1,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.1"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771912,
+          "contentHash": "b9d85417a3c67ae14e45d95417894301b5d8cc2cbec635b9bcb9ce8bf85843ee",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "1542b5e0-5553-4aa6-864d-4d19727510cb-36",
+          "image": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\.hyperframes\\artifacts\\snapshots\\03688318-d7de-4af2-897e-e35577c466ef\\seam-05-5-at-26.2s.png",
+          "time": 26.2,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "review": {
+              "role": "seam",
+              "label": "+0.2"
+            },
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796193771920,
+          "contentHash": "f415e14adc0854a233f07734c7194d51aadd7f1a842bbbac081201a702b46ae5",
+          "revision": "5ba71568-2ef9-4d17-acd4-8c1a69561511",
+          "inputFingerprint": "9f64adc7da28e9c47a1e2c155b3f2f47b81b8068da0f93eba3e52284c6422563",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "2a731412-d674-405c-bd06-6e4578ae0d3d",
+      "completedAt": 1796193868405,
+      "output": "C:\\Users\\shoun\\OneDrive\\Desktop\\2026 projects\\touchline-xi\\video-promo\\film\\touchline-xi-final.mp4",
+      "status": "completed",
+      "revision": "5767bda2-4791-4ebe-98de-f675761a22d7"
+    },
+    "retainedRevisions": [
+      "5767bda2-4791-4ebe-98de-f675761a22d7",
+      "5ba71568-2ef9-4d17-acd4-8c1a69561511"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

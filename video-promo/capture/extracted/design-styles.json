@@ -1,0 +1,349 @@
+{
+  "typography": [
+    {
+      "role": "display",
+      "fontFamily": "Barlow Condensed",
+      "fontSize": "72px",
+      "fontWeight": "500",
+      "lineHeight": "74.88px",
+      "letterSpacing": "-2.52px",
+      "color": "#F4F2EC",
+      "sampleText": "Real Madrid CF vs Manchester City"
+    },
+    {
+      "role": "heading",
+      "fontFamily": "Barlow Condensed",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "lineHeight": "16.8px",
+      "letterSpacing": "-0.32px",
+      "color": "#F4F2EC",
+      "sampleText": "Real Madrid CF"
+    },
+    {
+      "role": "body",
+      "fontFamily": "Inter",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "#F4F2EC",
+      "sampleText": "Real Madrid CF 0, Manchester City 0. Minute 0. Real Madrid C"
+    },
+    {
+      "role": "heading-2",
+      "fontFamily": "Barlow Condensed",
+      "fontSize": "15px",
+      "fontWeight": "500",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "#F4F2EC",
+      "sampleText": "Match visualiser"
+    },
+    {
+      "role": "body-small",
+      "fontFamily": "Inter",
+      "fontSize": "13.3333px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "#A9ACB5",
+      "sampleText": "Choose a touchline instruction"
+    },
+    {
+      "role": "link",
+      "fontFamily": "Inter",
+      "fontSize": "12px",
+      "fontWeight": "400",
+      "lineHeight": "normal",
+      "letterSpacing": "normal",
+      "color": "#F4F2EC",
+      "sampleText": "TXITOUCHLINE / XI"
+    },
+    {
+      "role": "label",
+      "fontFamily": "Inter",
+      "fontSize": "10px",
+      "fontWeight": "800",
+      "lineHeight": "normal",
+      "letterSpacing": "1.4px",
+      "color": "#717682",
+      "sampleText": ""
+    }
+  ],
+  "spacing": {
+    "observed": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18
+    ],
+    "baseUnit": 4
+  },
+  "radius": [
+    "4px",
+    "6px",
+    "8px",
+    "12px"
+  ],
+  "shadows": [
+    {
+      "value": "rgba(0, 0, 0, 0.2) 0px 1px 2px 0px",
+      "count": 2
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.4) 0px 2px 8px 0px",
+      "count": 1
+    },
+    {
+      "value": "rgba(212, 183, 123, 0.25) 0px 4px 14px 0px",
+      "count": 1
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.5) 0px 12px 32px 0px",
+      "count": 1
+    },
+    {
+      "value": "rgba(0, 0, 0, 0.4) 0px 1px 4px 0px",
+      "count": 1
+    }
+  ],
+  "buttons": [
+    {
+      "label": "Match Centre",
+      "background": "#20252D",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#D4B77B",
+      "padding": "0px 22px",
+      "borderRadius": "6px",
+      "border": "1px solid rgb(138, 109, 62)",
+      "boxShadow": "rgba(0, 0, 0, 0.4) 0px 2px 8px 0px",
+      "fontSize": "16px",
+      "fontWeight": "700",
+      "height": "46px"
+    },
+    {
+      "label": "▶ Play",
+      "background": "#20252D",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#F4F2EC",
+      "padding": "3px 7px",
+      "borderRadius": "5px",
+      "border": "1px solid rgb(52, 59, 69)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "700",
+      "height": "23px"
+    },
+    {
+      "label": "Guide",
+      "background": "#171B21",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#F4F2EC",
+      "padding": "6px 12px",
+      "borderRadius": "4px",
+      "border": "1px solid rgb(52, 59, 69)",
+      "boxShadow": "rgba(0, 0, 0, 0.2) 0px 1px 2px 0px",
+      "fontSize": "11px",
+      "fontWeight": "700",
+      "height": "32px"
+    },
+    {
+      "label": "Edit lineup",
+      "background": "#20252D",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#F4F2EC",
+      "padding": "0px 16px",
+      "borderRadius": "8px",
+      "border": "1px solid rgb(52, 59, 69)",
+      "boxShadow": "none",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "height": "44px"
+    },
+    {
+      "label": "Kick off",
+      "background": "transparent",
+      "backgroundImage": "linear-gradient(135deg, rgb(228, 202, 151) 0%, rgb(212, 183, 123) 60%, rgb(184, 150, 80) 100%)",
+      "backdropFilter": "",
+      "color": "#0E1014",
+      "padding": "0px 16px",
+      "borderRadius": "8px",
+      "border": "1px solid rgb(228, 202, 151)",
+      "boxShadow": "rgba(212, 183, 123, 0.25) 0px 4px 14px 0px",
+      "fontSize": "15px",
+      "fontWeight": "800",
+      "height": "44px"
+    },
+    {
+      "label": "Defensive",
+      "background": "#171B21",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#A9ACB5",
+      "padding": "4px 2px",
+      "borderRadius": "4px",
+      "border": "1px solid rgb(98, 109, 123)",
+      "boxShadow": "none",
+      "fontSize": "8px",
+      "fontWeight": "400",
+      "height": "21px"
+    }
+  ],
+  "cards": [
+    {
+      "label": "card",
+      "background": "#171B21",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#F4F2EC",
+      "padding": "0px",
+      "borderRadius": "0px 0px 12px 12px",
+      "border": "",
+      "boxShadow": "rgba(0, 0, 0, 0.5) 0px 12px 32px 0px",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "1104.8px"
+    },
+    {
+      "label": "card",
+      "background": "#171B21",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#F4F2EC",
+      "padding": "12px 14px",
+      "borderRadius": "6px",
+      "border": "1px solid rgb(52, 59, 69)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "86px"
+    },
+    {
+      "label": "card",
+      "background": "#171B21",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#F4F2EC",
+      "padding": "0px",
+      "borderRadius": "12px",
+      "border": "1px solid rgb(52, 59, 69)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "510.5px"
+    },
+    {
+      "label": "card",
+      "background": "#20252D",
+      "backgroundImage": "",
+      "backdropFilter": "",
+      "color": "#F4F2EC",
+      "padding": "16px 20px",
+      "borderRadius": "8px",
+      "border": "1px solid rgba(212, 183, 123, 0.1)",
+      "boxShadow": "none",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "height": "112px"
+    }
+  ],
+  "nav": {
+    "label": "navigation",
+    "background": "transparent",
+    "backgroundImage": "",
+    "backdropFilter": "",
+    "color": "#F4F2EC",
+    "padding": "18px 0px 0px",
+    "borderRadius": "0px",
+    "border": "",
+    "boxShadow": "none",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "height": "127px"
+  },
+  "chips": [
+    {
+      "label": "LIVE STATS",
+      "background": "transparent",
+      "color": "#A9ACB5",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(169, 172, 181)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "500",
+      "height": "15px"
+    },
+    {
+      "label": "THE GAFFER'S MATCHDAY BR",
+      "background": "#D4B77B",
+      "color": "#E4CA97",
+      "padding": "4px 10px",
+      "borderRadius": "20px",
+      "border": "1px solid rgb(212, 183, 123)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "800",
+      "height": "30px"
+    },
+    {
+      "label": "INTERACTIVE ONBOARDING",
+      "background": "transparent",
+      "color": "#D4B77B",
+      "padding": "0px",
+      "borderRadius": "0px",
+      "border": "0px none rgb(212, 183, 123)",
+      "boxShadow": "none",
+      "fontSize": "10px",
+      "fontWeight": "850",
+      "height": "14px"
+    },
+    {
+      "label": "Match Centre",
+      "background": "#171B21",
+      "color": "#CAC8C1",
+      "padding": "5px 12px",
+      "borderRadius": "4px",
+      "border": "1px solid rgb(37, 43, 53)",
+      "boxShadow": "none",
+      "fontSize": "11px",
+      "fontWeight": "650",
+      "height": "27px"
+    }
+  ],
+  "statCells": [
+    {
+      "background": "transparent",
+      "borderRadius": "0px",
+      "border": "0px none rgb(244, 242, 236)",
+      "boxShadow": "none",
+      "numberFontSize": "72px",
+      "numberFontWeight": "800",
+      "numberColor": "#F4F2EC"
+    }
+  ],
+  "tabs": [],
+  "backgrounds": [
+    {
+      "value": "radial-gradient(circle at 50% 150%, rgb(32, 37, 45) 0px, rgb(23, 27, 33) 60%)",
+      "area": 257664
+    }
+  ],
+  "glass": []
+}

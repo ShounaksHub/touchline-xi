@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face{font-family:TXI;src:url('assets/fonts/barlow-condensed-800.woff2') format('woff2');font-weight:800;font-display:block}
+    @font-face{font-family:TXI-Inter;src:url('assets/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+    #root{position:absolute;inset:0;overflow:hidden;background:#0E1014;color:#F4F2EC;font-family:TXI-Inter,Arial,sans-serif}
+    .heading{position:absolute;left:88px;top:60px;margin:0;font:800 88px/.9 TXI,'Arial Narrow',sans-serif;letter-spacing:-.025em}
+    .heading em{color:#D4B77B;font-style:normal}
+    .micro{position:absolute;left:94px;top:169px;color:#A9ACB5;font:700 17px TXI-Inter,Arial,sans-serif;letter-spacing:.16em}
+    .command-word{position:absolute;top:246px;color:#F4F2EC;font:800 42px/.95 TXI,'Arial Narrow',sans-serif;letter-spacing:.015em;opacity:0}
+    #word-press{left:148px}#word-park{left:690px}#word-box{left:1230px}
+    .commands-window{position:absolute;left:0;top:408px;width:1920px;height:590px;overflow:hidden}
+    .commands-capture{position:absolute;left:135px;top:-375px;width:1650px;height:928px;object-fit:cover;display:block;border:1px solid rgba(212,183,123,.45);border-radius:8px}
+    .focus{position:absolute;top:438px;width:222px;height:52px;border:3px solid #D4B77B;border-radius:7px;box-shadow:0 0 20px rgba(212,183,123,.3);opacity:0}
+    #focus-press{left:390px}#focus-park{left:618px}#focus-box{left:1068px}
+    .bottom-rule{position:absolute;left:88px;right:88px;bottom:64px;height:2px;background:rgba(212,183,123,.45);transform:scaleX(0);transform-origin:left center}
+  </style>
+  <div id="root" data-composition-id="commands" data-width="1920" data-height="1080">
+    <h2 id="commands-title" class="heading">ISSUE THE <em>SHOUT.</em></h2>
+    <span id="commands-micro" class="micro">LIVE TOUCHLINE INSTRUCTIONS</span>
+    <span id="word-press" class="command-word">HIGH PRESS</span>
+    <span id="word-park" class="command-word">PARK THE BUS</span>
+    <span id="word-box" class="command-word">WORK INTO BOX</span>
+    <div id="commands-window" class="commands-window"><img id="commands-capture" class="commands-capture" src="assets/two-user-pitch.png" alt="Actual touchline shout controls from the Touchline XI match screen"></div>
+    <div id="focus-press" class="focus" aria-hidden="true"></div><div id="focus-park" class="focus" aria-hidden="true"></div><div id="focus-box" class="focus" aria-hidden="true"></div>
+    <div id="commands-rule" class="bottom-rule"></div>
+  </div>
+  <script>
+    window.__timelines=window.__timelines||{};
+    const tl=gsap.timeline({paused:true});
+    tl.fromTo('#commands-title',{opacity:0,x:-52},{opacity:1,x:0,duration:.32,ease:'power4.out'},.06);
+    tl.fromTo('#commands-micro',{opacity:0},{opacity:1,duration:.25,ease:'none'},.24);
+    tl.fromTo('#commands-window',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:.5,ease:'power3.out'},.35);
+    tl.fromTo('#word-press',{opacity:0,y:18},{opacity:1,y:0,duration:.24,ease:'power3.out'},.52);
+    tl.fromTo('#focus-press',{opacity:0,scale:.96},{opacity:.95,scale:1,duration:.22,ease:'power2.out'},.55);
+    tl.to('#focus-press',{opacity:.38,duration:.18,ease:'none'},1.42);
+    tl.fromTo('#word-park',{opacity:0,y:18},{opacity:1,y:0,duration:.24,ease:'power3.out'},1.15);
+    tl.fromTo('#focus-park',{opacity:0,scale:.96},{opacity:.95,scale:1,duration:.22,ease:'power2.out'},1.18);
+    tl.to('#focus-park',{opacity:.38,duration:.18,ease:'none'},2.24);
+    tl.fromTo('#word-box',{opacity:0,y:18},{opacity:1,y:0,duration:.24,ease:'power3.out'},2.0);
+    tl.fromTo('#focus-box',{opacity:0,scale:.96},{opacity:.95,scale:1,duration:.22,ease:'power2.out'},2.03);
+    tl.fromTo('#commands-rule',{scaleX:0},{scaleX:1,duration:.55,ease:'power2.out'},3.15);
+    const audio=window.__TXI_AUDIO?.frames||[];
+    for(let t=.35;t<4.55;t+=.4){const f=audio[Math.min(audio.length-1,Math.round((12.27+t)*30))];const bass=Math.max(0,Math.min(1,((f?.bands?.[0]||0)+(f?.bands?.[1]||0))*.5));tl.to('#commands-rule',{opacity:.62+bass*.18,duration:.4,ease:'none'},t);}
+    window.__timelines.commands=tl;
+  </script>
+</template>

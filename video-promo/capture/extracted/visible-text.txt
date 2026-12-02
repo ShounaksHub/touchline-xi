@@ -1,0 +1,1287 @@
+[span] TOUCHLINE
+[button] Match Centre
+[button] Squad Lab
+[button] Tournament
+[button] Dream Team
+[button] Scouting
+[button] 1v1 & Team Duel
+[button] Challenges
+[button] Replay Vault
+[button] ▶ Play
+[option] John Newman — Love Me Again
+[option] Haaland Song
+[option] Dreamers
+[option] Dai Dai 2026
+[option] La La La 2014
+[option] Wavin’ Flag
+[option] Oh Kevin De Bruyne
+[option] One Kiss
+[option] The Cup of Life
+[option] Waka Waka
+[button] Guide
+[button] SFX:
+[span] OFF
+[h1] Real Madrid CF vs Manchester City
+[button] Edit lineup
+[button] Kick off
+[button] ↗ New fixture
+[span] EXHIBITION / RMA VS MCI
+[span] PRE-MATCH
+[span] MADRID, SPAIN
+[strong] Real Madrid CF
+[span] HOME
+[span] FIRST HALF
+[span] MANCHESTER, ENGLAND
+[strong] Manchester City
+[span] AWAY
+[text] MANCHESTER
+[text] CITY
+[span] 90 MINUTE SIMULATION
+[span] READY FOR KICK-OFF
+[span] READY
+[span] 01.1
+[h2] Match visualiser
+[div] TOP-DOWN RADAR
+[span] RMA vs MCI
+[div] USER 1 XI
+[h3] Real Madrid CF
+[span] 4-3-3
+[label] Press
+[label] Tempo
+[label] Width
+[button] Defensive
+[button] Balanced
+[button] Attacking
+[span] Iker Casillas
+[span] GK · 100%
+[span] Roberto Carlos
+[span] LB · 100%
+[span] Sergio Ramos
+[span] CB · 100%
+[span] Fernando Hierro
+[span] CB · 100%
+[span] Dani Carvajal
+[span] RB · 100%
+[span] Fernando Redondo
+[span] CDM · 100%
+[span] Zinedine Zidane
+[span] CAM · 100%
+[span] Luka Modrić
+[span] CM · 100%
+[span] Cristiano Ronaldo
+[span] LW · 100%
+[span] Alfredo Di Stéfano
+[span] CF · 100%
+[span] Gareth Bale
+[span] RW · 100%
+[div] SUBSTITUTES · 5 CHANGES LEFT
+[span] Thibaut Courtois
+[span] Ferenc Puskás
+[span] Ronaldo Nazário
+[span] Karim Benzema
+[span] Paco Gento
+[p] Real Madrid CF 0, Manchester City 0. Minute 0. Real Madrid CF in possession. The teams are ready. Awaiting kick-off.
+[span] TXI
+[span] LIVE
+[span] RMA IN POSSESSION
+[span] 105 × 68 M
+[b] GOAL!
+[span] REAL MADRID
+[strong] Match Paused
+[span] Tactical interval. Review positions and shouts.
+[button] Resume Match ␣
+[strong] QUICK SUB RECOMMENDED
+[span] A tired player is losing energy.
+[button] Choose substitute
+[div] USER 2 XI
+[h3] Manchester City
+[span] 4-3-3
+[label] Press
+[label] Tempo
+[label] Width
+[button] Defensive
+[button] Balanced
+[button] Attacking
+[span] Ederson
+[span] GK · 100%
+[span] Oliver Davies
+[span] LB · 100%
+[span] Rúben Dias
+[span] CB · 100%
+[span] Manuel Akanji
+[span] CB · 100%
+[span] Connor White
+[span] RB · 100%
+[span] Rodri
+[span] CDM · 100%
+[span] Kevin De Bruyne
+[span] CM · 100%
+[span] Bernardo Silva
+[span] CM · 100%
+[span] Archie Wright
+[span] LW · 100%
+[span] Erling Haaland
+[span] ST · 100%
+[span] Phil Foden
+[span] RW · 100%
+[div] SUBSTITUTES · 5 CHANGES LEFT
+[span] William White
+[span] Lewis Evans
+[span] Mason White
+[span] CAM
+[span] James Green
+[span] CDM
+[span] Charlie Robinson
+[span] CDM
+[span] Kick off
+[span] 00:00
+[span] 90:00
+[span] PACE
+[span] Broadcast
+[button] Sim to FT
+[span] TOUCHLINE SHOUTS (LIVE TACTICAL COMMANDS)
+[small] Choose a touchline instruction
+[button] High Press
+[button] Park The Bus
+[button] Shoot On Sight
+[button] Work Into Box
+[button] Demand More
+[span] USER 2 TOUCHLINE SHOUTS
+[small] Control the away team
+[button] ⚡ High Press
+[button] ◈ Park The Bus
+[button] ◎ Shoot On Sight
+[button] ↻ Work Into Box
+[button] ♨ Demand More
+[h4] HALF-TIME MANAGER TEAM TALK
+[p] Address your players in the dressing room. Your words directly impact second-half stamina and mentality.
+[button] Fire Up Squad! (Attack & Pace Boost)
+[button] Demand More! (+Stamina & High Press)
+[button] Praise Performance (Pass Accuracy & Confidence)
+[button] Stay Disciplined (Defensive Resilience)
+[span] 01.2
+[h2] Match numbers
+[span] LIVE STATS
+[span] RMA
+[span] HEAD TO HEAD
+[span] MCI
+[b] 50%
+[span] Possession
+[b] 50%
+[b] 0.00
+[span] Expected goals (xG)
+[b] 0.00
+[span] Total shots
+[span] Shots on target
+[span] Goalkeeper saves
+[span] Corner kicks
+[span] Total passes
+[span] Fouls conceded
+[span] Yellow cards
+[span] Red cards
+[div] Deterministic simulation calibrated to real-world international distributions.
+[span] 01.3
+[h2] Match timeline
+[button] All
+[button] Key
+[div] 1 event · 0′
+[div] 00′
+[b] Kick-off
+[span] The teams are ready. Awaiting kick-off.
+[span] 01.4
+[h2] Player ratings
+[span] LIVE PERFORMANCE
+[p] Every player’s match contribution, from goals and assists to defensive work and energy.
+[strong] Real Madrid CF
+[span] 5.9 average
+[span] 6.0
+[strong] Roberto Carlos
+[span] LB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Sergio Ramos
+[span] CB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Fernando Hierro
+[span] CB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Dani Carvajal
+[span] RB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Fernando Redondo
+[span] CDM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Zinedine Zidane
+[span] CAM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Luka Modrić
+[span] CM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Cristiano Ronaldo
+[span] LW · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Alfredo Di Stéfano
+[span] CF · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Gareth Bale
+[span] RW · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Ferenc Puskás
+[span] ST · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Ronaldo Nazário
+[span] ST · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Karim Benzema
+[span] ST · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Paco Gento
+[span] LW · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Toni Kroos
+[span] CM · 0′ · 100% energy
+[span] Unused substitute
+[span] 5.4
+[strong] Iker Casillas
+[span] GK · 0′ · 100% energy
+[span] Unused substitute
+[span] 5.4
+[strong] Thibaut Courtois
+[span] GK · 0′ · 100% energy
+[span] Unused substitute
+[strong] Manchester City
+[span] 5.9 average
+[span] 6.0
+[strong] Oliver Davies
+[span] LB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Rúben Dias
+[span] CB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Manuel Akanji
+[span] CB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Connor White
+[span] RB · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Rodri
+[span] CDM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Kevin De Bruyne
+[span] CM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Bernardo Silva
+[span] CM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Archie Wright
+[span] LW · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Erling Haaland
+[span] ST · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Phil Foden
+[span] RW · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Lewis Evans
+[span] LW · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Mason White
+[span] CAM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] James Green
+[span] CDM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Charlie Robinson
+[span] CDM · 0′ · 100% energy
+[span] Unused substitute
+[span] 6.0
+[strong] Joe Walker
+[span] CM · 0′ · 100% energy
+[span] Unused substitute
+[span] 5.4
+[strong] Ederson
+[span] GK · 0′ · 100% energy
+[span] Unused substitute
+[span] 5.4
+[strong] William White
+[span] GK · 0′ · 100% energy
+[span] Unused substitute
+[span] 01.4
+[h2] Chance creation
+[span] CUMULATIVE xG / 90 MIN
+[b] REAL MADRID CF
+[b] MANCHESTER CITY
+[text] 0.0
+[text] 0.3
+[text] 0.5
+[text] 0.8
+[text] 1.0
+[text] 15′
+[text] 30′
+[text] 45′
+[text] 60′
+[text] 75′
+[text] 90′
+[span] BIGGEST MOMENT
+[b] Kick-off awaits
+[small] The first chance is still to come.
+[span] POSSESSION EDGE
+[b] Evenly matched
+[small] Nothing between the sides yet.
+[h1] Squad Lab
+[p] Pick your starting XI, set your tactics, and manage substitutions.
+[button] Go to Match Centre
+[span] THE TACTICAL BLUEPRINT
+[span] 01 /
+[h2] System & Strategy
+[p] Shape, philosophy, and pressing instructions.
+[h3] Match setup
+[label] QUICK SEARCH (350+ TEAMS)
+[label] YOUR CLUB / NATION
+[option] Real Madrid CF
+[option] Manchester City
+[option] FC Barcelona
+[option] Liverpool FC
+[option] Arsenal FC
+[option] FC Bayern München
+[option] Paris Saint-Germain
+[option] Inter Milan
+[option] Bayer Leverkusen
+[option] Atlético de Madrid
+[option] AC Milan
+[option] Juventus
+[option] Chelsea FC
+[option] Manchester United
+[option] Borussia Dortmund
+[option] Tottenham Hotspur
+[option] Aston Villa FC
+[option] Newcastle United
+[option] Brighton & Hove Albion
+[option] West Ham United
+[option] Wolverhampton Wanderers
+[option] Everton FC
+[option] Crystal Palace
+[option] Brentford FC
+[option] Fulham FC
+[option] Leicester City
+[option] Nottingham Forest
+[option] AFC Bournemouth
+[option] Southampton FC
+[option] Leeds United
+[option] Real Sociedad
+[option] Athletic Club Bilbao
+[option] Villarreal CF
+[option] Sevilla FC
+[option] Real Betis Balompié
+[option] Girona FC
+[option] Valencia CF
+[option] RC Celta de Vigo
+[option] RCD Mallorca
+[option] CA Osasuna
+[option] SSC Napoli
+[option] AS Roma
+[option] Atalanta BC
+[option] SS Lazio
+[option] ACF Fiorentina
+[option] Bologna FC 1909
+[option] Torino FC
+[option] Genoa CFC
+[option] Parma Calcio 1913
+[option] Como 1907
+[option] RB Leipzig
+[option] Eintracht Frankfurt
+[option] VfB Stuttgart
+[option] VfL Wolfsburg
+[option] Borussia Mönchengladbach
+[option] SC Freiburg
+[option] SV Werder Bremen
+[option] 1. FC Union Berlin
+[option] TSG 1899 Hoffenheim
+[option] AS Monaco
+[option] Olympique de Marseille
+[option] Olympique Lyonnais
+[option] Lille OSC
+[option] Stade Rennais FC
+[option] RC Lens
+[option] OGC Nice
+[option] Stade Brestois 29
+[option] SL Benfica
+[option] Sporting CP
+[option] FC Porto
+[option] SC Braga
+[option] AFC Ajax
+[option] PSV Eindhoven
+[option] Feyenoord
+[option] AZ Alkmaar
+[option] Galatasaray SK
+[option] Fenerbahçe SK
+[option] Beşiktaş JK
+[option] Trabzonspor
+[option] Celtic FC
+[option] Rangers FC
+[option] FC Red Bull Salzburg
+[option] Shakhtar Donetsk
+[option] Dynamo Kyiv
+[option] Olympiacos FC
+[option] SK Slavia Prague
+[option] AC Sparta Prague
+[option] Red Star Belgrade
+[option] GNK Dinamo Zagreb
+[option] BSC Young Boys
+[option] FC Copenhagen
+[option] FK Bodø/Glimt
+[option] Club Brugge KV
+[option] RSC Anderlecht
+[option] Royale Union SG
+[option] FC Basel
+[option] Malmö FF
+[option] PAOK FC
+[option] Panathinaikos FC
+[option] Ferencváros TC
+[option] CR Flamengo
+[option] SE Palmeiras
+[option] Fluminense FC
+[option] São Paulo FC
+[option] SC Corinthians
+[option] Botafogo FR
+[option] Atlético Mineiro
+[option] Grêmio FBPA
+[option] SC Internacional
+[option] Santos FC
+[option] Cruzeiro EC
+[option] CR Vasco da Gama
+[option] EC Bahia
+[option] Club Athletico Paranaense
+[option] Fortaleza EC
+[option] Red Bull Bragantino
+[option] CA River Plate
+[option] CA Boca Juniors
+[option] Racing Club
+[option] CA Independiente
+[option] CA San Lorenzo
+[option] CA Vélez Sarsfield
+[option] Estudiantes de La Plata
+[option] CA Talleres
+[option] CA Peñarol
+[option] Club Nacional de Football
+[option] Atlético Nacional
+[option] Millonarios FC
+[option] CSD Colo-Colo
+[option] LDU Quito
+[option] Independiente del Valle
+[option] Club Universitario
+[option] Club Alianza Lima
+[option] Argentinos Juniors
+[option] Club Atlético Lanús
+[option] Newell's Old Boys
+[option] Rosario Central
+[option] América de Cali
+[option] Junior FC
+[option] Inter Miami CF
+[option] LA Galaxy
+[option] Los Angeles FC
+[option] New York City FC
+[option] New York Red Bulls
+[option] Seattle Sounders FC
+[option] Columbus Crew
+[option] Atlanta United FC
+[option] FC Cincinnati
+[option] Club América
+[option] CD Guadalajara (Chivas)
+[option] Cruz Azul
+[option] CF Monterrey
+[option] Tigres UANL
+[option] CF Pachuca
+[option] Deportivo Toluca FC
+[option] Pumas UNAM
+[option] Deportivo Saprissa
+[option] LD Alajuelense
+[option] CD Olimpia
+[option] Al-Hilal SFC
+[option] Al-Nassr FC
+[option] Al-Ittihad Club
+[option] Al-Ahli Saudi FC
+[option] Al-Shabab FC
+[option] Al-Ettifaq FC
+[option] Vissel Kobe
+[option] Yokohama F. Marinos
+[option] Kawasaki Frontale
+[option] Urawa Red Diamonds
+[option] Ulsan HD FC
+[option] Jeonbuk Hyundai Motors
+[option] FC Seoul
+[option] Pohang Steelers
+[option] Mohun Bagan SG
+[option] Mumbai City FC
+[option] Kerala Blasters FC
+[option] Bengaluru FC
+[option] East Bengal FC
+[option] FC Goa
+[option] Sydney FC
+[option] Melbourne City FC
+[option] Al Ain FC
+[option] Al Sadd SC
+[option] Melbourne Victory
+[option] Western Sydney Wanderers
+[option] Al Duhail SC
+[option] Al Wasl FC
+[option] Al Ahly SC
+[option] Zamalek SC
+[option] Pyramids FC
+[option] Wydad AC
+[option] Raja CA Casablanca
+[option] AS FAR Rabat
+[option] Mamelodi Sundowns
+[option] Orlando Pirates FC
+[option] Kaizer Chiefs FC
+[option] Espérance de Tunis
+[option] MC Alger
+[option] CR Belouizdad
+[option] TP Mazembe
+[option] Simba SC
+[option] Asante Kotoko SC
+[option] SuperSport United
+[option] Étoile Sportive du Sahel
+[option] Club Africain
+[option] USM Alger
+[option] JS Kabylie
+[option] #1 Spain
+[option] #2 Argentina
+[option] #3 France
+[option] #4 England
+[option] #5 Portugal
+[option] #6 Brazil
+[option] #7 Morocco
+[option] #8 Belgium
+[option] #9 Netherlands
+[option] #10 Mexico
+[option] #11 Colombia
+[option] #12 Switzerland
+[option] #13 Germany
+[option] #14 Croatia
+[option] #15 Italy
+[option] #16 United States
+[option] #17 Japan
+[option] #18 Senegal
+[option] #19 Norway
+[option] #20 Uruguay
+[option] #21 Denmark
+[option] #22 Austria
+[option] #23 IR Iran
+[option] #24 Ecuador
+[option] #25 Egypt
+[option] #26 Australia
+[option] #27 Canada
+[option] #28 Algeria
+[option] #29 Ivory Coast
+[option] #30 Nigeria
+[option] #31 Türkiye
+[option] #32 Korea Republic
+[option] #33 Paraguay
+[option] #34 Sweden
+[option] #35 Russia
+[option] #36 Ukraine
+[option] #37 Poland
+[option] #38 Hungary
+[option] #39 Wales
+[option] #40 Congo DR
+[option] #41 Greece
+[option] #42 Cameroon
+[option] #43 Scotland
+[option] #44 Serbia
+[option] #45 Slovakia
+[option] #46 Panama
+[option] #47 Mali
+[option] #48 South Africa
+[option] #49 Venezuela
+[option] #50 Chile
+[option] #51 Czechia
+[option] #52 Slovenia
+[option] #53 Peru
+[option] #54 Costa Rica
+[option] #55 Saudi Arabia
+[option] #56 Republic of Ireland
+[option] #57 Bosnia and Herzegovina
+[option] #58 Romania
+[option] #59 Uzbekistan
+[option] #60 Qatar
+[option] #61 Tunisia
+[option] #62 Burkina Faso
+[option] #63 Iraq
+[option] #64 Northern Ireland
+[option] #65 United Arab Emirates
+[option] #66 Albania
+[option] #67 Honduras
+[option] #68 Cape Verde
+[option] #69 Jamaica
+[option] #70 Ghana
+[option] #71 North Macedonia
+[option] #72 Jordan
+[option] #73 Iceland
+[option] #74 Georgia
+[option] #75 Finland
+[option] #76 Kosovo
+[option] #77 Israel
+[option] #78 Bolivia
+[option] #79 Montenegro
+[option] #80 Curaçao
+[option] #81 Oman
+[option] #82 Guinea
+[option] #83 Angola
+[option] #84 Haiti
+[option] #85 Gabon
+[option] #86 Syria
+[option] #87 Uganda
+[option] #88 New Zealand
+[option] #89 Benin
+[option] #90 Bulgaria
+[option] #91 Zambia
+[option] #92 Palestine
+[option] #93 Thailand
+[option] #94 Belarus
+[option] #95 Guatemala
+[option] #96 China PR
+[option] #97 Bahrain
+[option] #98 Mozambique
+[option] #99 Vietnam
+[option] #100 Tajikistan
+[option] #101 Luxembourg
+[option] #102 El Salvador
+[option] #103 Equatorial Guinea
+[option] #104 Kyrgyz Republic
+[option] #105 Trinidad and Tobago
+[option] #106 Madagascar
+[option] #107 Comoros
+[option] #108 Armenia
+[option] #109 The Gambia
+[option] #110 Mauritania
+[option] #111 Niger
+[option] #112 Lebanon
+[option] #113 Libya
+[option] #114 Kenya
+[option] #115 Tanzania
+[option] #116 Indonesia
+[option] #117 Kazakhstan
+[option] #118 Sudan
+[option] #119 Rwanda
+[option] #120 Togo
+[option] #121 Korea DPR
+[option] #122 Estonia
+[option] #123 Namibia
+[option] #124 Guinea-Bissau
+[option] #125 Cyprus
+[option] #126 Faroe Islands
+[option] #127 Azerbaijan
+[option] #128 Suriname
+[option] #129 Zimbabwe
+[option] #130 Sierra Leone
+[option] #131 Malawi
+[option] #132 Congo
+[option] #133 Malaysia
+[option] #134 Kuwait
+[option] #135 Dominican Republic
+[option] #136 Philippines
+[option] #137 Nicaragua
+[option] #138 India
+[option] #139 Turkmenistan
+[option] #140 Burundi
+[option] #141 Botswana
+[option] #142 Guyana
+[option] #143 Latvia
+[option] #144 Yemen
+[option] #145 Central African Republic
+[option] #146 Liberia
+[option] #147 Ethiopia
+[option] #148 Lithuania
+[option] #149 Singapore
+[option] #150 Lesotho
+[label] OPPOSITION
+[option] Real Madrid CF
+[option] Manchester City
+[option] FC Barcelona
+[option] Liverpool FC
+[option] Arsenal FC
+[option] FC Bayern München
+[option] Paris Saint-Germain
+[option] Inter Milan
+[option] Bayer Leverkusen
+[option] Atlético de Madrid
+[option] AC Milan
+[option] Juventus
+[option] Chelsea FC
+[option] Manchester United
+[option] Borussia Dortmund
+[option] Tottenham Hotspur
+[option] Aston Villa FC
+[option] Newcastle United
+[option] Brighton & Hove Albion
+[option] West Ham United
+[option] Wolverhampton Wanderers
+[option] Everton FC
+[option] Crystal Palace
+[option] Brentford FC
+[option] Fulham FC
+[option] Leicester City
+[option] Nottingham Forest
+[option] AFC Bournemouth
+[option] Southampton FC
+[option] Leeds United
+[option] Real Sociedad
+[option] Athletic Club Bilbao
+[option] Villarreal CF
+[option] Sevilla FC
+[option] Real Betis Balompié
+[option] Girona FC
+[option] Valencia CF
+[option] RC Celta de Vigo
+[option] RCD Mallorca
+[option] CA Osasuna
+[option] SSC Napoli
+[option] AS Roma
+[option] Atalanta BC
+[option] SS Lazio
+[option] ACF Fiorentina
+[option] Bologna FC 1909
+[option] Torino FC
+[option] Genoa CFC
+[option] Parma Calcio 1913
+[option] Como 1907
+[option] RB Leipzig
+[option] Eintracht Frankfurt
+[option] VfB Stuttgart
+[option] VfL Wolfsburg
+[option] Borussia Mönchengladbach
+[option] SC Freiburg
+[option] SV Werder Bremen
+[option] 1. FC Union Berlin
+[option] TSG 1899 Hoffenheim
+[option] AS Monaco
+[option] Olympique de Marseille
+[option] Olympique Lyonnais
+[option] Lille OSC
+[option] Stade Rennais FC
+[option] RC Lens
+[option] OGC Nice
+[option] Stade Brestois 29
+[option] SL Benfica
+[option] Sporting CP
+[option] FC Porto
+[option] SC Braga
+[option] AFC Ajax
+[option] PSV Eindhoven
+[option] Feyenoord
+[option] AZ Alkmaar
+[option] Galatasaray SK
+[option] Fenerbahçe SK
+[option] Beşiktaş JK
+[option] Trabzonspor
+[option] Celtic FC
+[option] Rangers FC
+[option] FC Red Bull Salzburg
+[option] Shakhtar Donetsk
+[option] Dynamo Kyiv
+[option] Olympiacos FC
+[option] SK Slavia Prague
+[option] AC Sparta Prague
+[option] Red Star Belgrade
+[option] GNK Dinamo Zagreb
+[option] BSC Young Boys
+[option] FC Copenhagen
+[option] FK Bodø/Glimt
+[option] Club Brugge KV
+[option] RSC Anderlecht
+[option] Royale Union SG
+[option] FC Basel
+[option] Malmö FF
+[option] PAOK FC
+[option] Panathinaikos FC
+[option] Ferencváros TC
+[option] CR Flamengo
+[option] SE Palmeiras
+[option] Fluminense FC
+[option] São Paulo FC
+[option] SC Corinthians
+[option] Botafogo FR
+[option] Atlético Mineiro
+[option] Grêmio FBPA
+[option] SC Internacional
+[option] Santos FC
+[option] Cruzeiro EC
+[option] CR Vasco da Gama
+[option] EC Bahia
+[option] Club Athletico Paranaense
+[option] Fortaleza EC
+[option] Red Bull Bragantino
+[option] CA River Plate
+[option] CA Boca Juniors
+[option] Racing Club
+[option] CA Independiente
+[option] CA San Lorenzo
+[option] CA Vélez Sarsfield
+[option] Estudiantes de La Plata
+[option] CA Talleres
+[option] CA Peñarol
+[option] Club Nacional de Football
+[option] Atlético Nacional
+[option] Millonarios FC
+[option] CSD Colo-Colo
+[option] LDU Quito
+[option] Independiente del Valle
+[option] Club Universitario
+[option] Club Alianza Lima
+[option] Argentinos Juniors
+[option] Club Atlético Lanús
+[option] Newell's Old Boys
+[option] Rosario Central
+[option] América de Cali
+[option] Junior FC
+[option] Inter Miami CF
+[option] LA Galaxy
+[option] Los Angeles FC
+[option] New York City FC
+[option] New York Red Bulls
+[option] Seattle Sounders FC
+[option] Columbus Crew
+[option] Atlanta United FC
+[option] FC Cincinnati
+[option] Club América
+[option] CD Guadalajara (Chivas)
+[option] Cruz Azul
+[option] CF Monterrey
+[option] Tigres UANL
+[option] CF Pachuca
+[option] Deportivo Toluca FC
+[option] Pumas UNAM
+[option] Deportivo Saprissa
+[option] LD Alajuelense
+[option] CD Olimpia
+[option] Al-Hilal SFC
+[option] Al-Nassr FC
+[option] Al-Ittihad Club
+[option] Al-Ahli Saudi FC
+[option] Al-Shabab FC
+[option] Al-Ettifaq FC
+[option] Vissel Kobe
+[option] Yokohama F. Marinos
+[option] Kawasaki Frontale
+[option] Urawa Red Diamonds
+[option] Ulsan HD FC
+[option] Jeonbuk Hyundai Motors
+[option] FC Seoul
+[option] Pohang Steelers
+[option] Mohun Bagan SG
+[option] Mumbai City FC
+[option] Kerala Blasters FC
+[option] Bengaluru FC
+[option] East Bengal FC
+[option] FC Goa
+[option] Sydney FC
+[option] Melbourne City FC
+[option] Al Ain FC
+[option] Al Sadd SC
+[option] Melbourne Victory
+[option] Western Sydney Wanderers
+[option] Al Duhail SC
+[option] Al Wasl FC
+[option] Al Ahly SC
+[option] Zamalek SC
+[option] Pyramids FC
+[option] Wydad AC
+[option] Raja CA Casablanca
+[option] AS FAR Rabat
+[option] Mamelodi Sundowns
+[option] Orlando Pirates FC
+[option] Kaizer Chiefs FC
+[option] Espérance de Tunis
+[option] MC Alger
+[option] CR Belouizdad
+[option] TP Mazembe
+[option] Simba SC
+[option] Asante Kotoko SC
+[option] SuperSport United
+[option] Étoile Sportive du Sahel
+[option] Club Africain
+[option] USM Alger
+[option] JS Kabylie
+[option] #1 Spain
+[option] #2 Argentina
+[option] #3 France
+[option] #4 England
+[option] #5 Portugal
+[option] #6 Brazil
+[option] #7 Morocco
+[option] #8 Belgium
+[option] #9 Netherlands
+[option] #10 Mexico
+[option] #11 Colombia
+[option] #12 Switzerland
+[option] #13 Germany
+[option] #14 Croatia
+[option] #15 Italy
+[option] #16 United States
+[option] #17 Japan
+[option] #18 Senegal
+[option] #19 Norway
+[option] #20 Uruguay
+[option] #21 Denmark
+[option] #22 Austria
+[option] #23 IR Iran
+[option] #24 Ecuador
+[option] #25 Egypt
+[option] #26 Australia
+[option] #27 Canada
+[option] #28 Algeria
+[option] #29 Ivory Coast
+[option] #30 Nigeria
+[option] #31 Türkiye
+[option] #32 Korea Republic
+[option] #33 Paraguay
+[option] #34 Sweden
+[option] #35 Russia
+[option] #36 Ukraine
+[option] #37 Poland
+[option] #38 Hungary
+[option] #39 Wales
+[option] #40 Congo DR
+[option] #41 Greece
+[option] #42 Cameroon
+[option] #43 Scotland
+[option] #44 Serbia
+[option] #45 Slovakia
+[option] #46 Panama
+[option] #47 Mali
+[option] #48 South Africa
+[option] #49 Venezuela
+[option] #50 Chile
+[option] #51 Czechia
+[option] #52 Slovenia
+[option] #53 Peru
+[option] #54 Costa Rica
+[option] #55 Saudi Arabia
+[option] #56 Republic of Ireland
+[option] #57 Bosnia and Herzegovina
+[option] #58 Romania
+[option] #59 Uzbekistan
+[option] #60 Qatar
+[option] #61 Tunisia
+[option] #62 Burkina Faso
+[option] #63 Iraq
+[option] #64 Northern Ireland
+[option] #65 United Arab Emirates
+[option] #66 Albania
+[option] #67 Honduras
+[option] #68 Cape Verde
+[option] #69 Jamaica
+[option] #70 Ghana
+[option] #71 North Macedonia
+[option] #72 Jordan
+[option] #73 Iceland
+[option] #74 Georgia
+[option] #75 Finland
+[option] #76 Kosovo
+[option] #77 Israel
+[option] #78 Bolivia
+[option] #79 Montenegro
+[option] #80 Curaçao
+[option] #81 Oman
+[option] #82 Guinea
+[option] #83 Angola
+[option] #84 Haiti
+[option] #85 Gabon
+[option] #86 Syria
+[option] #87 Uganda
+[option] #88 New Zealand
+[option] #89 Benin
+[option] #90 Bulgaria
+[option] #91 Zambia
+[option] #92 Palestine
+[option] #93 Thailand
+[option] #94 Belarus
+[option] #95 Guatemala
+[option] #96 China PR
+[option] #97 Bahrain
+[option] #98 Mozambique
+[option] #99 Vietnam
+[option] #100 Tajikistan
+[option] #101 Luxembourg
+[option] #102 El Salvador
+[option] #103 Equatorial Guinea
+[option] #104 Kyrgyz Republic
+[option] #105 Trinidad and Tobago
+[option] #106 Madagascar
+[option] #107 Comoros
+[option] #108 Armenia
+[option] #109 The Gambia
+[option] #110 Mauritania
+[option] #111 Niger
+[option] #112 Lebanon
+[option] #113 Libya
+[option] #114 Kenya
+[option] #115 Tanzania
+[option] #116 Indonesia
+[option] #117 Kazakhstan
+[option] #118 Sudan
+[option] #119 Rwanda
+[option] #120 Togo
+[option] #121 Korea DPR
+[option] #122 Estonia
+[option] #123 Namibia
+[option] #124 Guinea-Bissau
+[option] #125 Cyprus
+[option] #126 Faroe Islands
+[option] #127 Azerbaijan
+[option] #128 Suriname
+[option] #129 Zimbabwe
+[option] #130 Sierra Leone
+[option] #131 Malawi
+[option] #132 Congo
+[option] #133 Malaysia
+[option] #134 Kuwait
+[option] #135 Dominican Republic
+[option] #136 Philippines
+[option] #137 Nicaragua
+[option] #138 India
+[option] #139 Turkmenistan
+[option] #140 Burundi
+[option] #141 Botswana
+[option] #142 Guyana
+[option] #143 Latvia
+[option] #144 Yemen
+[option] #145 Central African Republic
+[option] #146 Liberia
+[option] #147 Ethiopia
+[option] #148 Lithuania
+[option] #149 Singapore
+[option] #150 Lesotho
+[p] Switching clubs or opponents begins a fresh fixture.
+[h3] Formation & shape
+[span] STARTING SYSTEM
+[b] 4-3-3
+[button] 4-3-3
+[button] 4-2-3-1
+[button] 4-4-2
+[button] 3-5-2
+[button] 5-3-2
+[button] 3-4-3
+[button] 1-2-1
+[button] 2-1-1
+[button] 1-1-2
+[h3] Tactical instructions
+[label] Pressing intensity
+[span] LOW BLOCK
+[span] HIGH PRESS
+[label] Passing tempo
+[span] PATIENT
+[span] DIRECT
+[label] Attacking width
+[span] NARROW
+[span] WIDE
+[div] TEAM MENTALITY
+[button] Defensive
+[button] Balanced
+[button] Attacking
+[span] ROSTER MANAGEMENT
+[span] 02 /
+[h2] Starting XI & Substitutes
+[p] Tactical roster for Real Madrid CF · Inspect ratings, monitor stamina, and make substitutions.
+[span] STARTING XI
+[button] Reset XI ↺
+[strong] Iker Casillas
+[small] GK · GK
+[span] 94 Icon Moments
+[strong] Roberto Carlos
+[small] LB · LB
+[span] World Class Elite (93 OVR)
+[strong] Sergio Ramos
+[small] CB · CB
+[span] 98 TOTY Peak
+[strong] Fernando Hierro
+[small] CB · CB
+[span] World Class Elite (91 OVR)
+[strong] Dani Carvajal
+[small] RB · RB
+[span] Gold Rare (89 OVR)
+[strong] Fernando Redondo
+[small] CM · CDM
+[span] World Class Elite (91 OVR)
+[strong] Zinedine Zidane
+[small] CDM · CAM
+[span] 97 Icon Moments
+[strong] Luka Modrić
+[small] CM · CM
+[span] 99 Ballon d'Or / TOTY Peak
+[strong] Cristiano Ronaldo
+[small] LW · LW
+[span] Iconic Legend (98 OVR)
+[strong] Alfredo Di Stéfano
+[small] ST · CF
+[span] Iconic Legend (97 OVR)
+[strong] Gareth Bale
+[small] RW · RW
+[span] 98 End of Era / Futties
+[span] SUBSTITUTES
+[span] 39 AVAILABLE
+[strong] Thibaut Courtois
+[span] 96 TOTY Peak
+[strong] Ferenc Puskás
+[span] Iconic Legend (96 OVR)
+[strong] Ronaldo Nazário
+[span] Iconic Legend (97 OVR)
+[strong] Karim Benzema
+[span] 98 Ballon d'Or / TOTY
+[strong] Paco Gento
+[span] World Class Elite (93 OVR)
+[strong] Toni Kroos
+[span] 97 End of an Era / TOTS
+[strong] Raúl González
+[span] World Class Elite (92 OVR)
+[strong] Hugo Sánchez
+[span] 93 Icon Moments
+[strong] Luís Figo
+[span] World Class Elite (93 OVR)
+[strong] Kylian Mbappé
+[span] 99 TOTY / Futties Peak
+[strong] Vinícius Júnior
+[span] World Class Elite (91 OVR)
+[strong] Jude Bellingham
+[small] CAM
+[span] 97 TOTY Peak
+[strong] Ruud van Nistelrooy
+[span] World Class Elite (92 OVR)
+[strong] Clarence Seedorf
+[span] World Class Elite (91 OVR)
+[strong] Emilio Butragueño
+[span] World Class Elite (91 OVR)
+[strong] Casemiro
+[small] CDM
+[span] World Class Elite (91 OVR)
+[strong] Marcelo
+[span] World Class Elite (90 OVR)
+[strong] Federico Valverde
+[span] World Class Elite (90 OVR)
+[strong] Antonio Rüdiger
+[span] World Class Elite (90 OVR)
+[strong] Xabi Alonso
+[small] CDM
+[span] World Class Elite (90 OVR)
+[strong] Claude Makélélé
+[small] CDM
+[span] World Class Elite (90 OVR)
+[strong] Keylor Navas
+[span] 94 3x UCL Winner / TOTS
+[strong] Mesut Özil
+[small] CAM
+[span] World Class Elite (90 OVR)
+[strong] Pepe
+[span] World Class Elite (90 OVR)
+[strong] Ángel Di María
+[span] World Class Elite (92 OVR)
+[strong] Michael Owen
+[span] World Class Elite (90 OVR)
+[strong] Rodrygo
+[span] Gold Rare (89 OVR)
+[strong] Eduardo Camavinga
+[span] Gold Rare (88 OVR)
+[strong] Aurélien Tchouaméni
+[small] CDM
+[span] Gold Rare (88 OVR)
+[strong] Éder Militão
+[span] Gold Rare (88 OVR)
+[strong] Raphaël Varane
+[span] Gold Rare (88 OVR)
+[strong] Guti
+[small] CAM
+[span] Gold Rare (88 OVR)
+[strong] Michel Salgado
+[span] Gold Rare (87 OVR)
+[strong] David Alaba
+[span] 94 TOTS / Flashback
+[strong] Ferland Mendy
+[span] Gold Rare (85 OVR)
+[strong] Andriy Lunin
+[span] Gold Regular (84 OVR)
+[strong] Brahim Díaz
+[small] CAM
+[span] Gold Regular (84 OVR)
+[strong] Arda Güler
+[small] CAM
+[span] Gold Regular (83 OVR)
+[strong] Endrick
+[span] Gold Regular (82 OVR)
+[p] Select a starter, then choose a substitute to swap.
+[button] Save Tactics & Go to Matchday ↗
+[h1] Tournament
+[p] Choose a cup and play through three knockout rounds.
+[button] Start New Tournament
+[span] CLUB TOURNAMENT
+[h3] Champions Cup 🏆
+[p] The pinnacle of club football. 8 European heavyweight giants battle in a direct knockout bracket.
+[button] Select Cup →
+[span] NATIONAL TOURNAMENT
+[h3] World International Trophy 🌍
+[p] The biggest stage on Earth. Top FIFA Senior National Teams fighting for national immortality.
+[button] Select Cup →
+[span] ANY TOURNAMENT
+[h3] Galácticos Super Cup ⭐
+[p] Open world invitational tournament pitting your squad against the best of the best.
+[button] Select Cup →
+[h3] Champions Cup Bracket
+[span] QUARTER-FINALS
+[div] Quarter-Finals
+[div] Semi-Finals
+[div] Grand Final
+[h3] Golden Boot Leaderboard
+[small] Top goalscorers in this tournament
+[h4] Tournament Trophy
+[span] Battle through the knockout tree to claim the crown.
+[h1] Dream Team
+[p] Draft your XI and choose your opponent.
+[button] Auto-Draft Galácticos
+[button] Deploy Dream Team & Play
+[span] STEP 1
+[h3] Tactical Formation
+[p] Set the tactical blueprint and pitch geometry for your eleven.
+[button] 4-3-3
+[button] 4-2-3-1
+[button] 4-4-2
+[button] 3-5-2
+[button] 5-3-2
+[button] 3-4-3
+[button] 1-2-1
+[button] 2-1-1
+[button] 1-1-2
+[span] STEP 2
+[h3] Philosophy & Play Style
+[p] Choose a world-class tactical identity that dictates your tempo and pressing.
+[strong] Tiki-Taka
+[p] Patient possession, short sharp passing, high defensive line.
+[strong] Gegenpress
+[p] Relentless high pressure upon losing possession and lightning transitions.
+[strong]
+[...truncated]

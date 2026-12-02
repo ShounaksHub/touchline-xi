@@ -619,11 +619,12 @@ function simulateMinutePhases(m) {
     if (inAttackingThird && goalDist <= 32) {
       const angleRad = Math.atan2(Math.abs(PITCH.goalYMax - PITCH.goalYMin) * 0.68, goalDist);
       shootUtil = (34 - goalDist) * 1.6 + (carrier.shooting - 65) * 0.85 - (pressure * 6) + (m.tactics[side].mentality === 'Attacking' ? 8 : -6);
-      if (carrier.role === 'ST' || carrier.role === 'CF') shootUtil += 12;
+      if (carrier.role === 'ST' || carrier.role === 'CF') shootUtil += 4;
+      else if (carrier.role === 'LW' || carrier.role === 'RW' || carrier.role === 'CAM') shootUtil += 3;
       if (m.minute <= (m.shootUntilBySide?.[side] ?? (side === 'home' ? m.shootUntil : -1) ?? -1)) shootUtil += 24;
       if (m.lastShotId === carrier.id) {
-        shootUtil -= 16 + Math.min(12, m.shotStreak * 4);
-        passUtil += 10;
+        shootUtil -= 22 + Math.min(16, m.shotStreak * 6);
+        passUtil += 16;
       }
     }
 
@@ -921,10 +922,17 @@ function resolvePass(m, side, opponent, carrier) {
       const d = distToSegmentM(opp.x, opp.y, carrier.x, carrier.y, tm.x, tm.y);
       if (d < minOppDist) minOppDist = d;
     }
-    return { tm, laneClearance: minOppDist };
+    const isForward = side === 'home' ? tm.x > carrier.x : tm.x < carrier.x;
+    return { tm, laneClearance: minOppDist + (isForward ? 4 : 0) };
   }).sort((a, b) => b.laneClearance - a.laneClearance);
 
-  const target = candidatePasses[0]?.tm || teammates[0];
+  // Pick among top 3 clearest forward-weighted passing lanes
+  const topCandidates = candidatePasses.slice(0, Math.min(3, candidatePasses.length));
+  const passPickRoll = rand(m);
+  const pickIdx = topCandidates.length > 1
+    ? (passPickRoll < 0.55 ? 0 : passPickRoll < 0.85 ? Math.min(1, topCandidates.length - 1) : Math.min(2, topCandidates.length - 1))
+    : 0;
+  const target = topCandidates[pickIdx]?.tm || teammates[0];
   m.stats[side].passes += 1;
   const carrierStats = playerStat(m, side, carrier.id);
   carrierStats.passes += 1;
@@ -951,6 +959,22 @@ function resolvePass(m, side, opponent, carrier) {
     if (isAttackingDeep && chance(m, 0.45)) {
       m.stats[side].corners += 1;
       addEvent(m, 'corner', side, `Cleared out of play by ${interceptor?.name || 'the defense'} for a corner.`);
+      // Realistic set-piece header/volley chance from corner (~18% of corners produce a direct attempt)
+      if (chance(m, 0.18)) {
+        const aerialPool = activePlayers(m, side).filter(p => p.role !== 'GK');
+        const headerTarget = aerialPool
+          .sort((a, b) => ((b.role === 'CB' || b.role === 'ST' ? 12 : 0) + b.physical) - ((a.role === 'CB' || a.role === 'ST' ? 12 : 0) + a.physical))
+          .slice(0, Math.min(4, aerialPool.length));
+        const chosenHeader = headerTarget[Math.floor(rand(m) * headerTarget.length)];
+        if (chosenHeader) {
+          const boxX = side === 'home' ? 92 : 8;
+          chosenHeader.x = boxX;
+          chosenHeader.y = 46 + rand(m) * 8;
+          const headerDist = distM(chosenHeader.x, chosenHeader.y, side === 'home' ? 100 : 0, PITCH.goalCenterY);
+          resolveShot(m, side, opponent, chosenHeader, headerDist);
+          return;
+        }
+      }
     }
     m.ballState.lastCarrierId = carrier.id;
     m.ballState.carrierId = interceptor ? interceptor.id : null;

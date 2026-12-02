@@ -1,0 +1,30 @@
+<template>
+  <style>
+    @font-face{font-family:TXI;src:url('assets/fonts/barlow-condensed-800.woff2') format('woff2');font-weight:800;font-display:block}
+    @font-face{font-family:TXI-Inter;src:url('assets/fonts/inter-variable.woff2') format('woff2');font-weight:100 900;font-display:block}
+    #root{position:absolute;inset:0;overflow:hidden;background:#0E1014;color:#F4F2EC;font-family:TXI-Inter,Arial,sans-serif}
+    .heading{position:absolute;left:82px;top:34px;margin:0;z-index:3;font:800 74px/.9 TXI,'Arial Narrow',sans-serif;letter-spacing:-.02em;color:#F4F2EC}
+    .heading em{color:#D4B77B;font-style:normal}
+    .screen-frame{position:absolute;left:150px;top:142px;width:1620px;height:911px;overflow:hidden;border:1px solid rgba(212,183,123,.62);border-radius:14px;background:#171B21;box-shadow:0 26px 72px rgba(0,0,0,.65)}
+    .screen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .screen-edge{position:absolute;inset:0;border:1px solid rgba(244,242,236,.18);border-radius:14px;pointer-events:none;opacity:0}
+    .scene-tag{position:absolute;right:88px;top:55px;color:#A9ACB5;font:700 18px TXI-Inter,Arial,sans-serif;letter-spacing:.16em}
+  </style>
+  <div id="root" data-composition-id="lineup" data-width="1920" data-height="1080">
+    <h2 id="lineup-title" class="heading">PICK THE <em>ELEVEN.</em></h2>
+    <span id="lineup-tag" class="scene-tag">MATCH CENTRE · PRE-MATCH</span>
+    <div id="lineup-frame" class="screen-frame"><img id="lineup-capture" class="screen" src="assets/match-centre.png" alt="Real Touchline XI Match Centre interface"><span id="lineup-edge" class="screen-edge"></span></div>
+  </div>
+  <script>
+    window.__timelines=window.__timelines||{};
+    const tl=gsap.timeline({paused:true});
+    tl.fromTo('#lineup-title',{opacity:0,x:-42},{opacity:1,x:0,duration:.34,ease:'power4.out'},.06);
+    tl.fromTo('#lineup-tag',{opacity:0,y:-8},{opacity:1,y:0,duration:.28,ease:'power3.out'},.2);
+    tl.fromTo('#lineup-frame',{clipPath:'circle(0% at 51% 53%)',scale:1.055},{clipPath:'circle(74% at 51% 53%)',scale:1,duration:.62,ease:'power3.out'},0);
+    tl.to('#lineup-edge',{opacity:.6,duration:.3,ease:'power2.out'},.58);
+    tl.fromTo('#lineup-capture',{scale:1.025,x:18},{scale:1.005,x:0,duration:3.15,ease:'sine.inOut'},.75);
+    const audio=window.__TXI_AUDIO?.frames||[];
+    for(let t=.25;t<3.85;t+=.45){const f=audio[Math.min(audio.length-1,Math.round((2.88+t)*30))];const bass=Math.max(0,Math.min(1,((f?.bands?.[0]||0)+(f?.bands?.[1]||0))*.5));tl.to('#lineup-edge',{opacity:.42+bass*.16,duration:.45,ease:'none'},t);}
+    window.__timelines.lineup=tl;
+  </script>
+</template>
