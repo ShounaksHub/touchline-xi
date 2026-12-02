@@ -24,6 +24,7 @@ const formatStat=(key,value)=>{
 };
 const keyEvents=new Set(['goal','save','shot','card','half','full','sub','tactic','talk','shootout']);
 const savedPrefs=readStore(PREFS, {});
+let cameraMode=readStore('touchline-xi-camera-mode', 'broadcast');
 
 const MUSIC_TRACKS = [
   ['John Newman — Love Me Again', 'John Newman - Love Me Again.mp3'],
@@ -106,6 +107,17 @@ function updatePresentationModeUi() {
       ? 'Broadcast Mode: Displays cinematic graphics and holds briefly for drama. Click to switch.'
       : 'Continuous Mode: Non-stop match flow with non-blocking overlays. Click to switch.'
     );
+  }
+}
+
+function updateCameraModeUi() {
+  const text = $('#cameraModeText');
+  const button = $('#cameraModeBtn');
+  const isBroadcast = cameraMode === 'broadcast';
+  if (text) text.textContent = isBroadcast ? 'Broadcast cam' : 'Fixed cam';
+  if (button) {
+    button.classList.toggle('is-active', isBroadcast);
+    button.setAttribute('aria-pressed', String(isBroadcast));
   }
 }
 
@@ -2556,6 +2568,14 @@ function bind(){
     toast(next === 'broadcast' ? '📺 Broadcast Mode: Cinematic presentation & hold' : '⚡ Continuous Mode: Non-stop match flow');
   });
 
+  updateCameraModeUi();
+  $('#cameraModeBtn')?.addEventListener('click', () => {
+    cameraMode = cameraMode === 'broadcast' ? 'fixed' : 'broadcast';
+    writeStore('touchline-xi-camera-mode', cameraMode);
+    updateCameraModeUi();
+    toast(cameraMode === 'broadcast' ? 'Broadcast camera follows decisive play.' : 'Fixed tactical camera enabled.');
+  });
+
   $$('.feed-filter').forEach(b=>b.addEventListener('click',()=>{
     feedFilter=b.dataset.filter;
     renderFeed();
@@ -3229,6 +3249,7 @@ function frame(now){
   }
 
   if (match) match.speed = speed;
+  match.cameraMode = cameraMode;
   renderPitch($('#pitchCanvas'),match,now);
   requestAnimationFrame(frame);
 }

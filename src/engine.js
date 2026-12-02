@@ -157,6 +157,7 @@ function frameFromMatch(m) {
     score: m.score,
     stats: m.stats,
     ball: m.ball,
+    visualActions: m.visualActions ?? [],
     ballState: m.ballState ? {
       x: m.ballState.x,
       y: m.ballState.y,
@@ -336,7 +337,8 @@ export function createMatch(options = {}) {
     formations: { home: homeFormation, away: awayFormation },
     tactics: { home: homeTactics, away: awayTactics },
     events: [{ minute: 0, type: 'kickoff', side: null, text: 'The teams are ready. Awaiting kick-off.' }],
-    frames: []
+    frames: [],
+    visualActions: []
   };
 
   m.frames.push(frameFromMatch(m));
@@ -718,6 +720,15 @@ function simulateMinutePhases(m) {
 // ACTION RESOLVERS (SHOOTING, PASSING, COUNTER-ATTACKS, GOALKEEPING)
 // =========================================================================
 
+function recordVisualAction(m, type, side, from, to, outcome) {
+  (m.visualActions ??= []).push({
+    type, side,
+    from: { x: round2(from.x), y: round2(from.y) },
+    to: { x: round2(to.x), y: round2(to.y) },
+    fromId: from.id ?? null, toId: to.id ?? null, outcome
+  });
+}
+
 function resolveShot(m, side, opponent, shooter, goalDist) {
   const goalX = side === 'home' ? 100 : 0;
   const shotLocation = { x: round2(shooter.x), y: round2(shooter.y) };
@@ -755,6 +766,7 @@ function resolveShot(m, side, opponent, shooter, goalDist) {
 
   if (blockingDefender && chance(m, clamp(0.24 + (blockingDefender.defending - 70) * 0.004, 0.10, 0.52))) {
     // Shot Blocked!
+    recordVisualAction(m, 'shot', side, shooter, blockingDefender, 'blocked');
     playerStat(m, opponent, blockingDefender.id).blocks = (playerStat(m, opponent, blockingDefender.id).blocks || 0) + 1;
     addEvent(m, 'shot', side, `${shooter.name}'s shot is heroically BLOCKED by ${blockingDefender.name}!`, { playerId: shooter.id, xg, location: shotLocation });
     if (chance(m, 0.62)) {
@@ -813,6 +825,7 @@ function resolveShot(m, side, opponent, shooter, goalDist) {
 
     if (chance(m, saveProb)) {
       // GOALKEEPER SAVE!
+      recordVisualAction(m, 'shot', side, shooter, gk, 'saved');
       m.stats[opponent].saves += 1;
       if (gk.id) {
         const keeperStats = playerStat(m, opponent, gk.id);
@@ -834,6 +847,7 @@ function resolveShot(m, side, opponent, shooter, goalDist) {
       m.possession = opponent;
     } else {
       // GOAL SCORED!
+      recordVisualAction(m, 'shot', side, shooter, { x: goalX, y: shotY }, 'goal');
       m.score[side] += 1;
       shooterStats.shotsOnTarget += 1;
       shooterStats.goals += 1;
@@ -868,12 +882,14 @@ function resolveShot(m, side, opponent, shooter, goalDist) {
     }
   } else if (Math.abs(shotY - PITCH.goalYMin) < 0.8 || Math.abs(shotY - PITCH.goalYMax) < 0.8) {
     // HIT WOODWORK (Post or crossbar)
+    recordVisualAction(m, 'shot', side, shooter, { x: goalX, y: shotY }, 'woodwork');
     addEvent(m, 'shot', side, `OFF THE POST! ${shooter.name}'s thunderbolt rattles the woodwork!`, { playerId: shooter.id, xg, location: shotLocation });
     m.ballState.x = goalX;
     m.ballState.y = clamp(shotY, 40, 60);
     m.ballState.carrierId = null;
   } else {
     // SHOT WIDE / OVER
+    recordVisualAction(m, 'shot', side, shooter, { x: goalX, y: shotY }, 'off_target');
     addEvent(m, 'shot', side, `${shooter.name} sends the effort ${chance(m, 0.6) ? 'wide of the post' : 'over the crossbar'}.`, { playerId: shooter.id, xg, location: shotLocation });
     // Goal kick for defending side
     const gk = activePlayers(m, opponent).find(player => player.role === 'GK') || { id: null, name: 'Emergency keeper', keeping: 35, stamina: 60, x: goalX === 100 ? 95 : 5, y: 50 };
@@ -900,6 +916,7 @@ function resolveThroughBall(m, side, opponent, carrier, forwardTeammates, deepes
     : (runner.x < deepestOppX && runner.x < 50);
 
   if (isOffside) {
+    recordVisualAction(m, 'through', side, carrier, runner, 'offside');
     m.stats[side].offsides += 1;
     playerStat(m, side, runner.id).offsides += 1;
     addEvent(m, 'offside', side, `Flag raised! ${runner.name} is caught offside on the through-ball.`);
@@ -921,6 +938,7 @@ function resolveThroughBall(m, side, opponent, carrier, forwardTeammates, deepes
 
   if (interceptor && chance(m, clamp(0.35 + (interceptor.defending - carrier.passing) * 0.005, 0.15, 0.65))) {
     // Intercepted by recovering defender
+    recordVisualAction(m, 'through', side, carrier, interceptor, 'intercepted');
     m.ballState.x = interceptor.x;
     m.ballState.y = interceptor.y;
     m.ballState.carrierId = interceptor.id;
@@ -937,6 +955,7 @@ function resolveThroughBall(m, side, opponent, carrier, forwardTeammates, deepes
   m.ballState.lastCarrierId = carrier.id;
   runner.x = passTargetX;
   runner.y = passTargetY;
+  recordVisualAction(m, 'through', side, carrier, runner, 'completed');
   m.ballState.carrierId = runner.id;
   m.ballState.x = runner.x;
   m.ballState.y = runner.y;
@@ -994,6 +1013,7 @@ function resolvePass(m, side, opponent, carrier) {
 
   if (chance(m, passAccuracy)) {
     // Completed pass
+    recordVisualAction(m, 'pass', side, carrier, target, 'completed');
     m.stats[side].completed += 1;
     carrierStats.completedPasses += 1;
     m.ballState.lastCarrierId = carrier.id;
@@ -1032,9 +1052,19 @@ function resolvePass(m, side, opponent, carrier) {
     m.ballState.carrierSide = opponent;
     m.possession = opponent;
     if (interceptor) {
+      recordVisualAction(m, 'pass', side, carrier, interceptor, 'intercepted');
       playerStat(m, opponent, interceptor.id).interceptions += 1;
       m.ballState.x = interceptor.x;
       m.ballState.y = interceptor.y;
+    } else {
+      const looseTarget = {
+        x: clamp(target.x + (side === 'home' ? 2.5 : -2.5), 3, 97),
+        y: clamp(target.y + (carrier.y < 50 ? 5 : -5), 4, 96),
+        id: null
+      };
+      recordVisualAction(m, 'pass', side, carrier, looseTarget, 'misplaced');
+      m.ballState.x = looseTarget.x;
+      m.ballState.y = looseTarget.y;
     }
   }
 }
@@ -1056,6 +1086,8 @@ function resolvePenaltyKick(m, side, opponent, fouledPlayer) {
   const conversion = clamp(0.76 + ((taker.shooting - 75) * 0.003) - (((gk?.keeping ?? 75) - 75) * 0.003), 0.58, 0.90);
   const scored = chance(m, conversion);
   const shotLocation = { x: side === 'home' ? PITCH.penaltySpotHomeX : PITCH.penaltySpotAwayX, y: 50 };
+  recordVisualAction(m, 'shot', side, { ...shotLocation, id: taker.id },
+    scored ? { x: side === 'home' ? 100 : 0, y: 50 } : gk, scored ? 'goal' : 'saved');
 
   if (scored) {
     m.score[side] += 1;
@@ -1172,6 +1204,7 @@ export function advanceMinute(m) {
   else if (secondHalfStoppage) stoppage.secondHalfPlayed += 1;
   m.phase = 'LIVE';
   if (!firstHalfStoppage && !secondHalfStoppage) m.minute += 1;
+  m.visualActions = [];
 
   for (const side of ['home', 'away']) {
     for (const player of activePlayers(m, side)) playerStat(m, side, player.id).minutes += 1;
@@ -1293,6 +1326,9 @@ export function simulatePenaltyShootout(m) {
   const recordKick = (side, player, scored, round) => {
     const keeperSide = side === 'home' ? 'away' : 'home';
     const keeper = activePlayers(m, keeperSide).find(p => p.role === 'GK');
+    const goal = { x: side === 'home' ? 100 : 0, y: PITCH.goalCenterY };
+    const spot = { x: side === 'home' ? PITCH.penaltySpotHomeX : PITCH.penaltySpotAwayX, y: 50, id: player.id };
+    recordVisualAction(m, 'shot', side, spot, scored ? goal : (keeper ?? goal), scored ? 'goal' : 'saved');
     const kickerStats = playerStat(m, side, player.id);
     kickerStats.shots += 1;
     kickerStats.xg = round2((kickerStats.xg || 0) + 0.76);

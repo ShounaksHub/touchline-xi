@@ -40,6 +40,22 @@ export function playerPositions(match, side, time=0) {
 function roundedRect(ctx,x,y,w,h,r){if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}else{ctx.beginPath();ctx.rect(x,y,w,h);}}
 function setText(ctx,fill,font,align='center'){ctx.fillStyle=fill;ctx.font=font;ctx.textAlign=align;ctx.textBaseline='middle';}
 
+function kitInk(hex) {
+  const safe = /^#[0-9a-f]{6}$/i.test(hex || '') ? hex : '#1d3f72';
+  const channels = safe.slice(1).match(/../g).map(pair => {
+    const value = parseInt(pair, 16) / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  const luminance = channels[0]*0.2126 + channels[1]*0.7152 + channels[2]*0.0722;
+  return luminance > 0.179 ? '#000' : '#fff';
+}
+
+function colorDistance(a,b){
+  const parse=value=>/^#[0-9a-f]{6}$/i.test(value||'')?[1,3,5].map(index=>parseInt(value.slice(index,index+2),16)):[0,0,0];
+  const aa=parse(a),bb=parse(b);
+  return Math.hypot(aa[0]-bb[0],aa[1]-bb[1],aa[2]-bb[2]);
+}
+
 export function renderPitch(canvas,match,t=0) {
   if(!canvas||!match)return;
   const ctx=canvas.getContext('2d');
@@ -51,22 +67,40 @@ export function renderPitch(canvas,match,t=0) {
   const wPx=Math.max(1,Math.round(rect.width*scale)),hPx=Math.max(1,Math.round(rect.height*scale));
   if(canvas.width!==wPx||canvas.height!==hPx){canvas.width=wPx;canvas.height=hPx;}
   const W=rect.width,H=rect.height;
+  const field={x:W*.058,y:H*.078,w:W*.884,h:H*.844};
+  const actions=Array.isArray(match.visualActions)?match.visualActions:[];
+  const camera=canvas._camera??={x:50,y:50,zoom:1,lastT:t};
+  const latestAction=actions.at(-1);
+  const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  const dynamicCamera=match.cameraMode!=='fixed'&&!reducedMotion&&match.phase!=='PRE_MATCH';
+  const targetZoom=dynamicCamera?(latestAction?.type==='shot'?1.13:latestAction?.type==='through'?1.07:1):1;
+  const targetX=dynamicCamera&&latestAction?.to?.x!=null?clamp(latestAction.to.x,28,72):50;
+  const targetY=dynamicCamera&&latestAction?.to?.y!=null?clamp(latestAction.to.y,32,68):50;
+  const cameraDt=Math.min(50,Math.max(1,t-(camera.lastT||t)));
+  const cameraBlend=1-Math.exp(-cameraDt*.0045);
+  camera.x=lerp(camera.x,targetX,cameraBlend);camera.y=lerp(camera.y,targetY,cameraBlend);camera.zoom=lerp(camera.zoom,targetZoom,cameraBlend);camera.lastT=t;
   ctx.setTransform(scale,0,0,scale,0,0);
   ctx.clearRect(0,0,W,H);
   const grad=ctx.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#122e22');grad.addColorStop(1,'#0d241d');
   ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
   // Stadium perimeter and hand-tuned crop.
   ctx.fillStyle='#1b4532';ctx.fillRect(16,17,W-32,H-34);
-  const field={x:W*.058,y:H*.078,w:W*.884,h:H*.844};
   const {x,y,w,h}=field;
   ctx.save();
+  if(camera.zoom>1.001){
+    const focusX=x+w*camera.x/100,focusY=y+h*camera.y/100;
+    ctx.translate(W/2,H/2);ctx.scale(camera.zoom,camera.zoom);ctx.translate(-focusX,-focusY);
+  }
+  ctx.save();
   ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();
-  ctx.fillStyle='#24543e';ctx.fillRect(x,y,w,h);
+  const turf=ctx.createLinearGradient(x,y,x+w*.3,y+h);
+  turf.addColorStop(0,'#193f32');turf.addColorStop(.28,'#316449');turf.addColorStop(1,'#244f39');
+  ctx.fillStyle=turf;ctx.fillRect(x,y,w,h);
   for(let i=0;i<12;i++){ctx.fillStyle=i%2===0?'rgba(144,195,135,.050)':'rgba(0,0,0,.065)';ctx.fillRect(x+i*w/12,y,w/12,h);}
   // A slight broadcast grain texture, seeded by integer pixel grid, no randomness.
   for(let i=0;i<300;i++){
     const px=x+((i*317.71)%w),py=y+((i*137.93)%h);
-    ctx.fillStyle=i%3===0?'rgba(189,230,177,.03)':'rgba(0,0,0,.034)';ctx.fillRect(px,py,1.2,1.2);
+    ctx.fillStyle=i%3===0?'rgba(196,230,167,.13)':'rgba(8,38,25,.18)';ctx.fillRect(px,py,2.2,1);
   }
   ctx.restore();
   const line='rgba(209,239,207,.60)';ctx.strokeStyle=line;ctx.lineWidth=Math.max(1,W/850);
@@ -85,12 +119,20 @@ export function renderPitch(canvas,match,t=0) {
     const gx=right?x+w:x;
     const nx=right?gx+Math.max(7,W*.012):gx-Math.max(7,W*.012);
     ctx.fillStyle='rgba(255,255,255,.05)';ctx.fillRect(Math.min(gx,nx),y+h*.445,Math.abs(gx-nx),h*.11);
+    ctx.fillStyle='rgba(4,17,14,.3)';ctx.fillRect(Math.min(gx,nx)+1,y+h*.555,Math.abs(gx-nx),3);
     ctx.strokeStyle='rgba(232,248,221,.72)';ctx.lineWidth=1;
     ctx.strokeRect(Math.min(gx,nx),y+h*.445,Math.abs(gx-nx),h*.11);
+    ctx.strokeStyle='rgba(232,248,221,.42)';
+    ctx.beginPath();
+    for(let i=1;i<3;i++){const xx=gx+(nx-gx)*i/3;ctx.moveTo(xx,y+h*.445);ctx.lineTo(xx,y+h*.555);}
+    ctx.stroke();
     for(let i=1;i<4;i++){const yy=y+h*(.445+i*.11/4);ctx.beginPath();ctx.moveTo(gx,yy);ctx.lineTo(nx,yy);ctx.stroke();}
   }
   const toPixel=(pos)=>({x:x+(pos.x/100)*w,y:y+(pos.y/100)*h});
   const homeTeam=getTeam(match.homeId),awayTeam=getTeam(match.awayId);
+  const homeKit=homeTeam?.primary||'#d8ff69';
+  const awayPreferred=awayTeam?.secondary||awayTeam?.primary||'#b7d8ff';
+  const awayKitColor=colorDistance(homeKit,awayPreferred)<92?(kitInk(homeKit)==='#fff'?'#f2d26b':'#173f78'):awayPreferred;
   const home=playerPositions(match,'home',t),away=playerPositions(match,'away',t);
 
   // Initialize or update persistent 60 FPS smooth visual interpolation state on the canvas
@@ -99,7 +141,9 @@ export function renderPitch(canvas,match,t=0) {
       lastT: t,
       seed: match.seed,
       ball: { x: (match.ball?.x ?? 50) / 100 * w + x, y: (match.ball?.y ?? 50) / 100 * h + y, trail: [] },
-      players: new Map()
+      players: new Map(),
+      actionKey: '',
+      actionStartedAt: t
     };
   }
   const vis = canvas._vis;
@@ -118,10 +162,29 @@ export function renderPitch(canvas,match,t=0) {
   const playerBlend = 1 - Math.exp(-dt * 0.009 * spd);
   const ballBlend = 1 - Math.exp(-dt * 0.016 * spd);
 
-  // Smooth ball glide towards target
-  const ballTarget = toPixel(match.ball);
-  vis.ball.x = lerp(vis.ball.x, ballTarget.x, ballBlend);
-  vis.ball.y = lerp(vis.ball.y, ballTarget.y, ballBlend);
+  // Replay the action path emitted by the simulation engine. One simulated
+  // minute can contain a chain of passes, a through-ball and a shot.
+  const actionKey=`${match.minute}:${actions.map(action=>`${action.type}-${action.fromId||''}-${action.toId||''}-${action.outcome||''}`).join('|')}`;
+  if(vis.actionKey!==actionKey){vis.actionKey=actionKey;vis.actionStartedAt=t;vis.ball.trail=[];}
+  let actionBall=null,activeAction=null;
+  if(actions.length){
+    const sequenceMs=Math.max(420,Math.min(820,760/spd));
+    const slot=sequenceMs/actions.length;
+    const elapsed=Math.max(0,t-vis.actionStartedAt);
+    const actionIndex=Math.min(actions.length-1,Math.floor(elapsed/slot));
+    if(elapsed<sequenceMs){
+      activeAction=actions[actionIndex];
+      const raw=clamp((elapsed-actionIndex*slot)/slot,0,1);
+      const eased=1-Math.pow(1-raw,3);
+      const from=toPixel(activeAction.from),to=toPixel(activeAction.to);
+      actionBall={x:lerp(from.x,to.x,eased),y:lerp(from.y,to.y,eased)};
+      if(activeAction.type==='shot') actionBall.y-=Math.sin(Math.PI*raw)*Math.max(6,H*.018);
+    }
+  }
+  const ballTarget = actionBall || toPixel(match.ball);
+  const travelBlend=actionBall?Math.min(1,ballBlend*2.8):ballBlend;
+  vis.ball.x = lerp(vis.ball.x, ballTarget.x, travelBlend);
+  vis.ball.y = lerp(vis.ball.y, ballTarget.y, travelBlend);
 
   // Motion trail when ball is traveling fast
   const ballDist = Math.hypot(ballTarget.x - vis.ball.x, ballTarget.y - vis.ball.y);
@@ -134,6 +197,7 @@ export function renderPitch(canvas,match,t=0) {
 
   const teams=[{name:'home',players:home,team:homeTeam},{name:'away',players:away,team:awayTeam}];
   const carrierId = match.ballState?.carrierId;
+  const actionPlayers=new Set(activeAction?[activeAction.fromId,activeAction.toId].filter(Boolean):[]);
   const activeSide = match.possession || 'home';
 
   // Draw subtle passing channels between nearest players, dynamically anchored to the moving ball
@@ -154,6 +218,9 @@ export function renderPitch(canvas,match,t=0) {
   }
 
   for(const {name,players,team} of teams){
+    const awayKit=name==='away';
+    const kitColor=awayKit?awayKitColor:homeKit;
+    const ink=kitInk(kitColor);
     const active = name === activeSide;
     players.forEach((p,i)=>{
       const pl=getPlayer(team,p.id);if(!pl)return;
@@ -163,19 +230,26 @@ export function renderPitch(canvas,match,t=0) {
       const pKey = `${name}-${p.id}`;
       let vp = vis.players.get(pKey);
       if (!vp) {
-        vp = { x: targetPt.x, y: targetPt.y };
+        vp = { x: targetPt.x, y: targetPt.y, angle:name==='home'?0:Math.PI };
         vis.players.set(pKey, vp);
       } else {
+        const dx=targetPt.x-vp.x,dy=targetPt.y-vp.y;
+        if(Math.hypot(dx,dy)>.25) vp.angle=Math.atan2(dy,dx);
         vp.x = lerp(vp.x, targetPt.x, playerBlend);
         vp.y = lerp(vp.y, targetPt.y, playerBlend);
       }
       const pt = { x: vp.x, y: vp.y };
       const r = clamp(W*.014,8,14.2);
 
+      ctx.save();ctx.fillStyle='rgba(0,0,0,.3)';ctx.beginPath();ctx.ellipse(pt.x,pt.y+r*.72,r*.95,r*.36,0,0,Math.PI*2);ctx.fill();ctx.restore();
       ctx.save();ctx.shadowColor='rgba(0,0,0,.39)';ctx.shadowBlur=9;ctx.shadowOffsetY=3;
-      ctx.fillStyle=team.primary;ctx.strokeStyle=team.secondary;ctx.lineWidth=2.5;
-      ctx.beginPath();ctx.arc(pt.x,pt.y,r,0,Math.PI*2);ctx.fill();ctx.stroke();
+      ctx.fillStyle=kitColor;ctx.strokeStyle=ink;ctx.lineWidth=2;
+      if(awayKit) roundedRect(ctx,pt.x-r,pt.y-r,r*2,r*2,r*.28);
+      else {ctx.beginPath();ctx.arc(pt.x,pt.y,r,0,Math.PI*2);}
+      ctx.fill();ctx.stroke();
       ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+      ctx.fillStyle=ink;ctx.beginPath();
+      ctx.arc(pt.x+Math.cos(vp.angle)*r*.68,pt.y+Math.sin(vp.angle)*r*.68,Math.max(1.5,r*.15),0,Math.PI*2);ctx.fill();
 
       // Active ball carrier indicator
       const isCarrier = (active && (carrierId ? p.id === carrierId : (i === 9 || i === 1)));
@@ -187,7 +261,7 @@ export function renderPitch(canvas,match,t=0) {
         ctx.arc(pt.x,pt.y,r + 4.5 * pulse,0,Math.PI*2);
         ctx.stroke();
       }
-      setText(ctx,team.secondary,`800 ${Math.max(8,Math.round(r*.96))}px Arial`);ctx.fillText(String(pl.number),pt.x,pt.y+.5);
+      setText(ctx,ink,`800 ${Math.max(8,Math.round(r*.96))}px Arial`);ctx.fillText(String(pl.number),pt.x,pt.y+.5);
       
       // Mini stamina bar below player marker
       if (match.stamina && match.stamina[p.id] !== undefined) {
@@ -215,7 +289,7 @@ export function renderPitch(canvas,match,t=0) {
         ctx.strokeRect(cardX, cardY, cardW, cardH);
       }
 
-      if(W>620 && (i===9||i===0||i===8||i===10)){
+      if(W>620 && (i===0||isCarrier||actionPlayers.has(p.id))){
         const parts=(pl.name||'').trim().split(/\s+/);
         const label=(parts[parts.length-1]||pl.role||'').toUpperCase();
         setText(ctx,'rgba(236,249,222,.77)',`700 ${Math.max(7,W*.008)}px Arial`);
@@ -254,4 +328,5 @@ export function renderPitch(canvas,match,t=0) {
   // Edge scales.
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(236,255,224,.37)';ctx.font=`700 ${Math.max(8,W*.010)}px Arial`;
   ctx.fillText('HOME  →',x+w*.16,y-13);ctx.fillText('←  AWAY',x+w*.84,y-13);
+  ctx.restore();
 }

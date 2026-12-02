@@ -531,6 +531,16 @@ export class MatchEffectsController {
     this.container.innerHTML = html;
     this.container.classList.add('has-active-graphic');
 
+    // Use the existing GSAP runtime for a restrained broadcast entrance.
+    // The CSS animation remains the no-JS fallback and reduced-motion path.
+    const graphic = this.container.firstElementChild;
+    if (graphic && !this.reducedMotion && globalThis.gsap) {
+      globalThis.gsap.fromTo(graphic,
+        { autoAlpha: 0, y: 26, scale: 0.975 },
+        { autoAlpha: 1, y: 0, scale: 1, duration: 0.48, ease: 'power3.out', clearProps: 'transform,opacity,visibility' }
+      );
+    }
+
     // Bind interactive resume / dismiss buttons
     const resumeBtn = this.container.querySelector('.broadcast-resume-action');
     if (resumeBtn) {
