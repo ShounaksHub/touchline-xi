@@ -1592,6 +1592,21 @@ let vault=loadVault();
 function loadVault(){const v=readStore(STORAGE,[]);return Array.isArray(v)?v.filter(item=>item?.match?.frames && item?.id).slice(0,12):[]}
 function persistPrefs(){if(replay || match.challenge)return;writeStore(PREFS,{homeId:match.homeId,awayId:match.awayId,seed:match.seed,formation:match.formations.home,tactics:match.tactics.home})}
 function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>el.classList.remove('visible'),2500)}
+function commitSubstitution(side,outId,inId,message='Substitution made.'){
+  if(replay||match.phase==='FULL_TIME')return false;
+  window.dispatchEvent(new CustomEvent('touchline:before-lineup-change',{detail:{side,outId,inId}}));
+  if(!swapPlayer(match,outId,inId,side)){
+    window.dispatchEvent(new CustomEvent('touchline:lineup-change-cancel'));
+    toast('That swap is not valid. Check positions and the five-change limit.');
+    return false;
+  }
+  selectedStarter=null;
+  render();
+  persistPrefs();
+  window.dispatchEvent(new CustomEvent('touchline:after-lineup-change',{detail:{side,outId,inId}}));
+  toast(message);
+  return true;
+}
 function showPage(pageId){
   const norm=pageId.startsWith('page-')?pageId:`page-${pageId}`;
   const targetPage=$('#'+norm)||$('#page-matchday');
@@ -1603,7 +1618,8 @@ function showPage(pageId){
     $$('.nav-link').forEach(btn=>{
       btn.classList.toggle('is-active',btn.dataset.section===activeSection);
     });
-    window.scrollTo({top:0,behavior:'instant'});
+    if (window.ScrollSmoother?.get()) window.ScrollSmoother.get().scrollTo(0, false);
+    else window.scrollTo({top:0,behavior:'instant'});
     window.dispatchEvent(new CustomEvent('touchline:page',{detail:{section:activeSection,pageId:targetPage.id,previousPageId:previousPage?.id||null}}));
     try{
       if(history.replaceState){
@@ -1621,6 +1637,8 @@ function showPage(pageId){
 function scrollToSection(elemOrId){
   const el=typeof elemOrId==='string'?$(elemOrId.startsWith('#')?elemOrId:'#'+elemOrId):elemOrId;
   if(!el)return;
+  const smoother=window.ScrollSmoother?.get();
+  if(smoother){smoother.scrollTo(el,true,'top 84px');return;}
   const top=el.getBoundingClientRect().top+window.pageYOffset-84;
   window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
@@ -1948,7 +1966,7 @@ function renderSquad(){
     const stamClass = stam > 65 ? '' : stam > 40 ? 'warn' : 'danger';
     const cardBadge = p.card ? `<span class="player-card-badge" title="${escapeHtml(p.card)}">${escapeHtml(p.card)}</span>` : '';
     return `
-      <button class="player-item ${selectedStarter===id?'is-selected':''}" data-starter="${id}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>
+      <button class="player-item ${selectedStarter===id?'is-selected':''}" data-starter="${id}" data-side="home" data-drag-out="${id}" data-flip-id="home-${id}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>
         <span class="shirt-number">${p.number || (i+1)}</span>
         <span class="player-main">
           <strong>${escapeHtml(p.name)}</strong>
@@ -1966,7 +1984,7 @@ function renderSquad(){
     const stamClass = stam > 65 ? '' : stam > 40 ? 'warn' : 'danger';
     const cardBadge = p.card ? `<span class="player-card-badge" title="${escapeHtml(p.card)}">${escapeHtml(p.card)}</span>` : '';
     return `
-      <button class="player-item" data-bench="${p.id}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>
+      <button class="player-item" data-bench="${p.id}" data-side="home" data-drag-in="${p.id}" data-flip-id="home-${p.id}" ${replay||match.phase==='FULL_TIME'?'disabled':''}>
         <span class="shirt-number">${p.number || (12+i)}</span>
         <span class="player-main">
           <strong>${escapeHtml(p.name)}</strong>
@@ -2041,11 +2059,11 @@ function renderLineupBoards(){
       const p=getPlayer(team,id); if(!p)return '';
       const stamina=Math.round(match.stamina?.[id] ?? 100);
       const action = isInteractive ? `<button type="button" class="lineup-action" data-quick-out="${escapeHtml(id)}" aria-label="Choose a substitute for ${escapeHtml(p.name)}">Sub</button>` : '';
-      return `<div class="lineup-row${stamina <= 42 ? ' is-tired' : ''}${selectedStarter === id ? ' is-selected' : ''}"><span class="lineup-number">${p.number || i+1}</span><span class="lineup-player" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span><span class="lineup-role">${escapeHtml(p.role || '')} · ${stamina}%</span>${action}</div>`;
+      return `<div class="lineup-row${stamina <= 42 ? ' is-tired' : ''}${selectedStarter === id ? ' is-selected' : ''}" data-side="${side}" data-drag-out="${escapeHtml(id)}" data-drag-locked="${replay || match.phase==='FULL_TIME'}" data-flip-id="${side}-${escapeHtml(id)}"><span class="lineup-number">${p.number || i+1}</span><span class="lineup-player" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span><span class="lineup-role">${escapeHtml(p.role || '')} · ${stamina}%</span>${action}</div>`;
     }).join('');
     const bench=(team.players||[]).filter(p=>!lineup.includes(p.id)).slice(0,5).map((p,i)=>{
       const action = isInteractive ? `<button type="button" class="lineup-action lineup-action--in" data-quick-in="${escapeHtml(p.id)}" aria-label="Use ${escapeHtml(p.name)} as a substitute">Use</button>` : '';
-      return `<div class="lineup-row is-bench"><span class="lineup-number">${p.number || i+12}</span><span class="lineup-player" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span><span class="lineup-role">${escapeHtml(p.role || '')}</span>${action}</div>`;
+      return `<div class="lineup-row is-bench" data-side="${side}" data-drag-in="${escapeHtml(p.id)}" data-drag-locked="${replay || match.phase==='FULL_TIME'}" data-flip-id="${side}-${escapeHtml(p.id)}"><span class="lineup-number">${p.number || i+12}</span><span class="lineup-player" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</span><span class="lineup-role">${escapeHtml(p.role || '')}</span>${action}</div>`;
     }).join('');
     const used = match.substitutionsUsedBySide?.[side] ?? (side === 'home' ? match.substitutionsUsed || 0 : 0);
     return `<div class="lineup-board-head"><div><div class="lineup-board-kicker">${side==='home'?'USER 1 XI':'USER 2 XI'}</div><h3>${escapeHtml(team.name)}</h3></div><span class="lineup-board-meta">${match.formations?.[side] || 'XI'}</span></div>${tacticControls}<div class="lineup-list">${starterRows}</div><div class="lineup-divider">SUBSTITUTES · ${Math.max(0,5-used)} CHANGES LEFT</div><div class="lineup-list">${bench}</div>`;
@@ -2231,7 +2249,8 @@ function startReplay(item){
   showPage('matchday');
   renderSelects();
   render();
-  window.scrollTo({top:0,behavior:'smooth'});
+  if(window.ScrollSmoother?.get())window.ScrollSmoother.get().scrollTo(0,false);
+  else window.scrollTo({top:0,behavior:'smooth'});
   toast('Replay loaded. Press play to review the match.');
 }
 
@@ -2310,13 +2329,7 @@ function bind(){
       return;
     }
     const side = incoming.closest('[id$="LineupBoard"]')?.id.startsWith('away') ? 'away' : 'home';
-    if (swapPlayer(match, selectedStarter, incoming.dataset.quickIn, side)) {
-      selectedStarter = null;
-      render();
-      toast('Substitution made from Match Centre.');
-    } else {
-      toast('Choose a substitute with the same position.');
-    }
+    commitSubstitution(side,selectedStarter,incoming.dataset.quickIn,side==='home'?'User 1 substitution made.':'User 2 substitution made.');
   });
 
   $('#awayLineupBoard')?.addEventListener('click', e => {
@@ -2330,11 +2343,13 @@ function bind(){
       return;
     }
     if (!selectedStarter) { toast('Choose Sub beside a starter first.'); return; }
-    if (swapPlayer(match, selectedStarter, incoming.dataset.quickIn, 'away')) {
-      selectedStarter = null;
-      render();
-      toast('User 2 substitution made.');
-    } else toast('Choose a substitute with the same position.');
+    commitSubstitution('away',selectedStarter,incoming.dataset.quickIn,'User 2 substitution made.');
+  });
+
+  window.addEventListener('touchline:request-substitution',e=>{
+    const {side,outId,inId}=e.detail||{};
+    if(!['home','away'].includes(side)||!outId||!inId)return;
+    commitSubstitution(side,outId,inId,`${side==='home'?'User 1':'User 2'} substitution made.`);
   });
 
   ['home', 'away'].forEach(side => {
@@ -2474,14 +2489,7 @@ function bind(){
       return;
     }
     const incoming=getPlayer(getTeam(match.homeId),b.dataset.bench);
-    if(swapPlayer(match,selectedStarter,b.dataset.bench)){
-      toast(`Substitution: ${incoming ? incoming.name : 'Substitute'} enters the pitch!`);
-      selectedStarter=null;
-      renderSquad();
-      renderFeed();
-    }else{
-      toast('Invalid swap. Keep 1 goalkeeper on pitch and respect 5 substitution limit.');
-    }
+    commitSubstitution('home',selectedStarter,b.dataset.bench,`Substitution: ${incoming ? incoming.name : 'Substitute'} enters the pitch!`);
   });
 
   $('#resetLineupBtn').addEventListener('click',()=>{

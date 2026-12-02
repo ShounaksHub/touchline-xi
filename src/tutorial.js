@@ -127,7 +127,7 @@ export const TUTORIAL_STEPS = [
     mode: TUTORIAL_MODES.SQUAD,
     section: 'squad',
     title: 'Manage Starting XI & Substitutes',
-    description: 'Inspect player overalls, energy bars, and roles. Click any starting player then a substitute to execute a tactical swap (up to 5 subs allowed per match).',
+    description: 'Inspect player overalls, energy bars, and roles. Click a starter and then a substitute, or drag a bench player onto the XI to make a swap (up to 5 subs per match).',
     target: '#squadList',
     placement: 'left'
   },

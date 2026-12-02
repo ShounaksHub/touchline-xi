@@ -125,7 +125,7 @@ const faviconDataUri = `data:image/svg+xml;base64,${Buffer.from(faviconSvg).toSt
 
 const standaloneHtml = template
   .replace('<script src="assets/vendor/gsap.min.js"></script>', () => `<script>${read('assets/vendor/gsap.min.js')}</script>`)
-  .replace('<script src="assets/vendor/ScrollTrigger.min.js"></script>', () => `<script>${read('assets/vendor/ScrollTrigger.min.js')}</script>`)
+  .replace(/  <script src="assets\/vendor\/(ScrollTrigger|ScrollSmoother|SplitText|ScrambleTextPlugin|DrawSVGPlugin|MorphSVGPlugin|MotionPathPlugin|Flip|Draggable|InertiaPlugin|Physics2DPlugin)\.min\.js"><\/script>/g, (tag, plugin) => `<script>${read(`assets/vendor/${plugin}.min.js`).replace(/[ \t]+$/gm, '')}</script>`)
   .replace('<script src="src/motion.js"></script>', () => `<script>${read('src/motion.js')}</script>`)
   .replace('<link rel="stylesheet" href="styles.css" />', `<style>\n${css}\n</style>`)
   .replace('<script type="module" src="src/app.js"></script>', '')

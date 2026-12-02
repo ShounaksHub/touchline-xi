@@ -45,6 +45,8 @@
       </div>
     </header>
 
+    <div id="smooth-wrapper">
+      <div id="smooth-content">
     <main>
 
       <!-- PAGE 1: Match Centre (active by default) -->
@@ -366,7 +368,7 @@
                 <div id="squadList" class="squad-list"></div>
                 <div class="bench-heading"><span>SUBSTITUTES</span><span id="benchCount">05 AVAILABLE</span></div>
                 <div id="benchList" class="bench-list"></div>
-                <p class="squad-hint" id="squadHint">Select a starter, then choose a substitute to swap. Fresh subs bring stamina boosts.</p>
+                <p class="squad-hint" id="squadHint">Select a starter and a substitute, or drag a bench player onto the XI. Fresh subs bring stamina boosts.</p>
                 <div style="margin-top:20px;text-align:right;">
                   <button class="primary-button" id="squadDeployBottomBtn" style="width:100%;justify-content:center;">Save Tactics &amp; Go to Matchday ↗</button>
                 </div>
@@ -842,7 +844,7 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
+      <div class="footer-orbit" data-speed=".92" aria-hidden="true"><span></span><i></i><b></b></div>
       <div class="footer-lead">
         <a class="footer-mark" href="#matchday" aria-label="Touchline XI home"><span>TXI</span><em>TOUCHLINE / XI</em></a>
         <p>Build the XI. Read the match. Own the touchline.</p>
@@ -854,6 +856,8 @@
       <div class="footer-action"><span>OPEN SOURCE · LOCAL FIRST</span><a class="footer-github" href="https://github.com/ShounaksHub/touchline-xi" target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.52c.48.09.65-.2.65-.46v-1.7c-2.65.58-3.21-1.13-3.21-1.13-.44-1.1-1.08-1.4-1.08-1.4-.87-.6.07-.59.07-.59.96.07 1.47.99 1.47.99.86 1.47 2.25 1.05 2.8.8.09-.62.34-1.05.61-1.29-2.12-.24-4.35-1.06-4.35-4.72 0-1.04.37-1.89.99-2.55-.1-.24-.43-1.21.1-2.52 0 0 .8-.26 2.62.97a9.1 9.1 0 0 1 4.77 0c1.82-1.23 2.62-.97 2.62-.97.53 1.31.2 2.28.1 2.52.62.66.99 1.51.99 2.55 0 3.67-2.23 4.48-4.36 4.72.35.3.65.87.65 1.76v2.56c0 .26.17.56.66.46A9.5 9.5 0 0 0 12 2.5Z"/></svg><span>Shounak on GitHub</span><b>↗</b></a></div>
       <div class="footer-base"><span>© 2026 Touchline XI</span><span>Designed &amp; engineered by <a href="https://github.com/ShounaksHub" target="_blank" rel="noreferrer">Shounak</a></span><span>v2.0 · DETERMINISTIC MATCH ENGINE</span></div>
     </footer>
+      </div>
+    </div>
   </div>
 
   <!-- Player Picker Modal (position:fixed — outside main) -->
@@ -1020,6 +1024,16 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="assets/vendor/gsap.min.js"></script>
   <script src="assets/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/vendor/ScrollSmoother.min.js"></script>
+  <script src="assets/vendor/SplitText.min.js"></script>
+  <script src="assets/vendor/ScrambleTextPlugin.min.js"></script>
+  <script src="assets/vendor/DrawSVGPlugin.min.js"></script>
+  <script src="assets/vendor/MorphSVGPlugin.min.js"></script>
+  <script src="assets/vendor/MotionPathPlugin.min.js"></script>
+  <script src="assets/vendor/Flip.min.js"></script>
+  <script src="assets/vendor/Draggable.min.js"></script>
+  <script src="assets/vendor/InertiaPlugin.min.js"></script>
+  <script src="assets/vendor/Physics2DPlugin.min.js"></script>
   <script src="src/motion.js"></script>
 </body>
 </html>
