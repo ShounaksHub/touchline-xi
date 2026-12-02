@@ -1357,15 +1357,26 @@ function renderDuelMode() {
 
   $('#duelMatchupHeadline').textContent = `${duelP1.name} vs ${duelP2.name}`;
 
+  // Keep incomplete legacy records useful and never render invalid CSS widths.
+  const statValue = (player, key) => {
+    let value = Number(player?.[key]);
+    if (!Number.isFinite(value)) {
+      value = key === 'dribbling'
+        ? (Number(player?.pace) > 80 ? Number(player.pace) - 2 : 78)
+        : Number(player?.ovr ?? player?.overall ?? 0);
+    }
+    return Math.max(0, Math.min(100, Math.round(value)));
+  };
+
   // Attribute Matrix
   const attrs = [
-    { label: 'Overall (OVR)', k1: duelP1.ovr, k2: duelP2.ovr },
-    { label: 'Pace (PAC)', k1: duelP1.pace, k2: duelP2.pace },
-    { label: 'Shooting (SHO)', k1: duelP1.shooting, k2: duelP2.shooting },
-    { label: 'Passing (PAS)', k1: duelP1.passing, k2: duelP2.passing },
-    { label: 'Dribbling (DRI)', k1: duelP1.dribbling, k2: duelP2.dribbling },
-    { label: 'Defending (DEF)', k1: duelP1.defending, k2: duelP2.defending },
-    { label: 'Physicality (PHY)', k1: duelP1.physical, k2: duelP2.physical }
+    { label: 'Overall (OVR)', k1: statValue(duelP1, 'ovr'), k2: statValue(duelP2, 'ovr') },
+    { label: 'Pace (PAC)', k1: statValue(duelP1, 'pace'), k2: statValue(duelP2, 'pace') },
+    { label: 'Shooting (SHO)', k1: statValue(duelP1, 'shooting'), k2: statValue(duelP2, 'shooting') },
+    { label: 'Passing (PAS)', k1: statValue(duelP1, 'passing'), k2: statValue(duelP2, 'passing') },
+    { label: 'Dribbling (DRI)', k1: statValue(duelP1, 'dribbling'), k2: statValue(duelP2, 'dribbling') },
+    { label: 'Defending (DEF)', k1: statValue(duelP1, 'defending'), k2: statValue(duelP2, 'defending') },
+    { label: 'Physicality (PHY)', k1: statValue(duelP1, 'physical'), k2: statValue(duelP2, 'physical') }
   ];
 
   if (duelP1.role === 'GK' || duelP2.role === 'GK') {
