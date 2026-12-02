@@ -3176,6 +3176,16 @@ footer {
   outline: none;
 }
 
+.music-controls select option {
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text-primary);
+}
+
+.music-controls select option:checked {
+  background-color: var(--color-accent-dim);
+  color: var(--color-text-primary);
+}
+
 .music-volume {
   display: inline-flex;
   align-items: center;

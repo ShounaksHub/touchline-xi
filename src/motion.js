@@ -78,11 +78,11 @@
       });
       pageTransition
         .set(curtain, { visibility: 'visible' })
-        .fromTo(curtain, { clipPath: startClip }, { clipPath: 'inset(0 0 0 0)', duration: .3, ease: 'power3.inOut' })
-        .fromTo(pitch, { opacity: 0, scale: .94 }, { opacity: 1, scale: 1, duration: .38, ease: 'power2.out' }, .04)
-        .fromTo(curtainLabel, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .2, ease: 'power2.out' }, .12)
-        .fromTo(ball, { x: reverse ? 200 : -200, rotation: -180 }, { x: 0, rotation: 0, duration: .44, ease: 'power3.out' }, .06)
-        .to(curtain, { clipPath: closedClip, duration: .34, ease: 'power3.inOut' }, .48);
+        .fromTo(curtain, { clipPath: startClip }, { clipPath: 'inset(0 0 0 0)', duration: .44, ease: 'power2.inOut' })
+        .fromTo(pitch, { opacity: 0, scale: .96 }, { opacity: 1, scale: 1, duration: .52, ease: 'power2.out' }, .06)
+        .fromTo(curtainLabel, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .3, ease: 'power2.out' }, .14)
+        .fromTo(ball, { x: reverse ? 200 : -200, rotation: -180 }, { x: 0, rotation: 0, duration: .62, ease: 'power2.out' }, .08)
+        .to(curtain, { clipPath: closedClip, duration: .5, ease: 'power2.inOut' }, .68);
     }
 
     pageContext = gsap.context(() => {
