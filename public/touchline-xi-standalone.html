@@ -7124,6 +7124,19 @@ h1, h2, h3, h4,
 #penaltyChoices:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; }
 .challenge-note button, .challenge-grid button { margin-block: 4px; }
 :is(.challenge-note,.challenge-grid) [hidden], .challenge-note[hidden] { display: none; }
+#matchday + .stadium-hero { position:relative; min-height:470px; margin:20px 0 38px; overflow:hidden; isolation:isolate; background:#101a1a; border:1px solid #415248; border-radius:18px; perspective:900px; }
+.stadium-scene { position:absolute; inset:0; overflow:hidden; background:radial-gradient(ellipse at 50% 72%,#334d40 0%,#142421 52%,#0a1114 100%); transform-style:preserve-3d; }
+.stadium-stands { position:absolute; inset:4% -12% 32%; border-radius:50% 50% 20% 20%; background:repeating-linear-gradient(0deg,rgba(215,195,132,.075) 0 2px,transparent 2px 12px),radial-gradient(ellipse,#23342f,#0b1115 72%); box-shadow:inset 0 35px 80px #080d11; transform:rotateX(52deg) translateZ(-100px); }
+.stadium-lights { position:absolute; z-index:2; top:10%; width:28%; height:7px; background:#f5e9c3; filter:blur(4px); box-shadow:0 0 45px 18px rgba(232,218,169,.22); opacity:.75; }
+.stadium-lights--left { left:-7%; transform:rotate(-18deg); }.stadium-lights--right { right:-7%; transform:rotate(18deg); }
+.stadium-pitch { position:absolute; left:19%; right:19%; top:39%; height:72%; border:2px solid rgba(235,242,220,.75); background:repeating-linear-gradient(90deg,#294839 0 12.5%,#315440 12.5% 25%); transform:rotateX(62deg) translateZ(30px); transform-origin:50% 0; box-shadow:0 0 0 18px #182d26,0 30px 90px #050908; }
+.stadium-pitch:before,.stadium-pitch:after { content:""; position:absolute; top:0; bottom:0; left:50%; border-left:2px solid rgba(238,243,222,.75); }.stadium-pitch:after { inset:0; border:0; background:linear-gradient(90deg,transparent 42%,rgba(255,255,255,.035) 50%,transparent 58%); }
+.stadium-centre { position:absolute; width:25%; aspect-ratio:1; border:2px solid rgba(238,243,222,.75); border-radius:50%; left:37.5%; top:50%; transform:translateY(-50%); }.stadium-box { position:absolute; left:32%; width:36%; height:14%; border:2px solid rgba(238,243,222,.75); }.stadium-box--near { bottom:0; border-bottom:0; }.stadium-box--far { top:0; border-top:0; }
+.stadium-ball { position:absolute; z-index:5; left:50%; top:53%; width:74px; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 34% 28%,#fff 0 12%,#e7e8dc 42%,#85918a 83%,#17211f 100%); box-shadow:inset -11px -13px 17px #39433e,0 25px 23px #050c0c; transform:translate(-50%,-50%); }.stadium-ball span { position:absolute; inset:27%; background:#23302d; clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%); opacity:.9; }
+.stadium-tactics { position:absolute; z-index:4; inset:0; pointer-events:none; }.stadium-tactics i { position:absolute; width:9px; height:9px; border-radius:50%; background:#ddc88a; box-shadow:0 0 12px #e3cf96; left:calc(27% + var(--x, 0%)); top:calc(55% + var(--y, 0%)); }.stadium-tactics i:nth-child(2n) { --x:10%;--y:8%; }.stadium-tactics i:nth-child(3n) { --x:20%;--y:-6%; }.stadium-tactics i:nth-child(4n) { --x:30%;--y:10%; }.stadium-tactics i:nth-child(5n) { --x:40%;--y:-10%; }
+.stadium-hero-copy { position:relative; z-index:6; display:flex; flex-direction:column; justify-content:center; min-height:470px; padding:clamp(24px,6vw,84px); max-width:650px; color:#f5f1e8; text-shadow:0 2px 18px #0b1515; pointer-events:none; }.stadium-hero-copy span { color:#d9c489; font-size:12px; font-weight:800; letter-spacing:.16em; }.stadium-hero-copy strong { font-size:clamp(36px,5vw,72px); line-height:1.04; margin:15px 0; letter-spacing:-.04em; }.stadium-hero-copy p { max-width:390px; font-size:17px; line-height:1.5; }
+@media(max-width:700px) { #matchday + .stadium-hero,.stadium-hero-copy { min-height:370px; }.stadium-pitch { left:5%; right:5%; top:52%; }.stadium-ball { width:48px; left:75%; top:43%; }.stadium-hero-copy { justify-content:flex-start; padding:32px 22px; }.stadium-hero-copy strong { font-size:39px; }.stadium-hero-copy p { font-size:14px; max-width:270px; } }
+@media(prefers-reduced-motion:reduce) { .stadium-scene,.stadium-ball,.stadium-tactics i { animation:none!important; transform:none; }.stadium-pitch { transform:rotateX(62deg); } }
 
 </style>
   
@@ -7179,6 +7192,16 @@ h1, h2, h3, h4,
             <button class="primary-button" id="fixturePlayBtn">Kick off</button>
             <button class="secondary-button" id="newMatchBtn">New fixture</button>
           </div>
+        </section>
+
+        <section class="stadium-hero" aria-label="Touchline XI stadium experience">
+          <div class="stadium-scene" aria-hidden="true">
+            <div class="stadium-lights stadium-lights--left"></div><div class="stadium-lights stadium-lights--right"></div>
+            <div class="stadium-stands"></div><div class="stadium-pitch"><div class="stadium-centre"></div><div class="stadium-box stadium-box--near"></div><div class="stadium-box stadium-box--far"></div></div>
+            <div class="stadium-ball"><span></span></div>
+            <div class="stadium-tactics"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="stadium-hero-copy"><span>THE PITCH IS YOURS</span><strong>See the game.<br>Change the game.</strong><p>Build your eleven, shape the tactics, and watch every decision play out.</p></div>
         </section>
 
         <section id="challengeFixture" class="challenge-note" hidden>
@@ -8556,6 +8579,7 @@ h1, h2, h3, h4,
   }
 
   function refreshAll() {
+    installStadiumHero();
     ensureMotionGraphics();
     if (!lineupObserver) {
       lineupObserver = new MutationObserver(scheduleDragRefresh);
@@ -8567,6 +8591,26 @@ h1, h2, h3, h4,
     syncSmoother();
     installScrollProgress();
     animatePageChange();
+  }
+
+  let stadiumContext;
+  function installStadiumHero() {
+    stadiumContext?.revert();
+    stadiumContext = null;
+    const hero = document.querySelector('.page--matchday .stadium-hero');
+    if (!hero || reducedMotion.matches) return;
+    stadiumContext = gsap.context(() => {
+      const scene = hero.querySelector('.stadium-scene');
+      const ball = hero.querySelector('.stadium-ball');
+      const copy = hero.querySelector('.stadium-hero-copy');
+      const tactical = hero.querySelectorAll('.stadium-tactics i');
+      gsap.fromTo(ball, { y: -18, rotation: -15 }, { y: 13, rotation: 18, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      gsap.fromTo(tactical, { autoAlpha: .25, scale: .5 }, { autoAlpha: .9, scale: 1, stagger: .13, duration: 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top bottom', end: 'bottom top', scrub: 1.4, invalidateOnRefresh: true } })
+        .fromTo(scene, { scale: 1.04, yPercent: -5, rotationX: 2 }, { scale: 1.18, yPercent: 9, rotationX: -3, ease: 'none' }, 0)
+        .fromTo(ball, { xPercent: -50, scale: .8 }, { xPercent: 110, scale: 1.35, ease: 'none' }, 0)
+        .fromTo(copy, { y: 18 }, { y: -20, ease: 'none' }, 0);
+    }, hero);
   }
 
   window.addEventListener('touchline:before-page', beginPageTransition);
@@ -8581,6 +8625,7 @@ h1, h2, h3, h4,
   window.addEventListener('touchline:lineup-change-cancel', () => { lineupFlipState = null; });
   window.addEventListener('resize', () => ScrollTrigger.refresh());
   window.addEventListener('pagehide', () => {
+    stadiumContext?.revert();
     pageContext?.revert();
     progressContext?.revert();
     pageTransition?.kill();

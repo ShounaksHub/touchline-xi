@@ -266,6 +266,7 @@
   }
 
   function refreshAll() {
+    installStadiumHero();
     ensureMotionGraphics();
     if (!lineupObserver) {
       lineupObserver = new MutationObserver(scheduleDragRefresh);
@@ -277,6 +278,26 @@
     syncSmoother();
     installScrollProgress();
     animatePageChange();
+  }
+
+  let stadiumContext;
+  function installStadiumHero() {
+    stadiumContext?.revert();
+    stadiumContext = null;
+    const hero = document.querySelector('.page--matchday .stadium-hero');
+    if (!hero || reducedMotion.matches) return;
+    stadiumContext = gsap.context(() => {
+      const scene = hero.querySelector('.stadium-scene');
+      const ball = hero.querySelector('.stadium-ball');
+      const copy = hero.querySelector('.stadium-hero-copy');
+      const tactical = hero.querySelectorAll('.stadium-tactics i');
+      gsap.fromTo(ball, { y: -18, rotation: -15 }, { y: 13, rotation: 18, duration: 2.8, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      gsap.fromTo(tactical, { autoAlpha: .25, scale: .5 }, { autoAlpha: .9, scale: 1, stagger: .13, duration: 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+      gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top bottom', end: 'bottom top', scrub: 1.4, invalidateOnRefresh: true } })
+        .fromTo(scene, { scale: 1.04, yPercent: -5, rotationX: 2 }, { scale: 1.18, yPercent: 9, rotationX: -3, ease: 'none' }, 0)
+        .fromTo(ball, { xPercent: -50, scale: .8 }, { xPercent: 110, scale: 1.35, ease: 'none' }, 0)
+        .fromTo(copy, { y: 18 }, { y: -20, ease: 'none' }, 0);
+    }, hero);
   }
 
   window.addEventListener('touchline:before-page', beginPageTransition);
@@ -291,6 +312,7 @@
   window.addEventListener('touchline:lineup-change-cancel', () => { lineupFlipState = null; });
   window.addEventListener('resize', () => ScrollTrigger.refresh());
   window.addEventListener('pagehide', () => {
+    stadiumContext?.revert();
     pageContext?.revert();
     progressContext?.revert();
     pageTransition?.kill();
