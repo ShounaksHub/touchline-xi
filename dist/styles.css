@@ -7126,3 +7126,7 @@ h1, h2, h3, h4,
 .stadium-hero-copy { position:relative; z-index:6; display:flex; flex-direction:column; justify-content:center; min-height:470px; padding:clamp(24px,6vw,84px); max-width:650px; color:#f5f1e8; text-shadow:0 2px 18px #0b1515; pointer-events:none; }.stadium-hero-copy span { color:#d9c489; font-size:12px; font-weight:800; letter-spacing:.16em; }.stadium-hero-copy strong { font-size:clamp(36px,5vw,72px); line-height:1.04; margin:15px 0; letter-spacing:-.04em; }.stadium-hero-copy p { max-width:390px; font-size:17px; line-height:1.5; }
 @media(max-width:700px) { #matchday + .stadium-hero,.stadium-hero-copy { min-height:370px; }.stadium-pitch { left:5%; right:5%; top:52%; }.stadium-ball { width:48px; left:75%; top:43%; }.stadium-hero-copy { justify-content:flex-start; padding:32px 22px; }.stadium-hero-copy strong { font-size:39px; }.stadium-hero-copy p { font-size:14px; max-width:270px; } }
 @media(prefers-reduced-motion:reduce) { .stadium-scene,.stadium-ball,.stadium-tactics i { animation:none!important; transform:none; }.stadium-pitch { transform:rotateX(62deg); } }
+#matchday + .stadium-hero { min-height:320px; margin:8px 0 24px; }
+.stadium-hero-copy { min-height:320px; }
+@media(max-width:700px) { #matchday + .stadium-hero,.stadium-hero-copy { min-height:280px; } }
+@media(prefers-reduced-motion:reduce) { .stadium-ball { transform:translate(-50%,-50%) !important; } }
